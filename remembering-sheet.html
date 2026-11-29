@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>WRKMAN • Remembering Sheet</title><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070a0f;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none}
+</style></head><body><canvas id="c"></canvas><script>
+(()=>{"use strict";
+const C=document.getElementById("c"),X=C.getContext("2d"); let W,H,D=1;
+const N=20,NN=N*N; let mode=2,coupling=.28,threshold=.58,noise=.08,seed=1337,brush=2.2,pressure=.9;
+let state=new Float32Array(NN), vel=new Float32Array(NN), th=new Float32Array(NN), lastP=new Float32Array(NN);
+let seq="ABC",running=false,step=0,log=[],decoder=null,accuracy=null,drag=false,px=0,py=0;
+const modes=["ELASTIC","BISTABLE","COUPLED"];
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function reset(s=seed){seed=s|0;state.fill(0);vel.fill(0);lastP.fill(0);let R=rng(seed);for(let i=0;i<NN;i++)th[i]=Math.max(.15,Math.min(.95,threshold+(R()-.5)*.18));step=0;log=[];accuracy=null}
+function pattern(k){let p=new Float32Array(NN);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let v=0;if(k==="A")v=(x<7&&y>4&&y<16)||(y<7&&x>3&&x<10);if(k==="B")v=(x>12&&y>3&&y<17)||(y>12&&x>9&&x<17);if(k==="C"){let dx=x-10,dy=y-10;v=dx*dx+dy*dy<32&&dx*dx+dy*dy>10}p[y*N+x]=v?1:0}return p}
+function applyPattern(k,amp=pressure,R=rng(seed+step*991)){let p=pattern(k);for(let i=0;i<NN;i++)lastP[i]=Math.max(0,p[i]*amp+(R()-.5)*2*noise)}
+function physics(iter=18){for(let q=0;q<iter;q++){let ns=new Float32Array(NN);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let i=y*N+x,s=state[i],p=lastP[i],nb=0,c=0;if(mode===2){if(x){nb+=state[i-1];c++}if(x<N-1){nb+=state[i+1];c++}if(y){nb+=state[i-N];c++}if(y<N-1){nb+=state[i+N];c++}}let force=p+(mode===2?coupling*(nb/c-s):0);if(mode===0){vel[i]=vel[i]*.72+(force-s*.8)*.18;ns[i]=Math.max(0,Math.min(1,s+vel[i]))}else{let effective=force+(mode===2?coupling*(nb/c-.5):0);let target=s>.5?1:0;if(effective>th[i])target=1;if(effective<Math.max(.03,th[i]-.32)&&p<.08)target=0;ns[i]=s+(target-s)*.22}}state=ns;for(let i=0;i<NN;i++)lastP[i]*=.82}}
+async function runSequence(s=seq,quiet=false){running=true;reset(seed);for(let j=0;j<s.length;j++){applyPattern(s[j]);physics(28);lastP.fill(0);physics(mode===0?35:14);step++;if(!quiet){log.push(s[j]);draw();await new Promise(r=>setTimeout(r,180))}}running=false;draw()}
+function snapshot(){return Array.from(state)}
+function dist(a,b){let d=0;for(let i=0;i<NN;i++){let z=a[i]-b[i];d+=z*z}return d/NN}
+const sequences=["ABC","ACB","BAC","BCA","CAB","CBA"];
+async function testDecoder(){if(running)return;running=true;let oldSeed=seed, templates={};for(let s of sequences){let avg=new Float32Array(NN);for(let t=0;t<6;t++){seed=10000+t*137+sequences.indexOf(s)*791;reset(seed);for(let k of s){applyPattern(k);physics(28);lastP.fill(0);physics(mode===0?35:14)}for(let i=0;i<NN;i++)avg[i]+=state[i]/6}templates[s]=Array.from(avg)}
+let ok=0,total=0;for(let s of sequences)for(let t=0;t<10;t++){seed=50000+t*313+sequences.indexOf(s)*1709;reset(seed);for(let k of s){applyPattern(k);physics(28);lastP.fill(0);physics(mode===0?35:14)}let a=snapshot(),best="",bd=1e9;for(let z of sequences){let d=dist(a,templates[z]);if(d<bd){bd=d;best=z}}ok+=best===s;total++}
+decoder=templates;accuracy=ok/total;seed=oldSeed;reset(seed);running=false;draw()}
+function layout(){let top=92,bottom=132,size=Math.min(W-24,H-top-bottom),cell=size/N;return{x:(W-size)/2,y:top,size,cell}}
+function rr(x,y,w,h,r=10){X.beginPath();X.roundRect(x,y,w,h,r);X.fill()}
+function txt(t,x,y,s=14,a="left",alpha=1){X.globalAlpha=alpha;X.fillStyle="#e9f1ff";X.font=`${s}px ui-monospace,SFMono-Regular,Menlo,monospace`;X.textAlign=a;X.fillText(t,x,y);X.globalAlpha=1}
+function draw(){X.setTransform(D,0,0,D,0,0);X.clearRect(0,0,W,H);let g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0b1320");g.addColorStop(1,"#05070b");X.fillStyle=g;X.fillRect(0,0,W,H);
+txt("WRKMAN // REMEMBERING SHEET",14,25,15);txt(modes[mode],W-14,25,13,"right",.8);txt("20×20 MECHANICAL MEMORY",14,48,11,"left",.55);txt("tap/drag sheet to apply pressure",14,68,11,"left",.55);
+let L=layout();X.fillStyle="#111b27";rr(L.x-5,L.y-5,L.size+10,L.size+10,8);
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){let i=y*N+x,v=state[i],p=lastP[i];let hue=195+v*105;X.fillStyle=`hsl(${hue} 75% ${12+v*48}%)`;X.fillRect(L.x+x*L.cell+1,L.y+y*L.cell+1,L.cell-2,L.cell-2);if(p>.05){X.fillStyle=`rgba(255,220,110,${p*.7})`;X.fillRect(L.x+x*L.cell+2,L.y+y*L.cell+2,L.cell-4,L.cell-4)}}
+let y=L.y+L.size+18;txt(`sequence ${seq}   seed ${seed}`,14,y,12);txt(`coupling ${coupling.toFixed(2)}   threshold ${threshold.toFixed(2)}   noise ${noise.toFixed(2)}`,14,y+20,11,"left",.65);if(accuracy!==null)txt(`HISTORY DECODING: ${(accuracy*100).toFixed(1)}%  (chance 16.7%)`,14,y+42,12,"left",1);
+let by=H-62;buttons=[["MODE",12],["A",82],["B",126],["C",170],["RUN",218],["TEST",278],["RESET",344]];for(let [t,x] of buttons){let w=t==="RESET"?66:t==="MODE"?62:44;X.fillStyle="#142131";rr(x,by,w,42,8);txt(t,x+w/2,by+26,11,"center")}
+}
+let buttons=[];
+function hit(e){let r=C.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+function pressAt(x,y){let L=layout();if(x<L.x||x>L.x+L.size||y<L.y||y>L.y+L.size)return;let gx=(x-L.x)/L.cell,gy=(y-L.y)/L.cell;for(let yy=0;yy<N;yy++)for(let xx=0;xx<N;xx++){let d=Math.hypot(xx+.5-gx,yy+.5-gy);if(d<brush)lastP[yy*N+xx]=Math.max(lastP[yy*N+xx],pressure*(1-d/brush))}physics(4);lastP.fill(0);physics(mode===0?8:2);draw()}
+C.addEventListener("pointerdown",e=>{e.preventDefault();let p=hit(e),by=H-62;if(p.y>by){let xs=[[12,74,"MODE"],[82,126,"A"],[126,170,"B"],[170,214,"C"],[218,262,"RUN"],[278,322,"TEST"],[344,410,"RESET"]];for(let a of xs)if(p.x>=a[0]&&p.x<a[1]){if(a[2]==="MODE"){mode=(mode+1)%3;reset(seed)}else if("ABC".includes(a[2]))seq=seq.slice(1)+a[2];else if(a[2]==="RUN")runSequence();else if(a[2]==="TEST")testDecoder();else reset(seed);draw();return}}drag=true;C.setPointerCapture(e.pointerId);pressAt(p.x,p.y)});
+C.addEventListener("pointermove",e=>{if(drag){let p=hit(e);pressAt(p.x,p.y)}});C.addEventListener("pointerup",()=>drag=false);C.addEventListener("pointercancel",()=>drag=false);
+C.addEventListener("wheel",e=>{e.preventDefault();if(e.shiftKey)threshold=Math.max(.15,Math.min(.95,threshold-e.deltaY*.001));else coupling=Math.max(0,Math.min(1,coupling-e.deltaY*.001));reset(seed);draw()},{passive:false});
+function resize(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;C.width=W*D;C.height=H*D;draw()}addEventListener("resize",resize);reset(seed);resize();
+})();
+</script></body></html>
