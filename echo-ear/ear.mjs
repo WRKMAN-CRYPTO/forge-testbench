@@ -12,7 +12,7 @@ export function analyse(samples,sr){
  let peak=Math.max(1e-9,...env),mean=env.reduce((a,v)=>a+v,0)/Math.max(1,env.length),variation=Math.sqrt(env.reduce((a,v)=>a+(v-mean)**2,0)/Math.max(1,env.length))/Math.max(mean,1e-9),onsets=0,quiet=0;
  let norm=env.map(v=>v/peak);for(let i=0;i<norm.length;i++){if(norm[i]<.04)quiet++;if(i>0&&norm[i]-norm[i-1]>.11)onsets++}
  let repeat=0;for(let lag=8;lag<=Math.min(43,Math.floor(norm.length/2));lag++){let ab=0,aa=0,bb=0;for(let j=lag;j<norm.length;j++){let a=norm[j]-mean/peak,b=norm[j-lag]-mean/peak;ab+=a*b;aa+=a*a;bb+=b*b}repeat=Math.max(repeat,ab/Math.sqrt(aa*bb+1e-12))}
- let features=[...Array.from(bands,v=>Math.sqrt(v/Math.max(1,active))),clamp(flux/Math.max(1,active-1)*3),clamp(variation/2),clamp(onsets/Math.max(.1,n/rate)/8),clamp(repeat),quiet/Math.max(1,env.length)];
+ let features=[...Array.from(bands,v=>Math.sqrt(v/Math.max(1,active))),clamp(flux/Math.max(1,active-1)*3),clamp(variation/2),clamp(onsets/Math.max(.1,n/rate)/8),clamp(repeat)*clamp(variation/.08),quiet/Math.max(1,env.length)];
  return {features,env:norm,spectrogram:spec,rms:Math.sqrt(samples.reduce((a,v)=>a+v*v,0)/samples.length)};
 }
 export function listener(){return {memory:[],weights:Array(12).fill(0),feedback:0}}
