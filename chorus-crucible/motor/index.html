@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>WRKMAN / Chorus Crucible</title><style>*{box-sizing:border-box}body{margin:0;background:#101a20;overflow:hidden;user-select:none;-webkit-user-select:none}canvas{width:100vw;height:100dvh;display:block;touch-action:none}</style><canvas id="c"></canvas><script type="module">
+import {init,advance,voice,affinity,ears,N,motorPlan} from './sim.mjs';
+const c=document.querySelector('canvas'),g=c.getContext('2d');let W,H,s,selected=null,running=false,mode='voice',mut=.075,evolve=true,seed=27,delay=600,last=0,ac,audioSrc,status='Initializing voices...',buttons=[],cells=[],view='parents',timer=0,champIndex=-1,motorOn=true,graph='motor';
+const colors=['#76c7b8','#cf88a5','#edbe83','#8aaee8'];
+function initWorld(){running=false;s=null;status='Rendering initial population...';setTimeout(()=>{try{s=init(seed,N,motorOn);selected=s.pop[0];champIndex=-1;status='Ready. Each dot is an individual.'}catch(e){status=e.message}},20)}
+function step(){if(!s)return;try{const st=advance(s,{mutation:mut,mode,tasteEvolves:evolve});champIndex=s.hall.length-1;selected=s.hall[champIndex];view='parents';status='Generation '+st.gen+' complete; '+st.top+' distinct partners for its favorite.';if(s.history.length>2000)s.history.shift();if(s.hall.length>2000){s.hall.shift();champIndex--}}catch(e){running=false;status=e.message}}
+function listen(o){if(!o)return;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume().catch(e=>status=e.message);let a=voice(o),b=ac.createBuffer(1,a.samples.length,a.sampleRate);b.copyToChannel(a.samples,0);if(audioSrc)try{audioSrc.stop()}catch{};let src=ac.createBufferSource(),gain=ac.createGain();src.buffer=b;gain.gain.value=1;src.connect(gain);gain.connect(ac.destination);src.start();audioSrc=src;status='Listening to #'+o.id+' ('+(o.motorOn?'motor':'static')+')'}catch(e){status=e.message}}
+function text(t,x,y,size=12,color='#e6e7dd',align='left'){g.font=size+'px system-ui';g.fillStyle=color;g.textAlign=align;g.fillText(t,x,y);g.textAlign='left'}
+function box(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
+function button(label,x,y,w,h,fn,active=false){box(x,y,w,h,active?'#327d72':'#243943');text(label,x+w/2,y+h/2+4,11,'#e6e7dd','center');buttons.push({x,y,w,h,fn})}
+function chart(x,y,w,h){if(!s?.history.length)return;let hist=s.history.slice(-80);box(x,y,w,h,'#17262d');for(let k=0;k<2;k++){g.strokeStyle=colors[k];g.lineWidth=1.5;g.beginPath();hist.forEach((st,i)=>{let xx=x+i/Math.max(1,hist.length-1)*w,yy=y+h-3-(k?st.diversity/.5:st.top/N)*(h-6);i?g.lineTo(xx,yy):g.moveTo(xx,yy)});g.stroke()}}
+function motorChart(o,x,y,w,h){box(x,y,w,h,'#17262d');let frames=o.motorOn?motorPlan(o):[{time:0,params:o.voice},{time:.96,params:o.voice}];let names=['Air','Tension','Tongue','Mouth'];[0,1,6,7].forEach((ch,k)=>{g.strokeStyle=colors[k];g.lineWidth=1.5;g.beginPath();frames.forEach((f,i)=>{let xx=x+3+i/(frames.length-1)*(w-6),yy=y+Math.max(14,h-3)-f.params[ch]*Math.max(1,h-17);i?g.lineTo(xx,yy):g.moveTo(xx,yy)});g.stroke();text(names[k],x+4+k*(w/4),y+10,9,colors[k])})}
+function draw(t){requestAnimationFrame(draw);if(running&&s&&t-last>delay){last=t;step()}W=c.clientWidth;H=c.clientHeight;let d=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}g.setTransform(d,0,0,d,0,0);box(0,0,W,H,'#101a20');buttons=[];cells=[];
+let wide=W>H, pad=10; text('WRKMAN / ANGRY BIRD SING',pad,22,16);text('Chorus Crucible II • seed '+seed,pad,39,10,'#9eb9bc');
+let controls=[['STEP',()=>step(),false],[running?'PAUSE':'RUN',()=>{running=!running;last=0},running],[mode==='voice'?'VOICE':'RANDOM',()=>mode=mode==='voice'?'random':'voice',mode==='voice'],[motorOn?'MOTOR':'STATIC',()=>{motorOn=!motorOn;initWorld()},motorOn],['RESET',()=>initWorld(),false],['SEED +',()=>{seed++;initWorld()},false]];
+let bw=(W-2*pad-5*4)/6;controls.forEach((b,i)=>button(b[0],pad+i*(bw+4),47,bw,28,b[1],b[2]));
+let next=[['Mut '+Math.round(mut*100)+'%',()=>mut=mut>=.15?.025:mut+.025],['Taste '+(evolve?'evolves':'fixed'),()=>evolve=!evolve],['Speed '+(delay===600?'1x':delay===180?'3x':'slow'),()=>delay=delay===600?180:delay===180?1400:600],['View '+(view==='parents'?'parents':'young'),()=>{view=view==='parents'?'young':'parents';selected=(view==='parents'&&s?.last?s.last:s?.pop)?.[0]||null}]];
+bw=(W-2*pad-3*4)/4;next.forEach((b,i)=>button(b[0],pad+i*(bw+4),79,bw,26,b[1]));
+if(!s){text(status,12,137);return}
+let pop=view==='parents'&&s.last?s.last:s.pop, st=s.history.at(-1);
+let panelX=wide?Math.floor(W*.54):pad,panelY=wide?112:Math.floor(H*.51),panelW=wide?W-panelX-pad:W-2*pad;
+let gx=pad,gy=130,gw=wide?panelX-2*pad:W-2*pad,gh=Math.max(60,(wide?H-42:panelY-10)-gy);
+text('GEN '+s.gen+' • '+(view==='parents'&&s.last?'last breeding adults':'current young'),gx,121,11,'#9eb9bc');
+let cols=8,rows=Math.ceil(pop.length/cols),cw=gw/cols,ch=gh/rows;
+pop.forEach((o,i)=>{let x=gx+(i%cols+.5)*cw,y=gy+(Math.floor(i/cols)+.5)*ch,r=Math.min(cw,ch)*.34;let hue=180+o.heard[2]*110-o.heard[1]*100;g.fillStyle='hsl('+hue+' 42% '+(36+o.heard[0]*26)+'%)';g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle=selected?.id===o.id?'#fff2cc':'#42616c';g.lineWidth=selected?.id===o.id?2:1;g.stroke();g.strokeStyle='#d6b4ad';g.beginPath();g.ellipse(x,y,r*.52,r*(.15+.32*o.heard[5]),0,0,7);g.stroke();if(o.partners.length)text(String(o.partners.length),x,y+4,11,'#fff','center');cells.push({x,y,r:Math.max(r,Math.min(cw,ch)*.48),o})});
+if(selected){let o=selected;text('#'+o.id+(o.gen!==undefined?' • Hall of voices':'')+' • '+o.partners.length+' partners / '+o.votes+' votes',panelX,panelY+12,12);let b=(panelW-12)/4;
+button('HEAR',panelX,panelY+19,b,27,()=>listen(o),true);
+button('HALL ◀',panelX+b+4,panelY+19,b,27,()=>{if(s.hall.length){champIndex=champIndex<=0?s.hall.length-1:champIndex-1;selected=s.hall[champIndex]}});
+button('HALL ▶',panelX+2*(b+4),panelY+19,b,27,()=>{if(s.hall.length){champIndex=(champIndex+1)%s.hall.length;selected=s.hall[champIndex]}});
+button(graph==='motor'?'MOTOR PLOT':'HISTORY',panelX+3*(b+4),panelY+19,b,27,()=>graph=graph==='motor'?'history':'motor');let y=panelY+58, rowH=wide?Math.min(15,Math.max(9,(H-y-60)/ears.length)):13;
+for(let i=0;i<ears.length;i++){let yy=y+i*rowH; text(ears[i],panelX,yy+8,10,'#9eb9bc');let bx=panelX+79,barW=panelW-82;box(bx,yy,barW,8,'#23353d');box(bx,yy,barW*o.heard[i],8,colors[0]);box(bx+barW*o.taste[i]-1,yy,2,8,colors[1])}
+let cy=y+ears.length*rowH+14; text('Sound profile ▰    Own taste │',panelX,cy-3,10,'#9eb9bc');let h=Math.max(0,H-34-cy);if(h>14){if(graph==='history')chart(panelX,cy,panelW,h);else motorChart(o,panelX,cy,panelW,h)}
+}
+if(st)text('Top '+st.top+' partners | diversity '+st.diversity.toFixed(3)+' | '+st.mode,pad,H-21,10,'#d0c49b');
+text(status.slice(0,Math.floor(W/5.8)),pad,H-8,10,'#9eb9bc');
+}
+c.addEventListener('click',e=>{let x=e.clientX,y=e.clientY;let b=buttons.find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h);if(b){b.fn();return}let cell=cells.find(q=>Math.hypot(x-q.x,y-q.y)<=q.r);if(cell){selected=cell.o;running=false;listen(selected)}});
+initWorld();requestAnimationFrame(draw);
+</script></html>
