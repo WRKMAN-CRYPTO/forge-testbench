@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>Echo's Ear</title><style>html,body{margin:0;background:#10191e;overflow:hidden}canvas{width:100vw;height:100dvh;display:block;touch-action:manipulation}</style></head><body><canvas id="c"></canvas><input id="file" type="file" accept="audio/*" hidden>
+<script src="../echo-workshop/string.js"></script><script src="../echo-workshop/membrane.js"></script><script src="../echo-workshop/plate.js"></script><script src="../echo-workshop/air.js"></script><script src="../echo-workshop/score.js"></script>
+<script type="module">
+import * as A from '../larynx-lab/echo/engine.mjs';import * as B from '../chorus-crucible/roar/echo/engine.mjs';
+import {analyse,listener,expose,predict,teach,trial,featureNames} from './ear.mjs';import {clip,rate,groups} from './corpus.mjs';
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H,hits=[],seed=27,clips=[],test=null,selected=0,ear=0,tab=0,busy=false,status='Tap BUILD to generate 21 audio clips.',context=null,playing=null,custom=null,user=listener(),blind=true,revision=0;const colors=['#8dc5ae','#dca978','#b6a9d8'],labels=['Quiet','Percussion','Throats','Mixed','Unexposed','Your ear'];const bg='#10191e',fg='#dce5e1',dim='#8ea4a5';let focus=null;
+function txt(t,x,y,size=12,color=fg,align='left'){g.font=size+'px system-ui';g.fillStyle=color;g.textAlign=align;g.fillText(t,x,y);g.textAlign='left'}
+function box(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
+function button(t,x,y,w,h,fn,on=false){box(x,y,w,h,on?'#39695e':'#263a43');txt(t,x+w/2,y+h/2+4,Math.min(12,w/5.8),fg,'center');hits.push({x,y,w,h,fn})}
+function draw(){W=c.clientWidth;H=c.clientHeight;let d=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}g.setTransform(d,0,0,d,0,0);box(0,0,W,H,bg);hits=[];let p=10;
+txt("WRKMAN / ECHO'S EAR",p,22,17);txt('Signal only • familiarity ≠ pleasure',p,39,11,dim);
+let buttons=[['BUILD '+seed,()=>build()],['SEED +',()=>{if(!busy){seed++;build()}}],['MATRIX',()=>tab=0,tab===0],['LISTEN',()=>tab=1,tab===1],['IMPORT',()=>document.getElementById('file').click()]];let bw=(W-2*p-12)/5;buttons.forEach(([t,f,on],i)=>button(t,p+i*(bw+3),48,bw,27,f,on));
+if(!test&&!custom){txt(status,p,103);requestAnimationFrame(draw);return}
+if(tab===0&&test){let x=p,y=100,w=W-2*p,row=Math.min(39,(H-146)/6),label=Math.min(105,w*.29),cw=(w-label)/3;for(let i=0;i<3;i++)txt(['Quiet','Percuss.','Throats'][i],x+label+(i+.5)*cw,y,11,colors[i],'center');
+let matrix=[...test.matrix,[0,1,2].map(j=>{let a=test.test.filter(q=>q.group===j);return a.reduce((v,q)=>v+predict(user,q.features).score,0)/a.length})];
+matrix.forEach((r,i)=>{let yy=y+8+i*row;txt(labels[i],x,yy+row*.65,12,dim);r.forEach((v,j)=>{let xx=x+label+j*cw;box(xx+2,yy+2,cw-4,row-4,'#24333a');box(xx+2,yy+2,(cw-4)*v,row-4,colors[j]);txt(v.toFixed(2),xx+cw*.5,yy+row*.65,12,'#fff','center')})});
+txt('Nine unseen probes • four exposures per trained ear',p,H-34,10,dim);txt(status.slice(0,Math.floor(W/5.8)),p,H-15,10,dim);
+}else{
+let q=custom||test?.test[selected];if(!q){txt('Build or import audio.',p,104);requestAnimationFrame(draw);return}
+let top=[['◀',()=>{custom=null;if(test)selected=(selected+8)%9}],['HEAR',()=>hear(q)],['▶',()=>{custom=null;if(test)selected=(selected+1)%9}],['EAR: '+labels[ear],()=>ear=(ear+1)%6], [blind?'REVEAL':'HIDE',()=>blind=!blind]];
+bw=(W-2*p-12)/5;top.forEach(([t,f],i)=>button(t,p+i*(bw+3),80,bw,27,f,i===1));
+let l=ear===5?user:test?.listeners[ear]||user,a=predict(l,q.features);
+txt(custom?'Imported audio':('Probe '+(selected+1)+' / 9'+(blind?'':(' • '+groups[q.group]))),p,125,12);
+txt('Familiarity '+a.familiarity.toFixed(3)+'  |  predicted preference '+a.score.toFixed(3),p,142,11,dim);
+let wide=W>H,split=wide?Math.floor(W*.52):p,sx=p,sy=155,sw=wide?split-2*p:W-2*p,sh=wide?Math.max(50,H-206):Math.max(50,H*.19);
+box(sx,sy,sw,sh,'#192a31');let data=q.spectrogram,dx=sw/Math.max(1,data.length);data.forEach((f,i)=>f.forEach((v,j)=>{g.fillStyle='rgba(141,197,174,'+Math.min(1,Math.sqrt(v)*1.1)+')';g.fillRect(sx+i*dx,sy+(6-j)*sh/7,Math.max(1,dx),sh/7)}));g.strokeStyle='#e8bc8f';g.beginPath();q.env.forEach((v,i)=>{let x=sx+i*sw/Math.max(1,q.env.length-1),y=sy+sh-v*sh;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+let y=wide?151:sy+sh+10,w=wide?W-split-p:W-2*p,rh=Math.min(16,(H-y-72)/12);featureNames.forEach((n,i)=>{let yy=y+i*rh;txt(n,split,yy+10,10,dim);box(split+100,yy+2,w-104,7,'#263a43');box(split+100,yy+2,(w-104)*q.features[i],7,colors[0])});
+let barY=H-48,b=(W-2*p-6)/3;button('EXPOSE YOUR EAR',p,barY,b,28,()=>{expose(user,q.features);ear=5;status='Exposure stored (no reward).'});button('LIKE',p+b+3,barY,b,28,()=>{teach(user,q.features,1);ear=5;status='Positive feedback stored.'});button('DISLIKE',p+2*(b+3),barY,b,28,()=>{teach(user,q.features,0);ear=5;status='Negative feedback stored.'});txt(status.slice(0,Math.floor(W/5.8)),p,H-7,10,dim);
+}requestAnimationFrame(draw)}
+async function build(){if(busy)return;busy=true;let id=++revision;clips=[];test=null;custom=null;selected=0;tab=0;try{for(let j=0;j<3;j++)for(let i=0;i<7;i++){status='Rendering '+(clips.length+1)+' / 21';await new Promise(r=>setTimeout(r,20));if(id!==revision)return;clips.push(clip(globalThis.EchoScore,A,B,j,i,seed))}test=trial(clips,seed);status='Trial complete. Tap LISTEN for blind probes.'}catch(e){status='Render failed: '+e.message}finally{busy=false}}
+async function hear(q){try{context??=new (window.AudioContext||window.webkitAudioContext)();await context.resume();if(playing)try{playing.stop()}catch{};let b=context.createBuffer(1,q.samples.length,q.rate||rate);b.copyToChannel(q.samples,0);playing=context.createBufferSource();playing.buffer=b;let gain=context.createGain();gain.gain.value=.65;playing.connect(gain).connect(context.destination);playing.start();status='Playing audio'}catch(e){status=e.message}}
+document.getElementById('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{context??=new (window.AudioContext||window.webkitAudioContext)();await context.resume();let a=await context.decodeAudioData(await f.arrayBuffer()),n=Math.min(a.length,a.sampleRate*20),s=new Float32Array(n);for(let ch=0;ch<a.numberOfChannels;ch++){let v=a.getChannelData(ch);for(let i=0;i<n;i++)s[i]+=v[i]/a.numberOfChannels}custom={samples:s,rate:a.sampleRate,...analyse(s,a.sampleRate)};tab=1;ear=5;status='Imported first '+(n/a.sampleRate).toFixed(1)+' seconds.'}catch(e){status=e.message}e.target.value=''};
+c.addEventListener('click',e=>{let r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let hit=hits.find(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h);if(hit)hit.fn()});requestAnimationFrame(draw);
+</script></body></html>
