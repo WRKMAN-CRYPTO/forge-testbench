@@ -1,0 +1,25 @@
+<!doctype html><html><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>WRKMAN | Larynx Lab</title><style>*{box-sizing:border-box}body{margin:0;background:#10191d;overflow:hidden}canvas{width:100vw;height:100dvh;touch-action:none;display:block}</style><canvas id="c"></canvas><script>
+const c=document.querySelector('canvas'),g=c.getContext('2d');let W,H,ac,node,playing=false,drag=-1,trace=[],gap=0,flow=0;
+const names=['Lung pressure','Tissue tension','Tissue mass','Damping','Rest gap','Throat length','Tongue position','Mouth opening'],v=[.65,.45,.45,.25,.15,.5,.5,.5];
+const work=`
+class Fold extends AudioWorkletProcessor{
+constructor(){super();this.p=[.65,.45,.45,.25,.15,.5,.5,.5];this.x=.1;this.u=0;this.old=0;this.filters=[[0,0],[0,0],[0,0]];this.on=false;this.port.onmessage=e=>{this.p=e.data.p;this.on=e.data.on};}
+process(i,o){let a=o[0][0],p=this.p,dt=1/sampleRate,f=75+220*p[1]/(.6+p[2]),w=2*Math.PI*f,rest=p[4]*.7-.08,pressure=this.on?p[0]:0;
+for(let j=0;j<a.length;j++){// Reduced-order self-excited tissue model: airflow supplies negative damping; nonlinear losses limit amplitude.
+let x=this.x,u=this.u,open=Math.max(0,rest+x),gain=pressure*2.4*(1-.7*p[4]),loss=.25+1.2*p[3]+3*x*x;
+u+=dt*(-w*w*x+w*(gain-loss)*u+(open===0? -w*w*(rest+x)*4:0));x+=dt*u;if(!Number.isFinite(x)||Math.abs(x)>4){x=.01;u=0}this.x=x;this.u=u;
+let q=pressure*open,src=(q-this.old)*12+pressure*(.015+.09*p[4])*(Math.random()*2-1);this.old=q;
+let fs=[220+650*p[7],650+1800*p[6],2400+800*p[7]],sum=0;
+for(let k=0;k<3;k++){let hz=fs[k]/(.7+.6*p[5]),r=Math.exp(-Math.PI*(90+80*k)*dt),s=this.filters[k],y=(1-r)*src+2*r*Math.cos(2*Math.PI*hz*dt)*s[0]-r*r*s[1];s[1]=s[0];s[0]=y;sum+=y*(k===0?1:.35)}
+a[j]=this.on?Math.tanh(sum*.18):0;
+}this.port.postMessage({gap:Math.max(0,rest+this.x),flow:this.old});return true}}
+registerProcessor('fold',Fold);`;
+async function toggle(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();let url=URL.createObjectURL(new Blob([work],{type:'application/javascript'}));await ac.audioWorklet.addModule(url);URL.revokeObjectURL(url);node=new AudioWorkletNode(ac,'fold');node.connect(ac.destination);node.port.onmessage=e=>{gap=e.data.gap;flow=e.data.flow;trace.push(flow);if(trace.length>160)trace.shift()}}await ac.resume();playing=!playing;send()}
+function send(){node?.port.postMessage({p:v,on:playing})}
+function layout(){let wide=W>H;return {x:wide?W*.51:20,y:wide?65:H*.46,w:wide?W*.46:W-40,h:wide?(H-80)/8:(H*.54-18)/8}}
+function draw(){let d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}g.setTransform(d,0,0,d,0,0);g.fillStyle='#10191d';g.fillRect(0,0,W,H);g.font='bold 17px system-ui';g.fillStyle='#e8dfce';g.fillText('WRKMAN / LARYNX LAB',16,25);g.font='11px system-ui';g.fillStyle='#9bb3b3';g.fillText('Reduced-order physical voice experiment',16,43);
+let wide=W>H,cx=wide?W*.25:W*.5,cy=wide?H*.43:H*.23,r=Math.min(wide?H*.22:H*.12,W*.2),a=Math.min(r*.65,3+gap*r*.6);g.fillStyle='#563942';g.beginPath();g.ellipse(cx,cy,r,r*1.15,0,0,7);g.fill();for(let s of [-1,1]){g.fillStyle='#e5a49c';g.beginPath();g.moveTo(cx,cy-r);g.bezierCurveTo(cx+s*a,cy-r*.4,cx+s*a,cy+r*.4,cx,cy+r);g.bezierCurveTo(cx+s*r,cy+r*.7,cx+s*r,cy-r*.7,cx,cy-r);g.fill()}g.strokeStyle='#68d5c4';g.beginPath();trace.forEach((t,i)=>{let x=cx-r+i/160*r*2,y=cy+r*1.35-t*r*.35;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();let by=wide?H-49:H*.37;g.fillStyle=playing?'#b46b62':'#327c71';g.fillRect(cx-85,by,170,34);g.fillStyle='white';g.textAlign='center';g.font='bold 14px system-ui';g.fillText(playing?'STOP AIR':'START AIR',cx,by+22);g.textAlign='left';
+let l=layout();names.forEach((n,i)=>{let y=l.y+i*l.h;g.font='12px system-ui';g.fillStyle='#e8dfce';g.fillText(n,l.x,y);g.fillStyle='#9bb3b3';g.textAlign='right';g.fillText(v[i].toFixed(2),l.x+l.w,y);g.textAlign='left';g.fillStyle='#31484c';g.fillRect(l.x,y+8,l.w,5);g.fillStyle='#68d5c4';g.fillRect(l.x,y+8,l.w*v[i],5);g.beginPath();g.arc(l.x+l.w*v[i],y+10,7,0,7);g.fill()});requestAnimationFrame(draw)}
+function move(e){let l=layout();if(drag>=0){v[drag]=Math.max(0,Math.min(1,(e.clientX-l.x)/l.w));send()}}
+c.onpointerdown=e=>{let l=layout();if(e.clientX>=l.x-10&&e.clientX<=l.x+l.w+10&&e.clientY>=l.y-8&&e.clientY<l.y+8*l.h){drag=Math.max(0,Math.min(7,Math.floor((e.clientY-l.y+8)/l.h)));c.setPointerCapture(e.pointerId);move(e)}else{let wide=W>H,cx=wide?W*.25:W*.5,by=wide?H-49:H*.37;if(Math.abs(e.clientX-cx)<90&&e.clientY>=by&&e.clientY<=by+34)toggle().catch(err=>alert('Audio unavailable: '+err.message))}};c.onpointermove=move;c.onpointerup=c.onpointercancel=()=>drag=-1;draw();
+</script></html>
