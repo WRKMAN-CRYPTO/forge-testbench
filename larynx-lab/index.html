@@ -13,20 +13,30 @@ let fs=[220+650*p[7],650+1800*p[6],2400+800*p[7]],sum=0;
 for(let k=0;k<3;k++){let hz=fs[k]/(.7+.6*p[5]),r=Math.exp(-Math.PI*(90+80*k)*dt),s=this.filters[k],y=(1-r)*src+2*r*Math.cos(2*Math.PI*hz*dt)*s[0]-r*r*s[1];s[1]=s[0];s[0]=y;sum+=y*(k===0?1:.35)}
 a[j]=this.on?Math.tanh(sum*.18):0;amp=Math.max(amp,Math.abs(a[j]));
 }this.port.postMessage({gap:Math.max(0,rest+this.x),flow:this.old,low,high,peak:amp,wave});return true}}
-async function toggle(){if(busy)return;busy=true;try{
+let audioError='';
+function toggle(){
+try{
+audioError='';
 if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();sampleRate=ac.sampleRate}
-const resume=ac.resume();
 if(!node){fold=new Fold();fold.port.postMessage=e=>{blocks++;gap=e.gap;flow=e.flow;minGap=e.low;maxGap=e.high;span=e.high-e.low;peak=e.peak;trace=e.wave};
 node=ac.createScriptProcessor(1024,1,1);
 node.onaudioprocess=e=>fold.process([],[[e.outputBuffer.getChannelData(0)]]);
 driver=ac.createBufferSource();driver.buffer=ac.createBuffer(1,128,sampleRate);driver.buffer.getChannelData(0).fill(.001);driver.loop=true;driver.connect(node);node.connect(ac.destination);driver.start()}
-playing=!playing;send();await resume;
-}catch(e){playing=false;send();throw e}finally{busy=false}}
+if(playing&&ac.state==='running'){playing=false;send();return}
+playing=true;send();
+// A completed click is an iOS user activation. Do not await anything before resume.
+ac.resume().catch(e=>{audioError=e.message});
+const unlock=ac.createBufferSource();unlock.buffer=ac.createBuffer(1,128,sampleRate);unlock.connect(ac.destination);unlock.start(0);
+}catch(e){playing=false;send();audioError=e.message}
+}
 function send(){if(fold)fold.port.onmessage({data:{p:v.slice(),on:playing}})}
 function layout(){let wide=W>H;return {x:wide?W*.51:20,y:wide?65:H*.46,w:wide?W*.46:W-40,h:wide?(H-80)/8:(H*.54-18)/8}}
-function draw(){let d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}g.setTransform(d,0,0,d,0,0);g.fillStyle='#10191d';g.fillRect(0,0,W,H);g.font='bold 17px system-ui';g.fillStyle='#e8dfce';g.fillText('WRKMAN / LARYNX LAB',16,25);g.font='11px system-ui';g.fillStyle='#9bb3b3';g.fillText('Physical voice experiment / r3',16,43);
-g.fillStyle='#9bb3b3';g.font='10px system-ui';g.fillText((ac?ac.state:'audio idle')+' | blocks '+blocks+' | motion '+span.toFixed(2)+' | sound '+peak.toFixed(2),16,57);let wide=W>H,cx=wide?W*.25:W*.5,cy=wide?H*.43:H*.23,r=Math.min(wide?H*.22:H*.12,W*.2),a=Math.min(r*.65,3+(playing?minGap+(maxGap-minGap)*(.5+.5*Math.sin(performance.now()*.018)):gap)*r*.6);g.fillStyle='#563942';g.beginPath();g.ellipse(cx,cy,r,r*1.15,0,0,7);g.fill();for(let s of [-1,1]){g.fillStyle='#e5a49c';g.beginPath();g.moveTo(cx,cy-r);g.bezierCurveTo(cx+s*a,cy-r*.4,cx+s*a,cy+r*.4,cx,cy+r);g.bezierCurveTo(cx+s*r,cy+r*.7,cx+s*r,cy-r*.7,cx,cy-r);g.fill()}g.strokeStyle='#68d5c4';g.beginPath();trace.forEach((t,i)=>{let x=cx-r+i/Math.max(1,trace.length-1)*r*2,y=cy+r*1.35-t*r*.35;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();let by=wide?H-49:H*.37;g.fillStyle=playing?'#b46b62':'#327c71';g.fillRect(cx-85,by,170,34);g.fillStyle='white';g.textAlign='center';g.font='bold 14px system-ui';g.fillText(playing?'STOP AIR':'START AIR',cx,by+22);g.textAlign='left';
+function draw(){let d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}g.setTransform(d,0,0,d,0,0);g.fillStyle='#10191d';g.fillRect(0,0,W,H);g.font='bold 17px system-ui';g.fillStyle='#e8dfce';g.fillText('WRKMAN / LARYNX LAB',16,25);g.font='11px system-ui';g.fillStyle='#9bb3b3';g.fillText('Physical voice experiment / r4',16,43);
+g.fillStyle='#9bb3b3';g.font='10px system-ui';g.fillText((ac?ac.state:'audio idle')+' | blocks '+blocks+' | motion '+span.toFixed(2)+' | sound '+peak.toFixed(2),16,57);if(audioError)g.fillText(audioError.slice(0,75),16,69);let wide=W>H,cx=wide?W*.25:W*.5,cy=wide?H*.43:H*.23,r=Math.min(wide?H*.22:H*.12,W*.2),a=Math.min(r*.65,3+(playing?minGap+(maxGap-minGap)*(.5+.5*Math.sin(performance.now()*.018)):gap)*r*.6);g.fillStyle='#563942';g.beginPath();g.ellipse(cx,cy,r,r*1.15,0,0,7);g.fill();for(let s of [-1,1]){g.fillStyle='#e5a49c';g.beginPath();g.moveTo(cx,cy-r);g.bezierCurveTo(cx+s*a,cy-r*.4,cx+s*a,cy+r*.4,cx,cy+r);g.bezierCurveTo(cx+s*r,cy+r*.7,cx+s*r,cy-r*.7,cx,cy-r);g.fill()}g.strokeStyle='#68d5c4';g.beginPath();trace.forEach((t,i)=>{let x=cx-r+i/Math.max(1,trace.length-1)*r*2,y=cy+r*1.35-t*r*.35;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();let by=wide?H-49:H*.37;g.fillStyle=playing?'#b46b62':'#327c71';g.fillRect(cx-85,by,170,34);g.fillStyle='white';g.textAlign='center';g.font='bold 14px system-ui';g.fillText(playing?(ac&&ac.state==='running'?'STOP AIR':'TAP TO UNLOCK'):'START AIR',cx,by+22);g.textAlign='left';
 let l=layout();names.forEach((n,i)=>{let y=l.y+i*l.h;g.font='12px system-ui';g.fillStyle='#e8dfce';g.fillText(n,l.x,y);g.fillStyle='#9bb3b3';g.textAlign='right';g.fillText(v[i].toFixed(2),l.x+l.w,y);g.textAlign='left';g.fillStyle='#31484c';g.fillRect(l.x,y+8,l.w,5);g.fillStyle='#68d5c4';g.fillRect(l.x,y+8,l.w*v[i],5);g.beginPath();g.arc(l.x+l.w*v[i],y+10,7,0,7);g.fill()});requestAnimationFrame(draw)}
 function move(e){let l=layout();if(drag>=0){v[drag]=Math.max(0,Math.min(1,(e.clientX-l.x)/l.w));send()}}
-c.onpointerdown=e=>{let l=layout();if(e.clientX>=l.x-10&&e.clientX<=l.x+l.w+10&&e.clientY>=l.y-8&&e.clientY<l.y+8*l.h){drag=Math.max(0,Math.min(7,Math.floor((e.clientY-l.y+8)/l.h)));c.setPointerCapture(e.pointerId);move(e)}else{let wide=W>H,cx=wide?W*.25:W*.5,by=wide?H-49:H*.37;if(Math.abs(e.clientX-cx)<90&&e.clientY>=by&&e.clientY<=by+34)toggle().catch(err=>alert('Audio unavailable: '+err.message))}};c.onpointermove=move;c.onpointerup=c.onpointercancel=()=>drag=-1;draw();
+function airHit(e){let wide=W>H,cx=wide?W*.25:W*.5,by=wide?H-49:H*.37;return Math.abs(e.clientX-cx)<90&&e.clientY>=by&&e.clientY<=by+34}
+c.onpointerdown=e=>{if(airHit(e))return;let l=layout();if(e.clientX>=l.x-10&&e.clientX<=l.x+l.w+10&&e.clientY>=l.y-8&&e.clientY<l.y+8*l.h){drag=Math.max(0,Math.min(7,Math.floor((e.clientY-l.y+8)/l.h)));c.setPointerCapture(e.pointerId);move(e)}};
+c.onclick=e=>{if(airHit(e))toggle()};
+c.onpointermove=move;c.onpointerup=c.onpointercancel=()=>drag=-1;draw();
 </script></html>
