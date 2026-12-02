@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Parrot • Hatchling</title>
+<style>
+:root{color-scheme:dark;--ink:#dcebe1;--muted:#91afa5;--line:#29443d;--green:#8ae3a5}*{box-sizing:border-box}body{margin:0;background:#101b19;color:var(--ink);font:15px system-ui,sans-serif}main{max-width:850px;margin:auto;padding:18px max(14px,env(safe-area-inset-right)) 36px max(14px,env(safe-area-inset-left))}h1{font-size:28px;margin:0}h2{font-size:15px;margin:0 0 9px}p{line-height:1.45;margin:8px 0;color:var(--muted)}section{background:#172622;border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:12px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}button,select,input{font:inherit}button,select{background:#243c34;color:var(--ink);border:1px solid #45665a;border-radius:9px;padding:10px 12px;min-height:44px;touch-action:manipulation}button.primary{background:var(--green);color:#10291c;font-weight:700}button:disabled{opacity:.38}canvas{width:100%;display:block;background:#101b19;border-radius:10px}#bird{height:156px}#plot{height:180px}#motor{height:160px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.stats div{background:#101b19;border-radius:8px;padding:10px}.stats strong{display:block;font-size:23px;color:var(--green);font-variant-numeric:tabular-nums}.stats span,small{color:var(--muted);font-size:12px}#status{min-height:24px;color:#f0cd83}label{font-size:13px;color:var(--muted)}#history{height:90px}footer{font-size:12px;color:var(--muted);margin-top:14px} @media(max-height:450px) and (orientation:landscape){#bird{height:110px}}
+</style></head><body><main>
+<h1>Parrot <span style="font-size:13px;color:#8ae3a5"> / HATCHLING 01</span></h1>
+<p>A little creature with an ear, a memory and eight vocal muscles. No speech recognition, no recording playback as imitation.</p>
+<section><canvas id="bird" aria-label="Animated hatchling"></canvas><div id="status" role="status">Waking up…</div><div class="stats"><div><strong id="best">–</strong><span>best similarity</span></div><div><strong id="tries">0</strong><span>attempts</span></div><div><strong id="gain">–</strong><span>improvement</span></div></div></section>
+<section><h2>01 / Teach a sound</h2><div class="row"><select id="lesson" aria-label="Practice sound"><option value="note">Sibling: steady call</option><option value="glide">Sibling: rising call</option><option value="syllable">Sibling: two pulses</option></select><button id="demo">Load lesson</button><button id="tutor">Hear lesson</button></div><div class="row" style="margin-top:8px"><button id="mic">Record 1.5 s</button><button id="stopMic" disabled>Finish recording</button><label>or <input id="file" type="file" accept="audio/*" style="max-width:180px"></label></div><p>Speak one short sound or whistle. The recording becomes acoustic features; only those features are retained. Sibling lessons use the same physical larynx with a hidden motor recipe. Microphone recordings cannot be replayed.</p></section>
+<section><h2>02 / Practice</h2><div class="row"><button class="primary" id="train">Practice</button><button id="step">One attempt</button><button id="play">Hear best</button><button id="first">Hear first</button><button id="fresh">Reset learner</button></div><div class="row" style="margin-top:8px"><label><input type="checkbox" id="auto"> Hear new best (occasionally)</label><label><input type="checkbox" id="explore" checked> Explore new motor patterns</label></div><p>Training works silently unless you ask to hear it. The bird is judged on spectral shape, pitch, voicing and rhythm, not on words. Practice stops when this page is hidden.</p><canvas id="history" aria-label="Best score history"></canvas></section>
+<section><h2>03 / What the bird hears</h2><canvas id="plot" aria-label="Target and imitation spectrograms"></canvas><p>Top: remembered tutor. Bottom: best imitation. Low frequencies at the bottom of each panel; brighter colors mean more energy.</p></section>
+<section><h2>04 / Vocal motor memory</h2><canvas id="motor" aria-label="Eight vocal muscle trajectories"></canvas><p>Five time points control the eight original Echo larynx parameters. Mutations change the movements, and useful changes survive.</p><div class="row"><button id="save">Save memory</button><button id="load">Restore memory</button><button id="export">Export memory</button></div><p>One local memory slot per browser. Export includes acoustic features and motor recipes, never microphone audio.</p></section>
+<footer>WRKMAN Forge • Echo's Ear + Larynx r4 • This is an imitation experiment, not a speech-understanding model. Similarity is a heuristic, not intelligibility.</footer>
+</main><script type="module">
+import {render,names,defaults} from '../larynx-lab/echo/engine.mjs';
+import {analyse} from '../echo-ear/ear.mjs';
+const $=id=>document.getElementById(id), K=5, SEED=727, clamp=x=>Math.max(0,Math.min(1,x)), mix=(a,b,t)=>a+(b-a)*t;
+let target=null, duration=.8, demoRecipe=null, best=null, initial=null, bestSound=null, firstSound=null, history=[], attempts=0, running=false, busy=false, recording=false, ctx=null, source=null, rec=null, stream=null, timer=null, token=0, lastAudible=0, status='Ready.', speakingUntil=0;
+const setStatus=s=>{$('status').textContent=s;status=s};
+const rand=()=>Math.random(), gauss=()=>Math.sqrt(-2*Math.log(Math.max(1e-9,rand())))*Math.cos(2*Math.PI*rand());
+function recipe(p,d=duration){return {duration:d,seed:SEED,params:p.slice(0,8),keyframes:Array.from({length:K-1},(_,i)=>({time:d*(i+1)/(K-1),params:p.slice((i+1)*8,(i+2)*8)}))}}
+function synth(p,d=duration){return render(recipe(p,d))}
+function flat(a){return a.flat()}
+function starter(){return flat(Array.from({length:K},()=>defaults.map(v=>clamp(v+gauss()*.12))))}
+function demoParams(kind){
+ const base=[.83,.47,.43,.19,.13,.48,.48,.57];
+ return flat(Array.from({length:K},(_,i)=>{let p=base.slice();if(kind==='glide'){p[1]=.2+i*.17;p[2]=.56-i*.08;p[6]=.22+i*.13;p[7]=.4+i*.1}if(kind==='syllable'){p[0]=[.85,.72,.13,.86,.45][i];p[6]=[.22,.35,.55,.78,.65][i];p[7]=[.5,.8,.25,.7,.45][i]}return p}))
+}
+// Signal-only auditory memory. Same analysis for teacher and every generated attempt.
+function features(samples,sr){
+ const ear=analyse(samples,sr), bins=12, spec=[], env=[], pitch=[], voice=[];
+ const ratio=sr/8000, ds=new Float32Array(Math.floor(samples.length/ratio));
+ for(let i=0;i<ds.length;i++){let a=Math.floor(i*ratio),b=Math.min(samples.length,Math.floor((i+1)*ratio)),s=0;for(let j=a;j<b;j++)s+=samples[j];ds[i]=s/Math.max(1,b-a)}
+ const maxEnv=Math.max(1e-8,...ear.env);
+ for(let i=0;i<bins;i++){
+  let a=Math.floor(i*ear.spectrogram.length/bins),b=Math.max(a+1,Math.floor((i+1)*ear.spectrogram.length/bins)),row=Array(7).fill(0),e=0,n=0;
+  for(let j=a;j<b&&j<ear.spectrogram.length;j++){ear.spectrogram[j].forEach((v,k)=>row[k]+=Math.sqrt(v));e+=ear.env[j]/maxEnv;n++}
+  spec.push(row.map(v=>v/Math.max(1,n)));env.push(e/Math.max(1,n));
+  let center=Math.floor((i+.5)*ds.length/bins), start=Math.max(0,Math.min(ds.length-400,center-200)), size=Math.min(400,ds.length-start);
+  let mean=0;for(let j=0;j<size;j++)mean+=ds[start+j];mean/=Math.max(1,size);
+  let corr=Array(115).fill(0);for(let lag=10;lag<115;lag++){let aa=0,bb=0,ab=0;for(let j=0;j<size-lag;j++){let x=ds[start+j]-mean,y=ds[start+j+lag]-mean;aa+=x*x;bb+=y*y;ab+=x*y}corr[lag]=ab/Math.sqrt(aa*bb+1e-12)}
+  let peak=0,at=0;for(let l=11;l<114;l++)if(corr[l]>corr[l-1]&&corr[l]>=corr[l+1]&&corr[l]>peak){peak=corr[l];at=l}
+  if(peak>.55)for(let l=11;l<at;l++)if(corr[l]>corr[l-1]&&corr[l]>=corr[l+1]&&corr[l]>=Math.max(.55,peak*.88)){at=l;peak=corr[l];break}
+  let voiced=env[i]>.06&&peak>.55&&at>0;voice.push(voiced?clamp(peak):0);pitch.push(voiced?Math.log2((8000/at)/70)/4:0);
+ }
+ return {spec,env,pitch,voice,global:ear.features,rms:ear.rms}
+}
+function loss(a,b){
+ let d=0,w=0;
+ for(let i=0;i<a.env.length;i++){
+ let weight=.2+.8*Math.max(a.env[i],b.env[i]), s=0;
+ for(let j=0;j<7;j++)s+=(a.spec[i][j]-b.spec[i][j])**2;
+ d+=weight*(.52*s/7+.17*(a.env[i]-b.env[i])**2+.10*(a.voice[i]-b.voice[i])**2+.21*Math.min(a.voice[i],b.voice[i])*(a.pitch[i]-b.pitch[i])**2);w+=weight}
+ let g=a.global.reduce((s,v,i)=>s+(v-b.global[i])**2,0)/a.global.length;
+ return Math.sqrt(.85*d/Math.max(w,1e-8)+.15*g)
+}
+const score=l=>100*Math.exp(-4*l);
+function evaluate(p){let sound=synth(p),f=features(sound.samples,sound.sampleRate);return {p,f,l:loss(target,f),sound}}
+function trim(samples,sr){
+ let peak=0;for(const x of samples)peak=Math.max(peak,Math.abs(x));if(peak<.006)throw Error('Too quiet. Try a closer, louder sound.');
+ let win=Math.max(1,Math.floor(sr*.02)),levels=[];for(let i=0;i<samples.length;i+=win){let e=0,n=Math.min(win,samples.length-i);for(let j=0;j<n;j++)e+=samples[i+j]**2;levels.push(Math.sqrt(e/n))}
+ let threshold=Math.max(.003,Math.max(...levels)*.09),a=levels.findIndex(v=>v>threshold),b=levels.length-1;while(b>a&&levels[b]<=threshold)b--;
+ if(a<0)throw Error('No clear sound detected.');let start=Math.max(0,(a-2)*win),end=Math.min(samples.length,(b+3)*win,start+sr*1.8);if(end-start<sr*.22)throw Error('Sound too short; try holding it a little longer.');
+ return samples.slice(start,end)
+}
+function init(t,d,kind=null){pause();target=t;duration=d;demoRecipe=kind;attempts=0;history=[];initial=best=null;firstSound=bestSound=null;lastAudible=0;const e=evaluate(starter());initial={p:e.p,f:e.f,l:e.l};best=initial;firstSound=bestSound=e.sound;attempts=1;history.push(score(e.l));update();setStatus('Listening complete. Ready to babble.')}
+function lesson(){try{const d=$('lesson').value==='syllable'?1.05:.8,p=demoParams($('lesson').value),s=synth(p,d);init(features(s.samples,s.sampleRate),d,p)}catch(e){setStatus(e.message)}}
+function mutate(){let p=best.p.slice(),sigma=.035+.13*Math.exp(-attempts/130);if($('explore').checked&&rand()<.12){if(rand()<.2)return starter();sigma=.26}
+ const muscle=Math.floor(rand()*8),frame=Math.floor(rand()*K),delta=gauss()*sigma;let mode=rand();
+ if(mode<.42)for(let i=0;i<K;i++)p[i*8+muscle]=clamp(p[i*8+muscle]+delta);
+ else if(mode<.8)for(let i=0;i<K;i++)p[i*8+muscle]=clamp(p[i*8+muscle]+delta*Math.exp(-Math.abs(i-frame)));
+ else for(let i=0;i<p.length;i++)if(rand()<.24)p[i]=clamp(p[i]+gauss()*sigma);
+ return p}
+function attempt(){if(!best||busy||recording)return;busy=true;try{let e=evaluate(mutate());attempts++;if(e.l<best.l){best={p:e.p,f:e.f,l:e.l};bestSound=e.sound;if($('auto').checked&&ctx&&ctx.state==='running'&&performance.now()-lastAudible>3500){play(e.sound).catch(()=>{});lastAudible=performance.now()}}history.push(score(best.l));if(history.length>1500)history.shift();update()}catch(e){pause();setStatus('Practice stopped: '+e.message)}finally{busy=false}}
+function pause(){running=false;token++;$('train').textContent='Practice'}
+function practice(){if(running){pause();setStatus('Resting. Memory retained.');return}if(!best||recording)return;running=true;let id=++token;$('train').textContent='Pause';setStatus('Babbling silently…');const loop=()=>{if(!running||id!==token)return;attempt();if(running&&id===token)setTimeout(loop,20)};setTimeout(loop,0)}
+async function audio(){if(!ctx){let A=window.AudioContext||window.webkitAudioContext;if(!A)throw Error('Web Audio is unavailable.');ctx=new A()}if(ctx.state!=='running')await ctx.resume();return ctx}
+async function play(sound){if(!sound)return;let c=await audio();if(source){try{source.stop()}catch{} source=null}let b=c.createBuffer(1,sound.samples.length,sound.sampleRate);b.copyToChannel(sound.samples,0);let s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=.32;s.connect(g);g.connect(c.destination);source=s;s.onended=()=>{if(source===s)source=null};s.start();speakingUntil=performance.now()+sound.samples.length/sound.sampleRate*1000}
+function report(e){setStatus(e.message||String(e))}
+async function ingest(ab){let c=await audio(),b=await c.decodeAudioData(ab),n=Math.min(b.length,Math.floor(b.sampleRate*8)),x=new Float32Array(n);for(let k=0;k<b.numberOfChannels;k++){let a=b.getChannelData(k);for(let i=0;i<n;i++)x[i]+=a[i]/b.numberOfChannels}let t=trim(x,b.sampleRate),d=t.length/b.sampleRate;init(features(t,b.sampleRate),d)}
+function finishMic(){if(rec&&rec.state!=='inactive')rec.stop();clearTimeout(timer)}
+async function record(){if(recording)return;pause();recording=true;update();try{await audio();if(source){try{source.stop()}catch{}source=null}if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Microphone unavailable. Use a sibling lesson or audio file.');stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});rec=new MediaRecorder(stream);let chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=async()=>{clearTimeout(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;try{setStatus('Listening to the recording…');await ingest(await new Blob(chunks,{type:rec.mimeType}).arrayBuffer())}catch(e){report(e)}finally{recording=false;update()}};rec.onerror=e=>{clearTimeout(timer);stream?.getTracks().forEach(t=>t.stop());recording=false;update();report(e.error||Error('Recording failed.'))};rec.start();setStatus('Listening… make a short sound now.');timer=setTimeout(finishMic,1500)}catch(e){stream?.getTracks().forEach(t=>t.stop());recording=false;update();report(e)}}
+function canv(id){let c=$(id),r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}let g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return [g,w,h]}
+function bird(){let [g,w,h]=canv('bird'),t=performance.now(),sing=t<speakingUntil,bob=Math.sin(t/350)*(running?3:1),x=w*.48,y=h*.52+bob;g.fillStyle='#182d25';g.beginPath();g.ellipse(x,y+48,70,8,0,0,Math.PI*2);g.fill();g.fillStyle='#4aa879';g.beginPath();g.ellipse(x-20,y+23,43,30,-.3,0,Math.PI*2);g.fill();g.fillStyle='#8ae3a5';g.beginPath();g.arc(x+13,y-8,34,0,Math.PI*2);g.fill();g.fillStyle='#34684d';g.beginPath();g.ellipse(x-31,y+23,26,14,-.6,0,Math.PI*2);g.fill();g.fillStyle='#f4c276';g.beginPath();g.moveTo(x+39,y-11);g.lineTo(x+69,y+1);g.lineTo(x+39,y+(sing?20:5));g.fill();g.fillStyle='#13291f';g.beginPath();g.ellipse(x+25,y-17,5,Math.sin(t/1700)>.995?1:7,0,0,Math.PI*2);g.fill();g.fillStyle='#91afa5';g.font='12px system-ui';g.fillText(recording?'LISTENING':sing?'SINGING':running?'PRACTICING':'RESTING',12,19);if(sing){g.strokeStyle='#f4c276';for(let i=0;i<3;i++){g.beginPath();g.arc(x+61,y+3,15+i*9,-.5,.5);g.stroke()}}requestAnimationFrame(bird)}
+function plots(){let [g,w,h]=canv('plot');for(let [q,f] of [target,best?.f].entries()){let top=q*h/2;g.fillStyle='#91afa5';g.font='11px system-ui';g.fillText(q?'BIRD':'TUTOR',8,top+13);if(!f)continue;let x0=8,y0=top+19,cw=(w-16)/f.spec.length,ch=(h/2-25)/7;f.spec.forEach((r,i)=>r.forEach((v,j)=>{let z=clamp(v);g.fillStyle='rgb('+Math.round(18+z*105)+','+Math.round(35+z*179)+','+Math.round(28+z*110)+')';g.fillRect(x0+i*cw,y0+(6-j)*ch,cw-1,ch-1)}))}let [m,mw,mh]=canv('motor');if(best){const cols=['#8ae3a5','#efbf76','#88b4f2','#ed90b5','#c3a0f0','#77d5d5','#f28f77','#d1d4a0'];for(let j=0;j<8;j++){let y=8+j*(mh-12)/8;m.fillStyle=cols[j];m.font='10px system-ui';m.fillText(names[j],5,y+8);m.beginPath();m.strokeStyle=cols[j];for(let i=0;i<K;i++){let xx=112+i*(mw-122)/(K-1),yy=y+13-best.p[i*8+j]*12;i?m.lineTo(xx,yy):m.moveTo(xx,yy)}m.stroke()}}let [a,aw,ah]=canv('history');a.fillStyle='#91afa5';a.font='11px system-ui';a.fillText('BEST SIMILARITY / RECENT ATTEMPTS',8,14);if(history.length){a.strokeStyle='#8ae3a5';a.beginPath();history.forEach((v,i)=>{let x=8+i*(aw-16)/Math.max(1,history.length-1),y=ah-8-v*(ah-28)/100;i?a.lineTo(x,y):a.moveTo(x,y)});a.stroke()}}
+function update(){$('best').textContent=best?score(best.l).toFixed(1)+'%':'–';$('tries').textContent=attempts;$('gain').textContent=best&&initial?'+'+(score(best.l)-score(initial.l)).toFixed(1):'–';for(let id of ['train','step','play','first','fresh','save','export'])$(id).disabled=!best||recording;for(let id of ['demo','tutor','mic','file','load'])$(id).disabled=recording||id==='tutor'&&!demoRecipe;$('stopMic').disabled=!recording;plots()}
+const key='forge-parrot-hatchling-01';function snapshot(){return {version:1,target,duration,demoRecipe,initial,best,history,attempts}}
+function restore(s){if(s.version!==1||!Array.isArray(s.best?.p)||s.best.p.length!==40||!s.target||!s.initial||!Number.isFinite(s.duration)||s.duration<.2||s.duration>1.8)throw Error('Invalid memory.');pause();({target,duration,demoRecipe,initial,best,history,attempts}=s);bestSound=synth(best.p);firstSound=synth(initial.p);update();setStatus('Memory restored.')}
+function on(id,fn){$(id).onclick=()=>{try{Promise.resolve(fn()).catch(report)}catch(e){report(e)}}}
+on('demo',lesson);on('tutor',()=>play(synth(demoRecipe)));on('mic',record);on('stopMic',finishMic);on('train',async()=>{if($('auto').checked&&!running)await audio();practice()});on('step',()=>{pause();attempt();setStatus('One attempt complete.')});on('play',()=>play(bestSound));on('first',()=>play(firstSound));on('fresh',()=>init(target,duration,demoRecipe));on('save',()=>{localStorage.setItem(key,JSON.stringify(snapshot()));setStatus('Motor and auditory memory saved.')});on('load',()=>{let s=localStorage.getItem(key);if(!s)throw Error('No saved memory yet.');restore(JSON.parse(s))});on('export',()=>{let u=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='parrot-memory.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)});
+$('file').onchange=async()=>{let f=$('file').files[0];if(!f)return;pause();try{if(f.size>20e6)throw Error('Choose a file smaller than 20 MB.');await ingest(await f.arrayBuffer())}catch(e){report(e)}finally{$('file').value=''}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();finishMic();if(source){try{source.stop()}catch{}source=null}setStatus('Resting while the page is hidden.')}});addEventListener('resize',plots);lesson();bird();
+</script></body></html>
