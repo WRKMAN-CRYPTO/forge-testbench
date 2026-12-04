@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Chladni Lab | Forge</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{background:#0a0e12;color:#e7e2d6;color-scheme:dark;font:15px system-ui;overscroll-behavior:none}body{margin:0;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}main{max-width:1000px;margin:auto;display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(260px,340px);align-items:start}header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:22px;margin:0;letter-spacing:.04em}small,.muted{color:#a5a9a9;font-size:12px}header small{letter-spacing:.15em;color:#c3ac76}canvas{width:100%;aspect-ratio:1;display:block;background:#15191c;border:1px solid #45494a;border-radius:8px;touch-action:none;box-shadow:0 8px 28px #0009}section{min-width:0}.platebar{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;color:#a5a9a9}.controls{background:#12191e;border:1px solid #303b40;border-radius:10px;padding:14px;display:grid;gap:12px}.readout{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.readout b{font-variant-numeric:tabular-nums;color:#f3d49b;font-size:26px}.row{display:flex;align-items:center;gap:8px;justify-content:space-between}label{font-size:13px;color:#c3c7c6}input[type=range]{width:100%;accent-color:#dfc58e;margin:6px 0 0;touch-action:pan-y}button,select{font:inherit;background:#222c31;color:#e7e2d6;border:1px solid #435055;border-radius:6px;min-height:42px;padding:8px;touch-action:manipulation}button[aria-pressed=true]{background:#e3c88d;color:#171710;border-color:#e3c88d}button:active{filter:brightness(1.25)}.buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}select{width:100%}p{margin:0;line-height:1.45}details{font-size:12px;color:#a5a9a9;line-height:1.5}summary{cursor:pointer}output{color:#e3c88d;font-variant-numeric:tabular-nums}.hint{margin-top:8px;line-height:1.4}@media(max-width:680px){main{grid-template-columns:1fr;gap:10px}header{grid-column:auto}canvas{max-height:66vh;max-height:66svh;width:auto;max-width:100%;margin:auto}.platebar{font-size:11px}}@media(orientation:landscape) and (max-height:540px){main{grid-template-columns:minmax(0,1fr) minmax(230px,42%);gap:10px}header{grid-column:1/-1}canvas{max-height:72vh;max-height:72svh;width:auto;max-width:100%;margin:auto}.controls{padding:10px;gap:7px}}
+</style></head><body><main>
+<header><div><small>FORGE / WAVE EXPERIMENT 01</small><h1>Chladni Lab</h1></div><small>V01 · CYMATICS</small></header>
+<section><canvas id="plate" width="640" height="640" aria-label="Simulated vibrating plate with sand grains. Drag to disturb the grains."></canvas><div class="platebar"><span id="metric">Measuring grains…</span><span id="fps">— fps</span></div><p class="muted hint">Drag across the plate to scatter sand. Change the tone without clearing it.</p></section>
+<section class="controls"><div class="readout"><span class="muted">DRIVE FREQUENCY</span><b id="freqRead">520 Hz</b></div>
+<input id="freq" aria-label="Drive frequency" type="range" min="200" max="2320" step="1" value="520">
+<div class="row"><button id="prev" aria-label="Previous resonance">◀</button><select id="preset" aria-label="Resonant mode"></select><button id="next" aria-label="Next resonance">▶</button></div>
+<div><div class="row"><label for="drive">Vibration strength</label><output id="driveRead"></output></div><input id="drive" type="range" min="0" max="2" step=".05" value="1"></div>
+<div><div class="row"><label for="sym">Mode balance</label><output id="symRead"></output></div><input id="sym" type="range" min="-1" max="1" step=".05" value="1"></div>
+<div><div class="row"><label for="count">Sand grains</label><output id="countRead"></output></div><input id="count" type="range" min="1000" max="18000" step="1000" value="9000"></div>
+<div class="buttons"><button id="scatter">Scatter sand</button><button id="pause" aria-pressed="false">Pause</button><button id="overlay" aria-pressed="false">Wave field</button><button id="audio" aria-pressed="false">Sound off</button><button id="sweep" aria-pressed="false">Auto sweep</button><button id="reset">Reset lab</button></div>
+<details><summary>About this experiment</summary>Illustrative square-plate modes: F = [cos(mπx)cos(nπy) − b cos(nπx)cos(mπy)] / 2. The drive blends adjacent resonances using a simplified response, not a calibrated physical plate. Grains move down the local gradient of F² and receive amplitude-dependent random agitation. No grain is assigned a target point. Frequency labels and audible tones are illustrative; mode balance changes interference. There are no grain collisions. Near-node fraction counts |F| &lt; 0.035.</details></section>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id), canvas=$("plate"), ctx=canvas.getContext("2d",{alpha:false});
+const S=640,G=128,L=G*G,pi=Math.PI;
+const modes=[[1,2],[1,3],[2,3],[1,4],[2,4],[3,4],[1,5],[2,5],[3,5],[2,6],[4,5],[3,7]].map(([m,n])=>({m,n,hz:40*(m*m+n*n)}));
+const names=["Cross","Petals","Lattice","Crown","Diamonds","Bloom","Rosette","Weave","Mandala","Star mesh","Lace","Labyrinth"];
+modes.forEach((m,i)=>{let o=document.createElement("option");o.value=i;o.textContent=m.hz+" Hz · "+names[i]+" ("+m.m+","+m.n+")";$("preset").appendChild(o)});
+let freq=520,drive=1,balance=1,count=9000,paused=false,overlay=false,sweeping=false,dir=1,dirty=true;
+let X=new Float32Array(18000),Y=new Float32Array(18000),F=new Float32Array(L),GX=new Float32Array(L),GY=new Float32Array(L);
+let img=ctx.createImageData(S,S),pixels=new Uint32Array(img.data.buffer);
+const little=new Uint8Array(new Uint32Array([0x01020304]).buffer)[0]===4;
+function rgba(r,g,b){return little?(255<<24|b<<16|g<<8|r)>>>0:(r<<24|g<<16|b<<8|255)>>>0}
+const bg=rgba(20,24,27),pal=[rgba(173,149,111),rgba(212,189,145),rgba(244,224,181),rgba(255,244,211)];
+const base=new Uint32Array(S*S);let aCtx,osc,gain,sound=false;
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function scatter(start=0){for(let i=start;i<count;i++){X[i]=Math.random();Y[i]=Math.random()}}
+function bracket(){let hi=modes.findIndex(m=>m.hz>=freq);if(hi<0)hi=modes.length-1;if(hi===0)return [0,0,0];let lo=hi-1;return [lo,hi,clamp((freq-modes[lo].hz)/(modes[hi].hz-modes[lo].hz),0,1)]}
+function mode(x,y,m){return .5*(Math.cos(m.m*pi*x)*Math.cos(m.n*pi*y)-balance*Math.cos(m.n*pi*x)*Math.cos(m.m*pi*y))}
+function build(){
+ let [lo,hi,t]=bracket();t=t*t*(3-2*t);
+ for(let y=0;y<G;y++)for(let x=0;x<G;x++){let xx=x/(G-1),yy=y/(G-1),i=y*G+x;F[i]=(1-t)*mode(xx,yy,modes[lo])+t*mode(xx,yy,modes[hi])}
+ for(let y=0;y<G;y++)for(let x=0;x<G;x++){let i=y*G+x;let l=Math.max(0,x-1),r=Math.min(G-1,x+1),u=Math.max(0,y-1),d=Math.min(G-1,y+1);GX[i]=(F[y*G+r]-F[y*G+l])*(G-1)/(r-l);GY[i]=(F[d*G+x]-F[u*G+x])*(G-1)/(d-u)}
+ if(overlay){for(let y=0;y<S;y++)for(let x=0;x<S;x++){let f=F[Math.round(y*(G-1)/(S-1))*G+Math.round(x*(G-1)/(S-1))],v=Math.min(1,Math.abs(f)*1.6);base[y*S+x]=f>0?rgba(20+Math.round(85*v),24+Math.round(40*v),27+Math.round(17*v)):rgba(20+Math.round(12*v),24+Math.round(52*v),27+Math.round(83*v))}}else base.fill(bg);
+ dirty=false
+}
+function sample(x,y){let xx=clamp(x*(G-1),0,G-1.00001),yy=clamp(y*(G-1),0,G-1.00001),ix=xx|0,iy=yy|0,i=iy*G+ix,tx=xx-ix,ty=yy-iy;let u=(1-tx)*(1-ty),v=tx*(1-ty),w=(1-tx)*ty,z=tx*ty;return [i,u,v,w,z]}
+function interp(A,i,u,v,w,z){return A[i]*u+A[i+1]*v+A[i+G]*w+A[i+G+1]*z}
+function step(){
+ if(drive===0)return;
+ for(let j=0;j<count;j++){let x=X[j],y=Y[j];let [i,u,v,w,z]=sample(x,y);let f=interp(F,i,u,v,w,z),gx=interp(GX,i,u,v,w,z),gy=interp(GY,i,u,v,w,z);
+ let dx=-f*gx*.0008*drive,dy=-f*gy*.0008*drive,k=Math.min(1,.008/Math.max(1e-9,Math.hypot(dx,dy))),noise=(.00015+.008*Math.abs(f))*drive;
+ X[j]=clamp(x+dx*k+(Math.random()-.5)*noise,0,1);Y[j]=clamp(y+dy*k+(Math.random()-.5)*noise,0,1)}
+}
+function draw(){pixels.set(base);for(let j=0;j<count;j++){let x=Math.round(X[j]*(S-1)),y=Math.round(Y[j]*(S-1)),i=y*S+x,c=pal[j%4];pixels[i]=c;if(x<S-1&&j%3===0)pixels[i+1]=c;if(y<S-1&&j%7===0)pixels[i+S]=c}ctx.putImageData(img,0,0)}
+function metrics(){let near=0,sum=0;for(let j=0;j<count;j++){let f=interp(F,...sample(X[j],Y[j]));sum+=f*f;if(Math.abs(f)<.035)near++}$("metric").textContent=(100*near/count).toFixed(1)+"% near nodes · E "+(sum/count).toFixed(4)}
+function update(){ $("freq").value=freq;$("freqRead").textContent=Math.round(freq)+" Hz";let best=modes.reduce((k,m,i)=>Math.abs(m.hz-freq)<Math.abs(modes[k].hz-freq)?i:k,0);$("preset").value=best;$("drive").value=drive;$("driveRead").textContent=drive.toFixed(2);$("sym").value=balance;$("symRead").textContent=balance.toFixed(2);$("count").value=count;$("countRead").textContent=count.toLocaleString();dirty=true;if(sound&&osc&&aCtx){osc.frequency.setTargetAtTime(freq,aCtx.currentTime,.035);gain.gain.setTargetAtTime(.035*drive,aCtx.currentTime,.04)}}
+function pressed(id,v){$(id).setAttribute("aria-pressed",String(v))}
+function setFreq(v){freq=clamp(Math.round(v),200,2320);update()}
+$("freq").oninput=e=>{sweeping=false;pressed("sweep",false);setFreq(+e.target.value)};
+$("preset").onchange=e=>{sweeping=false;pressed("sweep",false);setFreq(modes[+e.target.value].hz)};
+$("prev").onclick=()=>{sweeping=false;pressed("sweep",false);let m=modes.filter(m=>m.hz<freq).pop();setFreq(m?m.hz:modes[0].hz)};
+$("next").onclick=()=>{sweeping=false;pressed("sweep",false);let m=modes.find(m=>m.hz>freq);setFreq(m?m.hz:modes[modes.length-1].hz)};
+$("drive").oninput=e=>{drive=+e.target.value;update()};$("sym").oninput=e=>{balance=+e.target.value;update()};$("count").oninput=e=>{let old=count;count=+e.target.value;if(count>old)scatter(old);update()};
+$("scatter").onclick=()=>scatter();$("pause").onclick=()=>{paused=!paused;pressed("pause",paused);$("pause").textContent=paused?"Resume":"Pause"};
+$("overlay").onclick=()=>{overlay=!overlay;pressed("overlay",overlay);dirty=true};
+$("sweep").onclick=()=>{sweeping=!sweeping;pressed("sweep",sweeping)};
+$("audio").onclick=async()=>{try{if(!aCtx){let A=window.AudioContext||window.webkitAudioContext;if(!A)throw Error("Audio unavailable");aCtx=new A();osc=aCtx.createOscillator();gain=aCtx.createGain();gain.gain.value=0;osc.type="sine";osc.connect(gain);gain.connect(aCtx.destination);osc.start()}await aCtx.resume();sound=!sound;gain.gain.setTargetAtTime(sound?.035*drive:0,aCtx.currentTime,.05);osc.frequency.setTargetAtTime(freq,aCtx.currentTime,.035);pressed("audio",sound);$("audio").textContent=sound?"Sound on":"Sound off"}catch(e){$("audio").textContent="Audio unavailable"}};
+$("reset").onclick=()=>{freq=520;drive=1;balance=1;count=9000;paused=false;overlay=false;sweeping=false;dir=1;["pause","overlay","sweep"].forEach(id=>pressed(id,false));$("pause").textContent="Pause";scatter();update()};
+function disturb(e){let r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;for(let j=0;j<count;j++){let dx=X[j]-x,dy=Y[j]-y,d=Math.hypot(dx,dy);if(d<.085){let angle=Math.random()*2*pi,rr=.025+Math.random()*.065;X[j]=clamp(X[j]+Math.cos(angle)*rr,0,1);Y[j]=clamp(Y[j]+Math.sin(angle)*rr,0,1)}}}
+canvas.onpointerdown=e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);disturb(e)};canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))disturb(e)};canvas.oncontextmenu=e=>e.preventDefault();
+let last=0,acc=0,measure=0,frames=0,lastMeasure=0,sweepClock=0;
+function tick(now){let dt=last?Math.min(100,now-last):16.7;last=now;
+ if(sweeping&&!paused){sweepClock+=dt;if(sweepClock>=130){sweepClock=0;let f=freq+dir*7;if(f>=2320||f<=200)dir*=-1;setFreq(f)}}
+ if(dirty)build();if(!paused){acc+=dt;let steps=0;while(acc>=16.67&&steps<4){step();acc-=16.67;steps++}if(steps===4)acc=0}else acc=0;
+ draw();frames++;if(now-lastMeasure>500){metrics();$("fps").textContent=Math.round(frames*1000/(now-lastMeasure))+" fps";frames=0;lastMeasure=now}requestAnimationFrame(tick)}
+scatter();update();requestAnimationFrame(tick);
+</script></body></html>
