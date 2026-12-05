@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>RED // Geometry School III</title><style>
+:root{color-scheme:dark;--bg:#101319;--panel:#1a202a;--edge:#303947;--ink:#edf2fa;--muted:#a1adbf;--red:#ff777e;--blue:#7eb7ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif;overflow-x:hidden}main{max-width:1050px;margin:auto;padding:16px max(16px,env(safe-area-inset-right)) 36px max(16px,env(safe-area-inset-left))}h1{font-size:clamp(24px,5vw,40px);margin:3px 0}h2{font-size:17px;margin:0 0 10px}p{line-height:1.5;color:var(--muted)}.eyebrow{letter-spacing:.15em;font-size:11px;color:var(--red);font-weight:700}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:14px;margin:10px 0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}.grid .panel{margin:0}button,input,select{font:inherit;color:var(--ink);border:1px solid var(--edge);border-radius:9px;background:#252e3a;padding:10px;min-height:42px;touch-action:manipulation}button{cursor:pointer;font-weight:650}button.primary{background:#883b45;border-color:#c45a65}button:disabled{opacity:.38}input[type=number]{width:100px}label{font-size:12px;color:var(--muted)}canvas{display:block;width:100%;aspect-ratio:1;background:#090c10;border-radius:8px;image-rendering:pixelated;touch-action:none}.views{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:400px;margin:0 auto}.mono,pre,table{font-variant-numeric:tabular-nums}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:180px;overflow:auto;color:var(--muted)}.red{color:var(--red)}.blue{color:var(--blue)}.big{font-size:30px;font-weight:750}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:7px 4px;border-bottom:1px solid var(--edge);text-align:left}small{color:var(--muted)}.bar{height:7px;background:#0c1016;border-radius:6px;overflow:hidden;margin:6px 0}.bar div{height:100%;background:var(--red)}.bar.blue div{background:var(--blue)}.status{color:#c9d8e8;min-height:24px}summary{cursor:pointer;min-height:32px}#history{max-height:250px;overflow:auto}button,canvas,summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+</style><style>.eyes{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:9px}.eyes canvas{max-width:240px}.agent{padding:8px;background:#111720;border-radius:8px}.agent .big{font-size:24px}.scroll{overflow-x:auto}th,td{white-space:nowrap}.green{color:#90dfb1}.gold{color:#eac47f}.violet{color:#c7a2f7}.cyan{color:#80dbe8}</style></head><body><main>
+<div class="eyebrow">WRKMAN LABS / RED PERCEPTION / 03</div><h1>Geometry School III · The Eye</h1><p>Six learners. Same lessons. Different ways of seeing.</p>
+<section class="panel"><div class="row"><label>Run seed <input id="seed" type="number" value="42"></label><label>Lessons <input id="amount" type="number" value="2000" min="1" max="100000"></label><label>Auxiliary weight <input id="weight" type="number" value="5" min="0" max="20" step=".5"></label><button id="reset">New run</button><button id="go" class="primary">Train</button><button id="stop" disabled>Pause</button></div><div class="row" style="margin-top:8px"><button id="exam">Fixed exam</button><button id="fresh">New unseen exam</button><button id="export">Export JSON</button></div><p class="status" id="status" aria-live="polite"></p><div><small>Lessons per learner</small><div class="big" id="steps">0</div></div><div class="eyes" id="stats"></div></section>
+<section class="panel"><h2>The eyes · current sample</h2><div class="eyes"><div><small>Raw · C / R / II</small><canvas id="raw" width="32" height="32"></canvas></div><div><small>III-A · centered</small><canvas id="center" width="32" height="32"></canvas></div><div><small>III-B · normalized</small><canvas id="normalized" width="32" height="32"></canvas></div><div><small>III-C · raster hull</small><canvas id="hull" width="256" height="256"></canvas></div></div><p id="facts"></p><div class="eyes" id="pred"></div><h2 style="margin-top:12px">III-C · contour signal</h2><canvas id="signal" width="640" height="130" style="aspect-ratio:640/130;max-width:100%;image-rendering:auto"></canvas><small>32 sequential boundary turns from the raster hull. Peaks indicate abrupt direction changes. The model also receives ordered coordinates and sorted chord/turn features.</small></section>
+<section class="panel"><h2>Frozen examinations</h2><small>Standard, scale-only, position-only, both, noise. 180 balanced images each, same v2 seeds. Fixed exams repeat a seed; fresh exams use independent seeds and never update weights.</small><div id="examTable" class="scroll"><p>No exam taken.</p></div><details open><summary>Geometry errors · lower is better</summary><div id="metrics" class="scroll"></div></details><details><summary>Template impersonator comparison</summary><div id="templates" class="scroll"></div></details><details><summary>Confusion matrices and paired outcomes</summary><div id="conf"></div></details><details><summary>Checkpoint history</summary><div id="history" class="scroll"></div></details></section>
+<details class="panel"><summary>Protocol and limits</summary><p>Original Control, Red, Red II retain v2 data, initialization, raw inputs, and objectives. New learners use the Red II objective: classification + half auxiliary weight measurements + half relationships. All have 1024 input slots, 32 tanh hidden units, and 48 output units. III-A recenters by the largest 8-connected component at threshold 0.40; III-B also scales bounding span to 0.40 image width (scale capped 0.5–3). Bilinear resampling. III-C extracts the convex hull of foreground pixel centers; its 32 arc-spaced samples yield 64 normalized coordinates, 512 sorted chord features, 128 sorted multi-scale turns and 32 sorted radial distances, remaining slots zero. This is engineered spatial preprocessing, not a learned eye. Absolute geometry is trained in the transformed coordinate frame for A/B/C and mapped back for scoring using raster-derived transforms; relationship targets unchanged. Raster baseline estimates supports, sides, perimeter, chords and turns directly from hull; simplification uses 6.5% span or 0.017 image-width tolerance and classifies 3/4/other vertices as triangle/square/circle. Failed extraction abstains on class, uses blind medians on geometry (count reported). It is a heuristic, not an oracle: hull loses concavity, quantization and outlines bias perimeter, and noisy components can be incomplete. Blind medians and per-class templates use independent standard calibration sets. Templates use each learner's predicted class, never truth. No novel shape category yet. Reset/reload clears models; JSON export includes exam rows, not model weights. Repeated fixed exams are diagnostic, use fresh exams for final comparison.</p></details></main>
+<script>const C=(function geometrySchool(){
+const N=32,D=N*N,H=32,G=21,R=24,O=3+G+R,TAU=Math.PI*2,names=['Square','Isosceles triangle','Circle'];
+function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+function sample(r,k,mode='standard'){
+ const transfer=mode==='transfer',small=transfer||mode==='scale',shift=transfer||mode==='position',noise=mode==='noise';
+ const ux=r()-.5,uy=r()-.5;let cx=.5+ux*(transfer?.42:shift?.46:.20),cy=.5+uy*(transfer?.42:shift?.46:.20);
+ const size=small?.10+r()*.065:.18+r()*.075,angle=r()*TAU;
+ const c=Math.cos(angle),s=Math.sin(angle),aspect=.65+r()*.8;
+ const stroke=.018+r()*.022,filled=r()<.65;if(mode==='position'){let a=Math.abs(ux)>=Math.abs(uy)?0:1;let lim=Math.min(.24,.5-size-stroke/2-1/N);if(a===0)cx=.5+Math.sign(ux)*(.115+Math.abs(ux)*2*(lim-.115));else cy=.5+Math.sign(uy)*(.115+Math.abs(uy)*2*(lim-.115));cx=clamp(cx,size+stroke/2,1-size-stroke/2);cy=clamp(cy,size+stroke/2,1-size-stroke/2);}
+ let local=k===0?[[-1,-1],[1,-1],[1,1],[-1,1]].map(p=>p.map(v=>v/Math.SQRT2)):k===1?[[0,-aspect],[1,aspect*.5],[-1,aspect*.5]].map(p=>p.map(v=>v/Math.max(aspect,Math.hypot(1,aspect*.5)))):[];
+ let pts=k===2?Array.from({length:32},(_,i)=>[cx+size*Math.cos(i*TAU/32),cy+size*Math.sin(i*TAU/32)]):local.map(([x,y])=>[cx+size*(c*x-s*y),cy+size*(s*x+c*y)]);
+ let sides=k===2?[]:pts.map((p,i)=>Math.hypot(p[0]-pts[(i+1)%pts.length][0],p[1]-pts[(i+1)%pts.length][1]));
+ let perimeter=k===2?TAU*size:sides.reduce((a,b)=>a+b,0);
+ let target=new Float32Array(G), mask=new Float32Array(G).fill(1);
+ for(let j=0;j<16;j++){let a=j*TAU/16,u=Math.cos(a),v=Math.sin(a);let support=k===2?cx*u+cy*v+size:Math.max(...pts.map(p=>p[0]*u+p[1]*v));target[j]=(support+1.5)/3}
+ let sorted=sides.slice().sort((a,b)=>a-b);for(let j=0;j<4;j++){target[16+j]=sorted[j]||0;if(k===2)mask[16+j]=0}
+ target[20]=perimeter/2;
+ let pixels=new Float32Array(D);
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  let px=(x+.5)/N,py=(y+.5)/N,d;
+  if(k===2)d=Math.hypot(px-cx,py-cy)-size;
+  else {let inside=true,md=Infinity;for(let j=0;j<pts.length;j++){let a=pts[j],b=pts[(j+1)%pts.length],dx=b[0]-a[0],dy=b[1]-a[1],qx=px-a[0],qy=py-a[1];if(dx*qy-dy*qx<0)inside=false;let t=clamp((qx*dx+qy*dy)/(dx*dx+dy*dy));md=Math.min(md,Math.hypot(qx-t*dx,qy-t*dy))}d=inside?-md:md}
+  let v=clamp(.5-(filled?d:Math.abs(d)-stroke/2)*N);
+  if(noise){v=clamp(v*.74+(r()-.5)*.52);if(r()<.025)v=r()}
+  pixels[y*N+x]=v;
+ }
+ const ring=[];
+ if(k===2){for(let i=0;i<16;i++)ring.push([cx+size*Math.cos(i*TAU/16),cy+size*Math.sin(i*TAU/16)])}
+ else {let edge=0,base=0;for(let i=0;i<16;i++){let t=perimeter*i/16;while(edge<sides.length-1&&base+sides[edge]<t){base+=sides[edge];edge++}let a=pts[edge],b=pts[(edge+1)%pts.length],f=(t-base)/sides[edge];ring.push([a[0]+f*(b[0]-a[0]),a[1]+f*(b[1]-a[1])])}}
+ let turns=ring.map((b,i)=>{let a=ring[(i+15)%16],c=ring[(i+1)%16],ux=b[0]-a[0],uy=b[1]-a[1],vx=c[0]-b[0],vy=c[1]-b[1];return Math.abs(Math.atan2(ux*vy-uy*vx,ux*vx+uy*vy))/Math.PI}).sort((a,b)=>a-b);
+ let rel=[];for(let offset of [2,4,6,8]){let chords=ring.map((a,i)=>{let b=ring[(i+offset)%16];return 2*Math.hypot(a[0]-b[0],a[1]-b[1])/perimeter});rel.push(chords.reduce((a,b)=>a+b,0)/16,Math.min(...chords))}
+ rel.push(...turns);
+ return {k,pixels,pts,sides,perimeter,target,mask,cx,cy,radius:k===2?size:null,filled,mode,ring,rel};
+}
+function model(seed){let r=rng(seed),w=new Float32Array(H*D),v=new Float32Array(O*H),b=new Float32Array(H),a=new Float32Array(O);
+ for(let i=0;i<w.length;i++)w[i]=(r()-.5)*Math.sqrt(12/D);
+ for(let i=0;i<v.length;i++)v[i]=(r()-.5)*Math.sqrt(12/H);
+ return {w,v,b,a}}
+function forward(m,x){let h=new Float32Array(H),z=new Float32Array(O);for(let i=0;i<H;i++){let t=m.b[i],o=i*D;for(let j=0;j<D;j++)t+=m.w[o+j]*x[j];h[i]=Math.tanh(t)}
+ for(let i=0;i<O;i++){let t=m.a[i];for(let j=0;j<H;j++)t+=m.v[i*H+j]*h[j];z[i]=t}
+ let mx=Math.max(z[0],z[1],z[2]),sum=0;for(let i=0;i<3;i++){z[i]=Math.exp(z[i]-mx);sum+=z[i]}for(let i=0;i<3;i++)z[i]/=sum;
+ for(let i=3;i<O;i++)z[i]=1/(1+Math.exp(-z[i]));
+ return {h,z}}
+function train(m,s,geo,lr=.035,weight=5){let {h,z}=forward(m,s.pixels),g=new Float32Array(O),back=new Float32Array(H);
+ for(let i=0;i<3;i++)g[i]=z[i]-(i===s.k?1:0);
+ if(geo)for(let i=0;i<G;i++){let p=z[i+3];g[i+3]=weight*(geo===2?.5:1)*2/G*s.mask[i]*(p-s.target[i])*p*(1-p)}
+ if(geo===2)for(let i=0;i<R;i++){let p=z[3+G+i];g[3+G+i]=weight*.5*2/R*(p-s.rel[i])*p*(1-p)}
+ for(let i=0;i<O;i++){let off=i*H;for(let j=0;j<H;j++){back[j]+=g[i]*m.v[off+j];m.v[off+j]-=lr*g[i]*h[j]}m.a[i]-=lr*g[i]}
+ for(let j=0;j<H;j++){let delta=lr*back[j]*(1-h[j]*h[j]);m.b[j]-=delta;let off=j*D;for(let i=0;i<D;i++)if(s.pixels[i]!==0)m.w[off+i]-=delta*s.pixels[i]}
+ return predict(z)===s.k}
+const predict=z=>z[0]>=z[1]&&z[0]>=z[2]?0:z[1]>=z[2]?1:2;
+
+function median(a){let b=a.slice().sort((x,y)=>x-y);return (b[(b.length-1)>>1]+b[b.length>>1])/2}
+function baseline(seed,n=600){let r=rng(seed),bins=Array.from({length:G+R},()=>[]);for(let i=0;i<n;i++){let s=sample(r,i%3);for(let j=0;j<G;j++)if(s.mask[j])bins[j].push(s.target[j]);s.rel.forEach((v,j)=>bins[G+j].push(v))}return bins.map(median)}
+
+const keys=['control','red','red2','center','normalize','contour'], labels=['Control','Red','Red II','III-A','III-B','III-C'];
+function cross(a,b,c){return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])}
+function hull(points){let a=points.slice().sort((p,q)=>p[0]-q[0]||p[1]-q[1]);if(a.length<3)return a;let l=[],u=[];for(let p of a){while(l.length>=2&&cross(l[l.length-2],l[l.length-1],p)<=1e-10)l.pop();l.push(p)}for(let i=a.length-1;i>=0;i--){let p=a[i];while(u.length>=2&&cross(u[u.length-2],u[u.length-1],p)<=1e-10)u.pop();u.push(p)}l.pop();u.pop();return l.concat(u)}
+function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
+function lengths(p){return p.map((a,i)=>dist(a,p[(i+1)%p.length]))}
+function ringOf(p,n){let lens=lengths(p),L=lens.reduce((a,b)=>a+b,0),j=0,base=0,result=[];for(let i=0;i<n;i++){let t=L*i/n;while(j<p.length-1&&base+lens[j]<t){base+=lens[j];j++}let a=p[j],b=p[(j+1)%p.length],f=lens[j]?(t-base)/lens[j]:0;result.push([a[0]+f*(b[0]-a[0]),a[1]+f*(b[1]-a[1])])}return {ring:result,L}}
+function turn(p,i,d=1){let a=p[(i+p.length-d)%p.length],b=p[i],c=p[(i+d)%p.length],ux=b[0]-a[0],uy=b[1]-a[1],vx=c[0]-b[0],vy=c[1]-b[1];return Math.abs(Math.atan2(ux*vy-uy*vx,ux*vx+uy*vy))/Math.PI}
+function simplify(p,tol){let q=p.slice();while(q.length>3){let m=Infinity,j=-1;for(let i=0;i<q.length;i++){let a=q[(i+q.length-1)%q.length],b=q[i],c=q[(i+1)%q.length],d=Math.abs(cross(a,c,b))/Math.max(1e-9,dist(a,c));if(d<m){m=d;j=i}}if(m>tol)break;q.splice(j,1)}return q}
+function detect(x){let seen=new Uint8Array(D),best=[],queue=new Int32Array(D);for(let i=0;i<D;i++){if(seen[i]||x[i]<.40)continue;let head=0,tail=1;queue[0]=i;seen[i]=1;while(head<tail){let j=queue[head++],a=j%N,b=j/N|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){let xx=a+dx,yy=b+dy;if(xx<0||xx>=N||yy<0||yy>=N)continue;let k=yy*N+xx;if(!seen[k]&&x[k]>=.40){seen[k]=1;queue[tail++]=k}}}if(tail>best.length)best=Array.from(queue.slice(0,tail))}
+ if(best.length<3)return {valid:false,cx:.5,cy:.5,span:.4,polygon:[],ring:[],simplified:[],n:best.length,mask:new Float32Array(D),direct:null};
+ let pts=[],mask=new Float32Array(D);for(let j of best){pts.push([(j%N+.5)/N,((j/N|0)+.5)/N]);mask[j]=1}let p=hull(pts);if(p.length<3)return {valid:false,cx:.5,cy:.5,span:.4,polygon:p,ring:[],simplified:p,n:best.length,mask,direct:null};
+ let xs=p.map(v=>v[0]),ys=p.map(v=>v[1]),minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys),cx=(minx+maxx)/2,cy=(miny+maxy)/2,span=Math.max(maxx-minx,maxy-miny,1/N);
+ let q=simplify(p,Math.max(.017,span*.065)),start=0;for(let i=1;i<p.length;i++)if(turn(p,i)>turn(p,start))start=i;
+ p=p.slice(start).concat(p.slice(0,start));let {ring,L}=ringOf(p,32),smallRing=ring.filter((_,i)=>i%2===0),rel=[];
+ for(let offset of [2,4,6,8]){let d=smallRing.map((a,i)=>2*dist(a,smallRing[(i+offset)%16])/L);rel.push(d.reduce((a,b)=>a+b,0)/16,Math.min(...d))}
+ rel.push(...smallRing.map((_,i)=>turn(smallRing,i)).sort((a,b)=>a-b));
+ let pred=q.length===3?1:q.length===4?0:2;let sides=lengths(q).sort((a,b)=>a-b),direct=[];
+ for(let j=0;j<16;j++){let a=j*TAU/16,u=Math.cos(a),v=Math.sin(a);direct.push((Math.max(...p.map(t=>t[0]*u+t[1]*v))+1.5)/3)}
+ for(let j=0;j<4;j++)direct.push(sides[j]||0);direct.push(L/2,...rel);
+ return {valid:true,cx,cy,span,polygon:p,ring,simplified:q,n:best.length,mask,direct,pred,L};
+}
+function bilinear(x,u,v){let a=u*N-.5,b=v*N-.5,i=Math.floor(a),j=Math.floor(b),f=a-i,g=b-j;let get=(x0,y0)=>x0>=0&&x0<N&&y0>=0&&y0<N?x[y0*N+x0]:0;return get(i,j)*(1-f)*(1-g)+get(i+1,j)*f*(1-g)+get(i,j+1)*(1-f)*g+get(i+1,j+1)*f*g}
+function warp(x,e,scale){let out=new Float32Array(D);for(let j=0;j<N;j++)for(let i=0;i<N;i++)out[j*N+i]=bilinear(x,e.cx+((i+.5)/N-.5)/scale,e.cy+((j+.5)/N-.5)/scale);return out}
+function contourInput(e){let x=new Float32Array(D);if(!e.valid)return x;let p=e.ring,L=e.L,at=0;
+ // 64 local coordinates followed by 512 phase-independent sorted chord features, 128 turns, 32 radial distances.
+ for(let a of p){x[at++]=clamp(.5+(a[0]-e.cx)/e.span);x[at++]=clamp(.5+(a[1]-e.cy)/e.span)}
+ for(let d=1;d<=16;d++){let vals=p.map((a,i)=>2*dist(a,p[(i+d)%32])/L).sort((a,b)=>a-b);for(let v of vals)x[at++]=clamp(v)}
+ for(let d of [1,2,4,8])for(let v of p.map((_,i)=>turn(p,i,d)).sort((a,b)=>a-b))x[at++]=v;
+ for(let v of p.map(a=>dist(a,[e.cx,e.cy])/e.span).sort((a,b)=>a-b))x[at++]=clamp(v);
+ return x;
+}
+function transformedTarget(s,e,scale){let t=Float32Array.from(s.target);for(let j=0;j<16;j++){let a=j*TAU/16,u=Math.cos(a),v=Math.sin(a);t[j]=((s.target[j]*3-1.5-e.cx*u-e.cy*v)*scale+.5*(u+v)+1.5)/3}for(let j=16;j<G;j++)t[j]*=scale;return t}
+function undo(p,e,scale){let a=Array.from(p);for(let j=0;j<16;j++){let t=j*TAU/16,u=Math.cos(t),v=Math.sin(t);a[j]=((p[j]*3-1.5-.5*(u+v))/scale+e.cx*u+e.cy*v+1.5)/3}for(let j=16;j<G;j++)a[j]/=scale;return a}
+function eyes(s){let e=detect(s.pixels),scale=clamp(.40/e.span,.5,3),a=warp(s.pixels,e,1),b=warp(s.pixels,e,scale),c=contourInput(e);
+ return {e,scale,inputs:[s.pixels,s.pixels,s.pixels,a,b,c],targets:[s.target,s.target,s.target,transformedTarget(s,e,1),transformedTarget(s,e,scale),transformedTarget(s,e,scale)]}}
+function lesson(models,s,weight){let v=eyes(s);return models.map((m,i)=>train(m,{...s,pixels:v.inputs[i],target:v.targets[i]},Math.min(i,2),.035,weight))}
+function observe(models,s){let v=eyes(s),z=models.map((m,i)=>Array.from(forward(m,v.inputs[i]).z)),p=z.map((a,i)=>i<3?a.slice(3):undo(a.slice(3),v.e,i===3?1:v.scale));return {...v,z,p,labels:z.map(predict)}}
+function templates(seed,n=600){let r=rng(seed),bins=Array.from({length:3},()=>Array.from({length:R},()=>[]));for(let i=0;i<n;i++){let s=sample(r,i%3);s.rel.forEach((v,j)=>bins[s.k][j].push(v))}return bins.map(b=>b.map(median))}
+function evaluate(models,blind,template,seed,mode,n=180,details=false){
+ let r=rng(seed),all=[...keys,'raster','blind'],out={},rows=[],pairs={},sideN=0,fail=0,templ={};for(let k of all){out[k]={correct:0,confusion:Array.from({length:3},()=>[0,0,0]),support:0,side:0,perimeter:0,chord:0,turn:0,bias:0};if(keys.includes(k))templ[k]={chord:0,turn:0}}for(let k of keys.slice(3))pairs[k]={onlyNew:0,onlyRed2:0};
+ for(let i=0;i<n;i++){let s=sample(r,i%3,mode),v=observe(models,s),e=v.e,ps=[...v.labels,e.valid?e.pred:-1,null],pp=[...v.p,e.direct||blind,blind];fail+=+!e.valid;sideN+=s.k===2?0:4;
+ let row={truth:s.k,points:s.pts,ring:s.ring,sides:s.sides,perimeter:s.perimeter,radius:s.radius,relation:s.rel,filled:s.filled,eye:{valid:e.valid,cx:e.cx,cy:e.cy,span:e.span,scale:v.scale,hull:e.polygon},predictions:{}};
+ for(let j=0;j<all.length;j++){let name=all[j],m=out[name],p=pp[j],label=ps[j];if(label!==null&&label>=0){m.correct+=+(label===s.k);m.confusion[s.k][label]++}
+ for(let k=0;k<16;k++)m.support+=Math.abs(p[k]-s.target[k])*3;
+ for(let k=16;k<20;k++)if(s.mask[k])m.side+=Math.abs(p[k]-s.target[k]);
+ m.perimeter+=Math.abs(p[20]-s.target[20])*2;m.bias+=(p[20]-s.target[20])*2;
+ for(let k=0;k<8;k++)m.chord+=Math.abs(p[G+k]-s.rel[k])/2;
+ for(let k=8;k<R;k++)m.turn+=Math.abs(p[G+k]-s.rel[k])*180;
+ if(j<6){let t=template[label];for(let k=0;k<8;k++)templ[name].chord+=Math.abs(t[k]-s.rel[k])/2;for(let k=8;k<R;k++)templ[name].turn+=Math.abs(t[k]-s.rel[k])*180}
+ if(details)row.predictions[name]={label,probabilities:j<6?v.z[j].slice(0,3):null,supports:p.slice(0,16).map(x=>3*x-1.5),sides:p.slice(16,20),perimeter:2*p[20],relation:p.slice(G,G+R)};
+ }
+ for(let j=3;j<6;j++){pairs[keys[j]].onlyNew+=+(ps[j]===s.k&&ps[2]!==s.k);pairs[keys[j]].onlyRed2+=+(ps[2]===s.k&&ps[j]!==s.k)}
+ if(details)rows.push(row);
+ }
+ for(let v of Object.values(out)){v.support/=16*n;v.side/=sideN;v.perimeter/=n;v.bias/=n;v.chord/=8*n;v.turn/=16*n}for(let v of Object.values(templ)){v.chord/=8*n;v.turn/=16*n}
+ return {mode,seed,n,metrics:out,template:templ,pairs,eyeFailures:fail,rows};
+}
+return {N,D,H,G,R,names,keys,labels,rng,sample,model,forward,train,lesson,observe,evaluate,predict,baseline,templates,eyes};
+})();
+const $=id=>document.getElementById(id), modes=['standard','scale','position','transfer','noise'],keys=C.keys,labels=C.labels,colors=['blue','red','violet','green','gold','cyan'],names=C.names,all=[...keys,'raster'],allLabels=[...labels,'Raster rule'];let models,blind,templates,trainR,runSeed,weight,step,acc,history,examIndex,active=false,phase='',remaining=0,token=0;
+const fmt=x=>Number(x).toFixed(3),pct=(a,n)=>n?(a*100/n).toFixed(1)+'%':'—';
+function status(s){$('status').textContent=s}
+function lock(){for(let id of ['go','reset','exam','fresh','export','seed','amount'])$(id).disabled=active;$('weight').disabled=active||step>0;$('stop').disabled=phase!=='train'}
+function stats(){$('steps').textContent=step.toLocaleString();$('stats').innerHTML=labels.map((l,i)=>'<div class="agent"><small class="'+colors[i]+'">'+l+'</small><div class="big '+colors[i]+'">'+pct(acc[i].reduce((a,b)=>a+b,0),acc[i].length)+'</div><small>last 100</small></div>').join('')}
+function reset(){token++;active=false;phase='';runSeed=(Number($('seed').value)||42)>>>0;weight=Math.max(0,Math.min(20,Number($('weight').value)||0));models=keys.map(()=>C.model(runSeed));blind=C.baseline(runSeed^0x2a9e9d43);templates=C.templates(runSeed^0x6b2a6d91);trainR=C.rng(runSeed^0x12345678);step=0;acc=keys.map(()=>[]);history=[];examIndex=0;$('examTable').innerHTML='<p>No exam taken.</p>';['metrics','templates','conf','history'].forEach(id=>$(id).innerHTML='');show(C.sample(C.rng(runSeed^0x55aa55aa),0));stats();lock();status('Ready · independent calibration complete. Take the fixed exam at zero lessons.')}
+function draw(id,x){let g=$(id).getContext('2d'),im=g.createImageData(32,32);for(let i=0;i<1024;i++){let v=Math.round(x[i]*255);im.data.set([v,v,v,255],i*4)}g.putImageData(im,0,0)}
+function show(s){let v=C.observe(models,s),e=v.e;draw('raw',s.pixels);draw('center',v.inputs[3]);draw('normalized',v.inputs[4]);let g=$('hull').getContext('2d'),S=256;g.fillStyle='#090c10';g.fillRect(0,0,S,S);for(let j=0;j<1024;j++)if(e.mask[j]){g.fillStyle='#273d4a';g.fillRect((j%32)*8,(j/32|0)*8,8,8)}if(e.valid){g.strokeStyle='#80dbe8';g.lineWidth=2;g.beginPath();e.polygon.forEach((p,i)=>i?g.lineTo(p[0]*S,p[1]*S):g.moveTo(p[0]*S,p[1]*S));g.closePath();g.stroke();g.fillStyle='#eac47f';for(let p of e.ring){g.beginPath();g.arc(p[0]*S,p[1]*S,2.7,0,Math.PI*2);g.fill()}}
+ let h=$('signal').getContext('2d');h.fillStyle='#090c10';h.fillRect(0,0,640,130);h.strokeStyle='#33404e';h.beginPath();h.moveTo(10,120);h.lineTo(630,120);h.stroke();if(e.valid){h.strokeStyle='#80dbe8';h.lineWidth=2;h.beginPath();e.ring.forEach((b,i)=>{let a=e.ring[(i+31)%32],c=e.ring[(i+1)%32],ux=b[0]-a[0],uy=b[1]-a[1],vx=c[0]-b[0],vy=c[1]-b[1],t=Math.abs(Math.atan2(ux*vy-uy*vx,ux*vx+uy*vy))/Math.PI,x=10+i*20,y=120-t*110;i?h.lineTo(x,y):h.moveTo(x,y)});h.stroke()}
+ $('facts').textContent=names[s.k]+' / '+s.mode+' / '+(s.filled?'filled':'outline')+' · raster: '+(e.valid?e.n+' pixels, '+e.simplified.length+' simplified corners, scale '+fmt(v.scale):'no usable hull')+' · true perimeter '+fmt(s.perimeter);
+ $('pred').innerHTML=labels.map((l,i)=>'<div class="agent"><small class="'+colors[i]+'">'+l+'</small><div>'+names[v.labels[i]]+'</div><small>'+pct(v.z[i][v.labels[i]],1)+'</small></div>').join('')+'<div class="agent"><small>Raster rule</small><div>'+(e.valid?names[e.pred]:'abstain')+'</div><small>no learning</small></div>';
+}
+function tick(t){if(!active||phase!=='train'||token!==t)return;let start=performance.now(),s;do{s=C.sample(trainR,Math.floor(trainR()*3));C.lesson(models,s,weight).forEach((v,i)=>{acc[i].push(+v);if(acc[i].length>100)acc[i].shift()});step++;remaining--}while(remaining>0&&performance.now()-start<12);show(s);stats();if(remaining>0){status('Training · '+remaining.toLocaleString()+' remaining');requestAnimationFrame(()=>tick(t))}else{active=false;phase='';lock();status('Lesson complete. Ready for exam.')}}
+$('go').onclick=()=>{if(active)return;if(step===0){if(((Number($('seed').value)||42)>>>0)!==runSeed)reset();weight=Math.max(0,Math.min(20,Number($('weight').value)||0))}else if(((Number($('seed').value)||42)>>>0)!==runSeed){status('Choose New run to change seed.');return}remaining=Math.max(1,Math.min(100000,Math.floor(Number($('amount').value)||2000)));active=true;phase='train';let t=++token;lock();requestAnimationFrame(()=>tick(t))};
+$('stop').onclick=()=>{token++;active=false;phase='';lock();status('Paused at '+step+' lessons.')};$('reset').onclick=reset;
+function tbl(head,rows){return '<table><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'}
+function render(suites){$('examTable').innerHTML=tbl(['Suite',...allLabels,'Eye failures'],suites.map(s=>[s.mode,...all.map(k=>pct(s.metrics[k].correct,s.n)),s.eyeFailures]));
+ $('metrics').innerHTML=suites.map(s=>'<h3>'+s.mode+'</h3>'+tbl(['Metric',...labels.slice(1),'Raster','Blind'],[['support','Boundary'],['side','Side'],['perimeter','Perimeter'],['bias','Signed perimeter bias'],['chord','Chords'],['turn','Turns °']].map(([k,l])=>[l,...[...keys.slice(1),'raster','blind'].map(a=>a==='red'&&(k==='chord'||k==='turn')?'untrained':fmt(s.metrics[a][k]))]))).join('');
+ $('templates').innerHTML=suites.map(s=>'<h3>'+s.mode+'</h3>'+tbl(['Learner','Actual chord','Template chord','Actual turn °','Template turn °'],keys.slice(2).map((k,i)=>[labels[i+2],fmt(s.metrics[k].chord),fmt(s.template[k].chord),fmt(s.metrics[k].turn),fmt(s.template[k].turn)]))).join('');
+ $('conf').innerHTML=suites.map(s=>'<h3>'+s.mode+'</h3><small>'+keys.slice(3).map((k,i)=>labels[i+3]+' only / II only: '+s.pairs[k].onlyNew+'/'+s.pairs[k].onlyRed2).join(' · ')+'</small><div class="grid">'+all.map((k,i)=>'<div><b>'+allLabels[i]+'</b>'+tbl(['Truth / pred','Sq','Tri','Cir'],s.metrics[k].confusion.map((a,j)=>[['Sq','Tri','Cir'][j],...a]))+'</div>').join('')+'</div>').join('');
+ $('history').innerHTML=tbl(['Lessons / exam','Suite',...allLabels],history.slice().reverse().flatMap(h=>h.suites.map(s=>[h.step+' / '+h.examIndex,s.mode,...all.map(k=>pct(s.metrics[k].correct,s.n))])));}
+function exam(fresh){if(active)return;if(fresh)examIndex++;active=true;phase='exam';lock();const seed=(runSeed^0x76543210^Math.imul(examIndex,0x9e3779b9))>>>0,suites=[];let i=0;function next(){try{status('Frozen exam · '+modes[i]+' ('+(i+1)+'/5)');const offset={standard:0,transfer:1,noise:2,scale:3,position:4}[modes[i]];suites.push(C.evaluate(models,blind,templates,(seed+offset)>>>0,modes[i],180,true));i++;if(i<modes.length){setTimeout(next,20);return}history.push({step,examIndex,seed,weight,suites});render(suites);show(C.sample(C.rng(seed),0));status('Exam '+examIndex+' complete · '+step+' lessons · weights unchanged.')}catch(e){status('Exam error: '+e.message)}active=false;phase='';lock()}setTimeout(next,30)}
+$('exam').onclick=()=>exam(false);$('fresh').onclick=()=>exam(true);$('export').onclick=()=>{let data={version:'geometry-school-v3',runSeed,weight,step,architecture:{N:32,H:32,learningRate:.035,geometry:21,relationships:24},blindCalibration:{seed:(runSeed^0x2a9e9d43)>>>0,n:600,medians:blind},templateCalibration:{seed:(runSeed^0x6b2a6d91)>>>0,n:600,medians:templates},history};let url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='red-geometry-v3-'+runSeed+'-'+step+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};reset();
+</script></body></html>
