@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>WRKMAN FORM / 002</title><style>*{box-sizing:border-box}body{margin:0;background:#0c1016;color:#e2ded5;font:14px system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:14px}h1{font-size:25px;margin:5px 0;color:#dfbb86}p{color:#a4aeb8;line-height:1.4}canvas{width:100%;height:min(55vh,550px);display:block;touch-action:none;user-select:none;border:1px solid #39424b;border-radius:12px}button,select,textarea{background:#202a34;color:#f4f0e7;border:1px solid #52606a;border-radius:7px;padding:9px;font:inherit}button{min-height:42px;cursor:pointer}textarea{width:100%;min-height:95px;font:14px monospace}section{margin:12px 0;display:flex;gap:7px;flex-wrap:wrap;align-items:center}pre{white-space:pre-wrap;overflow:auto;max-height:230px;background:#151e26;padding:10px;border-radius:8px;font-size:12px}code{color:#e0b980}small{color:#aab3bc}#status{color:#8be4c5}label{display:flex;align-items:center;gap:5px}</style></head><body><main><small>WRKMAN FORGE / AI INSTRUMENTS / 002</small><h1>FORM · Clay chamber</h1><p>A reversible implicit-surface sculpting bench. Drag to orbit; switch between the original assembly and fused clay.</p><canvas id="view"></canvas><section><button data-pose="square">Square pose</button><button data-pose="circle">Circle pose</button><button data-pose="neutral">Neutral</button><button id="front">Front</button><button id="wire">Wireframe</button><label><input id="guides" type="checkbox" checked> Guides</label><label>Zoom <input id="zoom" type="range" min=".6" max="2" step=".05" value="1"></label></section><section><button id="clay">Clay</button><button id="assembly">Assembly</button><button id="undo">Undo sculpt</button><button id="clear">Clear brushes</button><label><input id="mirror" type="checkbox"> Mirror X</label></section><section><label>Blend <input id="blend" type="range" min="0" max=".1" step=".005" value=".045"></label><label>Grid <select id="resolution"><option value=".045">Coarse</option><option value=".032" selected>Standard</option><option value=".022">Fine</option><option value=".06">Draft</option></select></label></section><small id="stats"></small><section><button id="nose">Add nose</button><button id="eyes">Carve sockets</button><button id="chest">Inflate chest</button><button id="example">Face study</button></section><section><select id="part"></select><button id="obj">Export OBJ</button><button id="json">Export state</button></section><h2>Command port</h2><textarea id="cmd" spellcheck="false">{"op":"union","center":[0,1.61,0.092],"radius":0.038}</textarea><section><button id="run">Execute JSON</button><span id="status" role="status"></span></section><details><summary>Tool contract for agents</summary><pre>Coordinates: X lateral, Y up, Z front, meters.
+{"op":"inspect"}
+{"op":"reset","pose":"square"}
+{"op":"add","id":"nose","center":[0,1.62,0.09],"radii":[0.02,0.035,0.025]}
+{"op":"move","id":"head","delta":[0,0.02,0]}
+{"op":"scale","id":"head","factors":[1,1.1,1]}
+{"op":"orient","id":"head","axis":[0,1,0.2]}
+{"op":"remove","id":"nose"}
+Clay commands (meters):
+{"op":"mode","value":"clay"}
+{"op":"union","center":[0,1.61,0.092],"radius":0.038}
+{"op":"subtract","center":[0.045,1.65,0.085],"radius":0.026}
+{"op":"inflate","center":[0.09,1.36,0.09],"radius":0.11,"strength":0.025}
+{"op":"smooth","radius":0.045}
+{"op":"mirror","enabled":true}
+{"op":"resolution","step":0.032}
+{"op":"undo"} / {"op":"clear"}
+Sculpt batches are atomic; assembly edits, reset and undo are individual commands. Switch to assembly for primitive edits. Reset clears brushes. Undo covers sculpt settings and strokes, not assembly edits. Mirror applies to subsequent brushes.
+Browser API: window.form.execute(command), .batch(commands),
+.inspect(), .mesh(), .obj(). No network or remote agent bridge.
+Reset replaces scene. Individual part moves do not propagate.</pre></details><section><b>Inspection</b><button id="copy">Copy state</button></section><pre id="output"></pre><p>Prototype 002. Sampled implicit field, approximate anatomy, no rig or remote agent bridge. Thin features can disappear at coarse resolution. Sculpt strokes remain in world coordinates; pose reset clears them. Guides are illustrative.</p></main><script>function engine(){
+ const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,k)=>a.map(v=>v*k),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.hypot(...a),unit=a=>mul(a,1/(len(a)||1));
+ const validVec=v=>Array.isArray(v)&&v.length===3&&v.every(x=>typeof x==="number"&&Number.isFinite(x)&&Math.abs(x)<=10);
+ let parts=[],pose="square";
+ function primitive(id,c,r,axis=[0,1,0],color="#c4a480"){
+  if(typeof id!=="string"||!/^[a-zA-Z0-9_-]{1,40}$/.test(id)||!validVec(c)||!validVec(r)||r.some(x=>x<.002)||!validVec(axis)||len(axis)<.001||!/^#[0-9a-f]{6}$/i.test(color))throw Error("Invalid primitive fields");
+  if(parts.some(p=>p.id===id)||parts.length>=100)throw Error("Duplicate ID or 100-part limit");
+  parts.push({id,c:[...c],r:[...r],axis:unit(axis),color});
+ }
+ function segment(id,a,b,rx,rz,color){primitive(id,mul(add(a,b),.5),[rx,len(sub(b,a))*.61,rz],sub(b,a),color)}
+ function reset(p="square"){
+  if(!["square","circle","neutral"].includes(p))throw Error("Unknown pose");parts=[];pose=p;
+  primitive("head",[0,1.62,0],[.088,.116,.092]);
+  primitive("neck",[0,1.485,0],[.058,.077,.059]);
+  primitive("chest",[0,1.32,0],[.182,.213,.108]);
+  primitive("abdomen",[0,1.115,0],[.126,.163,.088]);
+  primitive("pelvis",[0,.94,0],[.145,.125,.102]);
+  for(const s of [-1,1]){
+   const k=s<0?"L":"R", pt=(x,y,z=0)=>[s*x,y,z];
+   const shoulder=pt(.175,1.405), elbow=p==="neutral"?pt(.22,1.12):p==="circle"?pt(.435,1.52):pt(.455,1.405), wrist=p==="neutral"?pt(.23,.87):p==="circle"?pt(.66,1.64):pt(.71,1.405);
+   const hand=add(wrist,mul(unit(sub(wrist,elbow)),.085));
+   primitive(k+"_shoulder",shoulder,[.073,.079,.071]);segment(k+"_upper_arm",shoulder,elbow,.058,.059);
+   primitive(k+"_elbow",elbow,[.042,.045,.043]);segment(k+"_forearm",elbow,wrist,.045,.043);segment(k+"_hand",wrist,hand,.038,.025);
+   const hip=pt(.081,.94),knee=p==="circle"?pt(.235,.53):pt(.09,.49),ankle=p==="circle"?pt(.38,.13):pt(.09,.075);
+   segment(k+"_thigh",hip,knee,.083,.081);primitive(k+"_knee",knee,[.052,.059,.052]);segment(k+"_shin",knee,ankle,.052,.054);
+   primitive(k+"_foot",add(ankle,[0,-.026,.047]),[.049,.049,.109]);
+  }
+ }
+ function mesh(){
+  let vertices=[],faces=[];const N=16,M=10;
+  for(const p of parts){
+   const y=unit(p.axis),x=unit(cross(y,Math.abs(y[2])>.9?[1,0,0]:[0,0,1])),z=cross(x,y),base=vertices.length;
+   const push=(a,b,c)=>vertices.push(add(p.c,add(add(mul(x,a*p.r[0]),mul(y,b*p.r[1])),mul(z,c*p.r[2]))));
+   push(0,1,0);for(let i=1;i<M;i++)for(let j=0;j<N;j++){const t=Math.PI*i/M,f=2*Math.PI*j/N;push(Math.sin(t)*Math.cos(f),Math.cos(t),Math.sin(t)*Math.sin(f));}push(0,-1,0);
+   const ix=(i,j)=>base+1+(i-1)*N+(j%N), face=(a,b,c)=>faces.push({v:[a,b,c],id:p.id,color:p.color});
+   for(let j=0;j<N;j++){face(base,ix(1,j+1),ix(1,j));for(let i=1;i<M-1;i++){const a=ix(i,j),b=ix(i+1,j),c=ix(i+1,j+1),d=ix(i,j+1);face(a,c,b);face(a,d,c)}face(ix(M-1,j),ix(M-1,j+1),vertices.length-1);}
+  }return {vertices,faces}
+ }
+ function inspect(){const m=mesh(),bounds=[0,1,2].map(i=>[Math.min(...m.vertices.map(v=>v[i])),Math.max(...m.vertices.map(v=>v[i]))]);return {pose,parts:JSON.parse(JSON.stringify(parts)),vertices:m.vertices.length,triangles:m.faces.length,bounds_m:bounds,height_m:bounds[1][1]-bounds[1][0],width_m:bounds[0][1]-bounds[0][0],coordinate_system:"X lateral, Y up, Z front; meters",topology:"separate overlapping closed ellipsoids; not a unified surface"}}
+ function execute(c){
+  if(!c||typeof c!=="object")throw Error("Expected a JSON command");const p=parts.find(p=>p.id===c.id);
+  switch(c.op){
+   case "reset":reset(c.pose);break;
+   case "add":primitive(c.id,c.center,c.radii,c.axis,c.color);break;
+   case "move":if(!p||!validVec(c.delta)||!validVec(add(p.c,c.delta)))throw Error("Invalid ID or delta");p.c=add(p.c,c.delta);break;
+   case "scale":if(!p||!validVec(c.factors)||!validVec(p.r.map((v,i)=>v*c.factors[i]))||p.r.some((v,i)=>v*c.factors[i]<.002))throw Error("Invalid scale");p.r=p.r.map((v,i)=>v*c.factors[i]);break;
+   case "orient":if(!p||!validVec(c.axis)||len(c.axis)<.001)throw Error("Invalid axis");p.axis=unit(c.axis);break;
+   case "remove":if(!p||parts.length===1)throw Error("Unknown ID or last part");parts=parts.filter(x=>x!==p);break;
+   case "inspect":break;
+   default:throw Error("Unknown op: "+c.op)
+  }return inspect();
+ }
+ function batch(commands){const old=JSON.stringify({parts,pose});try{if(!Array.isArray(commands)||commands.length>100)throw Error("Expected up to 100 commands");for(const c of commands)execute(c);return inspect()}catch(e){const s=JSON.parse(old);parts=s.parts;pose=s.pose;throw e}}
+ function obj(){const m=mesh();let out="# WRKMAN FORM 001 - meters\n"+m.vertices.map(v=>"v "+v.map(n=>n.toFixed(6)).join(" ")).join("\n")+"\n",last="";for(const f of m.faces){if(f.id!==last){last=f.id;out+="g "+last+"\n"}out+="f "+f.v.map(i=>i+1).join(" ")+"\n"}return out}
+ reset();return {execute,batch,inspect,mesh,obj,cross,sub,dot,unit};
+}
+function claySurface(parts,brushes,k,step){
+ const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const d=Math.hypot(...a)||1;return a.map(x=>x/d)};
+ const smin=(a,b,k)=>{if(k<=0)return Math.min(a,b);const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25};
+ const ps=parts.map(p=>{const y=norm(p.axis),x=norm(cross(y,Math.abs(y[2])>.9?[1,0,0]:[0,0,1])),z=cross(x,y);return {...p,x,y,z}});
+ const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+ function bounds(c,r){for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],c[i]-r[i]);hi[i]=Math.max(hi[i],c[i]+r[i])}}
+ for(const p of ps)bounds(p.c,[0,1,2].map(i=>Math.hypot(p.x[i]*p.r[0],p.y[i]*p.r[1],p.z[i]*p.r[2])));
+ for(const b of brushes)if(b.op!=="subtract")for(const c of b.centers)bounds(c,[b.radius+b.strength,b.radius+b.strength,b.radius+b.strength]);
+ const pad=step*3+k*(1+Math.log2(parts.length+brushes.length+1));for(let i=0;i<3;i++){lo[i]-=pad;hi[i]+=pad}
+ const dims=lo.map((v,i)=>Math.ceil((hi[i]-v)/step)+1),[nx,ny,nz]=dims, count=nx*ny*nz;
+ if(count>220000||dims.some(n=>n>180))throw Error("Grid exceeds 220,000 samples / 180 per axis; use coarser resolution or smaller scene");
+ function field(X,Y,Z){let d=Infinity;
+ for(const p of ps){const a=X-p.c[0],b=Y-p.c[1],c=Z-p.c[2],x=(a*p.x[0]+b*p.x[1]+c*p.x[2])/p.r[0],y=(a*p.y[0]+b*p.y[1]+c*p.y[2])/p.r[1],z=(a*p.z[0]+b*p.z[1]+c*p.z[2])/p.r[2],q=Math.sqrt(x*x+y*y+z*z),q1=Math.sqrt((x/p.r[0])**2+(y/p.r[1])**2+(z/p.r[2])**2);const f=q1>1e-10?q*(q-1)/q1:-Math.min(...p.r);d=smin(d,f,k)}
+ for(const b of brushes)for(const c of b.centers){const r=Math.hypot(X-c[0],Y-c[1],Z-c[2]);if(b.op==="union")d=smin(d,r-b.radius,k);else if(b.op==="subtract")d=-smin(-d,r-b.radius,k);else if(r<b.radius)d-=b.strength*(1-r*r/(b.radius*b.radius))**2}
+ return d===0?1e-9:d;
+ }
+ const vals=new Float32Array(count),id=(x,y,z)=>(z*ny+y)*nx+x;
+ const pos=i=>[lo[0]+(i%nx)*step,lo[1]+(Math.floor(i/nx)%ny)*step,lo[2]+Math.floor(i/(nx*ny))*step];
+ for(let z=0;z<nz;z++)for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const i=id(x,y,z),v=field(lo[0]+x*step,lo[1]+y*step,lo[2]+z*step);if((x===0||y===0||z===0||x===nx-1||y===ny-1||z===nz-1)&&v<=0)throw Error("Surface reaches sampling boundary");vals[i]=v}
+ const vertices=[],faces=[],cache=new Map(),tets=[[0,5,1,6],[0,1,2,6],[0,2,3,6],[0,3,7,6],[0,7,4,6],[0,4,5,6]];
+ function edge(a,b){const key=Math.min(a,b)*count+Math.max(a,b);if(cache.has(key))return cache.get(key);const p=pos(a),q=pos(b),t=vals[a]/(vals[a]-vals[b]),i=vertices.length;vertices.push(p.map((v,j)=>v+(q[j]-v)*t));cache.set(key,i);return i}
+ function face(a,b,c,dir){const p=vertices[a],q=vertices[b],r=vertices[c];if(dot(cross(sub(q,p),sub(r,p)),dir)<0)[b,c]=[c,b];faces.push({v:[a,b,c],id:"clay",color:"#c79f79"})}
+ for(let z=0;z<nz-1;z++)for(let y=0;y<ny-1;y++)for(let x=0;x<nx-1;x++){
+ const cube=[id(x,y,z),id(x+1,y,z),id(x+1,y+1,z),id(x,y+1,z),id(x,y,z+1),id(x+1,y,z+1),id(x+1,y+1,z+1),id(x,y+1,z+1)];
+ if(cube.every(i=>vals[i]>0)||cube.every(i=>vals[i]<0))continue;
+ for(const t of tets){const ins=[],out=[];for(const j of t)(vals[cube[j]]<0?ins:out).push(cube[j]);if(!ins.length||!out.length)continue;
+ const avg=a=>a.reduce((s,i)=>{const p=pos(i);return s.map((v,j)=>v+p[j]/a.length)},[0,0,0]),dir=sub(avg(out),avg(ins));
+ if(ins.length===1){const a=ins[0];face(...out.map(b=>edge(a,b)),dir)}
+ else if(out.length===1){const a=out[0];face(...ins.map(b=>edge(a,b)),dir)}
+ else{const [a,b]=ins,[c,d]=out,A=edge(a,c),B=edge(a,d),C=edge(b,c),D=edge(b,d);face(A,B,D,dir);face(A,D,C,dir)}
+ }}
+ const edges=new Map(),parent=vertices.map((_,i)=>i);function root(i){while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}return i}
+ let volume=0,area=0;for(const f of faces){const [a,b,c]=f.v,p=vertices[a],q=vertices[b],r=vertices[c];volume+=dot(p,cross(q,r))/6;area+=Math.hypot(...cross(sub(q,p),sub(r,p)))/2;for(const [i,j] of [[a,b],[b,c],[c,a]]){const key=Math.min(i,j)*vertices.length+Math.max(i,j),e=edges.get(key)||[0,0];e[0]++;e[1]+=i<j?1:-1;edges.set(key,e);parent[root(i)]=root(j)}}
+ const boundsM=[0,1,2].map(i=>vertices.reduce((a,v)=>[Math.min(a[0],v[i]),Math.max(a[1],v[i])],[Infinity,-Infinity]));
+ const diagnostics={samples:count,step_m:step,components:new Set(vertices.map((_,i)=>root(i))).size,boundary_edges:[...edges.values()].filter(e=>e[0]===1).length,nonmanifold_edges:[...edges.values()].filter(e=>e[0]>2).length,orientation_errors:[...edges.values()].filter(e=>e[0]===2&&e[1]!==0).length,volume_m3:volume,area_m2:area,bounds_m:vertices.length?boundsM:null};
+ return {vertices,faces,diagnostics};
+}
+function sculptEngine(base){
+ let mode="clay",blend=.045,step=.032,mirror=false,brushes=[],cache=null,history=[];
+ const copy=x=>JSON.parse(JSON.stringify(x)),state=()=>copy({mode,blend,step,mirror,brushes}),restore=s=>{({mode,blend,step,mirror,brushes}=s);cache=null};
+ const vec=v=>Array.isArray(v)&&v.length===3&&v.every(x=>Number.isFinite(x)&&Math.abs(x)<=3);
+ function mesh(){if(mode==="assembly")return base.mesh();if(!cache)cache=claySurface(base.inspect().parts,brushes,blend,step);return cache}
+ function inspect(){const b=base.inspect(),m=mesh(),d=m.diagnostics;return {...b,mode,blend_m:blend,resolution_m:step,mirror,brushes:copy(brushes),undo_steps:history.length,vertices:m.vertices.length,triangles:m.faces.length,topology:mode==="clay"?"implicit surface; inspect connected components and edge diagnostics":"original overlapping primitives",...(d?{surface:d,bounds_m:d.bounds_m,height_m:d.bounds_m?d.bounds_m[1][1]-d.bounds_m[1][0]:0,width_m:d.bounds_m?d.bounds_m[0][1]-d.bounds_m[0][0]:0}:{})}}
+ const assemblyOps=["add","move","scale","orient","remove"];
+ function mutate(c){if(!c||typeof c!=="object")throw Error("Expected command");
+ switch(c.op){
+ case "mode":if(!["clay","assembly"].includes(c.value))throw Error("Use clay or assembly");mode=c.value;break;
+ case "smooth":if(!Number.isFinite(c.radius)||c.radius<0||c.radius>.1)throw Error("Blend radius 0–0.1 m");blend=c.radius;break;
+ case "resolution":if(![.022,.032,.045,.06].includes(c.step))throw Error("Step must be 0.022, 0.032, 0.045 or 0.06");step=c.step;break;
+ case "mirror":if(typeof c.enabled!=="boolean")throw Error("enabled must be boolean");mirror=c.enabled;break;
+ case "union":case "subtract":case "inflate":{
+ if(!vec(c.center)||!Number.isFinite(c.radius)||c.radius<.025||c.radius>.4||brushes.length>=60)throw Error("Invalid brush or 60-brush limit");
+ const strength=c.op==="inflate"?(c.strength??.025):0;if(!Number.isFinite(strength)||strength<0||strength>.1)throw Error("Strength 0–0.1 m");
+ const centers=[copy(c.center)];if(mirror&&Math.abs(c.center[0])>1e-8)centers.push([-c.center[0],c.center[1],c.center[2]]);
+ brushes.push({op:c.op,centers,radius:c.radius,strength});mode="clay";break}
+ case "clear":brushes=[];break;
+ case "inspect":return;
+ default:throw Error("Unknown sculpt command: "+c.op)
+ }cache=null;
+ }
+ function batch(cs){if(!Array.isArray(cs)||cs.length>100)throw Error("Expected up to 100 commands");
+ if(cs.some(c=>assemblyOps.includes(c?.op)))throw Error("Use individual assembly edits; sculpt batches cannot include them");
+ if(cs.some(c=>["reset","undo"].includes(c?.op)))throw Error("Reset and undo must be individual commands");
+ if(cs.every(c=>c?.op==="inspect"))return inspect();
+ const old=state();try{for(const c of cs)mutate(c);const s=inspect();if(mode==="clay"&&!s.vertices)throw Error("Sculpt erased all material");history.push(old);if(history.length>60)history.shift();s.undo_steps=history.length;return s}catch(e){restore(old);throw e}}
+ function execute(c){if(c?.op==="reset"){base.execute(c);brushes=[];history=[];cache=null;return inspect()}
+ if(c?.op==="undo"){if(history.length)restore(history.pop());return inspect()}
+ if(assemblyOps.includes(c?.op)){if(mode!=="assembly")throw Error("Switch to assembly before editing primitives");base.execute(c);history=[];cache=null;return inspect()}
+ return batch([c])}
+ function obj(){if(mode==="assembly")return base.obj();const m=mesh();return "# FORM 002 clay surface, meters\n"+m.vertices.map(v=>"v "+v.map(x=>x.toFixed(8)).join(" ")).join("\n")+"\ng clay\n"+m.faces.map(f=>"f "+f.v.map(i=>i+1).join(" ")).join("\n")+"\n"}
+ return {...base,mesh,inspect,execute,batch,obj};
+}
+(function ui(){
+ const e=window.form=sculptEngine(engine()),$=id=>document.getElementById(id),canvas=$("view"),ctx=canvas.getContext("2d");let yaw=0,pitch=0,zoom=1,drag=null,wire=false,selected="";
+ function draw(){const W=canvas.clientWidth,H=canvas.clientHeight,d=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(W*d)||canvas.height!==Math.round(H*d)){canvas.width=Math.round(W*d);canvas.height=Math.round(H*d)}ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle="#10151c";ctx.fillRect(0,0,W,H);
+ const scale=Math.min(W,H)*.48*zoom, cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const rot=([x,y,z])=>{y-=.87;const X=x*cy+z*sy,Z=-x*sy+z*cy;return [X,y*cp-Z*sp,y*sp+Z*cp]},project=v=>[W/2+v[0]*scale,H/2-v[1]*scale,v[2]];
+ const line=(points,color)=>{ctx.strokeStyle=color;ctx.lineWidth=1;ctx.beginPath();points.forEach((v,i)=>{const q=project(rot(v));i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.stroke()};
+ if($("guides").checked){line([[-.87,0,-.14],[.87,0,-.14],[.87,1.74,-.14],[-.87,1.74,-.14],[-.87,0,-.14]],"#856c48");line(Array.from({length:81},(_,i)=>[Math.cos(i*Math.PI/40)*.91,.99+Math.sin(i*Math.PI/40)*.91,-.15]),"#5d604e")}
+ const m=e.mesh(),rv=m.vertices.map(rot),pv=rv.map(project),faces=m.faces.map(f=>{const [a,b,c]=f.v.map(i=>rv[i]),n=e.unit(e.cross(e.sub(b,a),e.sub(c,a)));return {...f,n,z:(a[2]+b[2]+c[2])/3}}).filter(f=>wire||f.n[2]>0).sort((a,b)=>a.z-b.z);
+ for(const f of faces){const q=f.v.map(i=>pv[i]);ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);ctx.lineTo(q[1][0],q[1][1]);ctx.lineTo(q[2][0],q[2][1]);ctx.closePath();const light=.34+.66*Math.max(0,e.dot(f.n,[-.35,.55,.76])),hex=f.id===selected?"#6dddc4":f.color, rgb=[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*light));if(!wire){ctx.fillStyle="rgb("+rgb.join(",")+")";ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.55;ctx.stroke()}else{ctx.strokeStyle=f.id===selected?"#6dddc4":"#8c775d";ctx.lineWidth=.45;ctx.stroke()}}
+ }
+ function refresh(){const s=e.inspect();$("stats").textContent=s.mode+" · "+s.vertices+" vertices · "+s.triangles+" triangles"+(s.surface?" · "+s.surface.components+" shell(s) · "+s.surface.boundary_edges+" open edges · "+(s.surface.volume_m3*1000).toFixed(1)+" L":"");$("mirror").checked=s.mirror;$("blend").value=s.blend_m;$("resolution").value=s.resolution_m;$("output").textContent=JSON.stringify(s,null,2);const sel=$("part");sel.replaceChildren(new Option("All parts",""));for(const p of s.parts)sel.add(new Option(p.id,p.id));if(s.parts.some(p=>p.id===selected))sel.value=selected;else selected="";draw()}
+ function run(c){try{Array.isArray(c)?e.batch(c):e.execute(c);$("status").textContent="OK";refresh()}catch(err){$("status").textContent=err.message}}
+ $("clay").onclick=()=>run({op:"mode",value:"clay"});$("assembly").onclick=()=>run({op:"mode",value:"assembly"});$("undo").onclick=()=>run({op:"undo"});$("clear").onclick=()=>run({op:"clear"});$("mirror").onchange=()=>run({op:"mirror",enabled:$("mirror").checked});$("blend").onchange=()=>run({op:"smooth",radius:Number($("blend").value)});$("resolution").onchange=()=>run({op:"resolution",step:Number($("resolution").value)});
+ $("nose").onclick=()=>run({op:"union",center:[0,1.61,.092],radius:.038});
+ $("eyes").onclick=()=>run([{op:"mirror",enabled:true},{op:"subtract",center:[.045,1.65,.085],radius:.026}]);
+ $("chest").onclick=()=>run([{op:"mirror",enabled:true},{op:"inflate",center:[.09,1.36,.09],radius:.11,strength:.025}]);
+ $("example").onclick=()=>run([{op:"mirror",enabled:true},{op:"union",center:[0,1.61,.092],radius:.038},{op:"subtract",center:[.045,1.65,.085],radius:.026},{op:"subtract",center:[0,1.585,.09],radius:.025}]);
+ $("run").onclick=()=>{try{run(JSON.parse($("cmd").value))}catch(err){$("status").textContent=err.message}};
+ document.querySelectorAll("[data-pose]").forEach(b=>b.onclick=()=>run({op:"reset",pose:b.dataset.pose}));
+ $("part").onchange=()=>{selected=$("part").value;draw()};$("wire").onclick=()=>{wire=!wire;draw()};$("front").onclick=()=>{yaw=pitch=0;zoom=1;$("zoom").value=1;draw()};$("guides").onchange=draw;
+ canvas.onpointerdown=ev=>{drag=[ev.clientX,ev.clientY];canvas.setPointerCapture(ev.pointerId)};canvas.onpointermove=ev=>{if(!drag)return;yaw+=(ev.clientX-drag[0])*.012;pitch=Math.max(-1.5,Math.min(1.5,pitch+(ev.clientY-drag[1])*.012));drag=[ev.clientX,ev.clientY];draw()};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+ $("zoom").oninput=()=>{zoom=Number($("zoom").value);draw()};
+ function download(name,contents,type){const a=document.createElement("a"),url=URL.createObjectURL(new Blob([contents],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)}
+ $("obj").onclick=()=>download("form-002.obj",e.obj(),"text/plain");$("json").onclick=()=>download("form-002.json",JSON.stringify(e.inspect(),null,2),"application/json");
+ $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("output").textContent);$("status").textContent="Copied inspection"}catch{$("status").textContent="Clipboard unavailable; select inspection text"}};
+ new ResizeObserver(draw).observe(canvas);refresh();
+})();</script></body></html>
