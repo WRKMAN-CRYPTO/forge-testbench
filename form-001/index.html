@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>WRKMAN FORM / 001</title><style>*{box-sizing:border-box}body{margin:0;background:#0c1016;color:#e2ded5;font:14px system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:14px}h1{font-size:25px;margin:5px 0;color:#dfbb86}p{color:#a4aeb8;line-height:1.4}canvas{width:100%;height:min(55vh,550px);display:block;touch-action:none;user-select:none;border:1px solid #39424b;border-radius:12px}button,select,textarea{background:#202a34;color:#f4f0e7;border:1px solid #52606a;border-radius:7px;padding:9px;font:inherit}button{min-height:42px;cursor:pointer}textarea{width:100%;min-height:95px;font:14px monospace}section{margin:12px 0;display:flex;gap:7px;flex-wrap:wrap;align-items:center}pre{white-space:pre-wrap;overflow:auto;max-height:230px;background:#151e26;padding:10px;border-radius:8px;font-size:12px}code{color:#e0b980}small{color:#aab3bc}#status{color:#8be4c5}label{display:flex;align-items:center;gap:5px}</style></head><body><main><small>WRKMAN FORGE / AI INSTRUMENTS / 001</small><h1>FORM · Vitruvian study</h1><p>A command-first 3D construction bench. Drag to orbit. Geometry is a stylized mannequin, not a unified anatomical sculpt.</p><canvas id="view"></canvas><section><button data-pose="square">Square pose</button><button data-pose="circle">Circle pose</button><button data-pose="neutral">Neutral</button><button id="front">Front</button><button id="wire">Wireframe</button><label><input id="guides" type="checkbox" checked> Guides</label><label>Zoom <input id="zoom" type="range" min=".6" max="2" step=".05" value="1"></label></section><small id="stats"></small><section><select id="part"></select><button id="obj">Export OBJ</button><button id="json">Export state</button></section><h2>Command port</h2><textarea id="cmd" spellcheck="false">{"op":"scale","id":"head","factors":[1.15,1,1]}</textarea><section><button id="run">Execute JSON</button><span id="status" role="status"></span></section><details><summary>Tool contract for agents</summary><pre>Coordinates: X lateral, Y up, Z front, meters.
 {"op":"inspect"}
 {"op":"reset","pose":"square"}
-{"op":"add","id":"nose","center":[0,1.62,.09],"radii":[.02,.035,.025]}
-{"op":"move","id":"head","delta":[0,.02,0]}
+{"op":"add","id":"nose","center":[0,1.62,0.09],"radii":[0.02,0.035,0.025]}
+{"op":"move","id":"head","delta":[0,0.02,0]}
 {"op":"scale","id":"head","factors":[1,1.1,1]}
-{"op":"orient","id":"head","axis":[0,1,.2]}
+{"op":"orient","id":"head","axis":[0,1,0.2]}
 {"op":"remove","id":"nose"}
 Arrays of commands are atomic: failure restores prior state.
 Browser API: window.form.execute(command), .batch(commands),
@@ -79,7 +79,7 @@ Reset replaces scene. Individual part moves do not propagate.</pre></details><se
  function run(c){try{Array.isArray(c)?e.batch(c):e.execute(c);$("status").textContent="OK";refresh()}catch(err){$("status").textContent=err.message}}
  $("run").onclick=()=>{try{run(JSON.parse($("cmd").value))}catch(err){$("status").textContent=err.message}};
  document.querySelectorAll("[data-pose]").forEach(b=>b.onclick=()=>run({op:"reset",pose:b.dataset.pose}));
- $("part").onchange=()=>{selected=$("part").value;draw()};$("wire").onclick=()=>{wire=!wire;draw()};$("front").onclick=()=>{yaw=pitch=0;zoom=1;draw()};$("guides").onchange=draw;
+ $("part").onchange=()=>{selected=$("part").value;draw()};$("wire").onclick=()=>{wire=!wire;draw()};$("front").onclick=()=>{yaw=pitch=0;zoom=1;$("zoom").value=1;draw()};$("guides").onchange=draw;
  canvas.onpointerdown=ev=>{drag=[ev.clientX,ev.clientY];canvas.setPointerCapture(ev.pointerId)};canvas.onpointermove=ev=>{if(!drag)return;yaw+=(ev.clientX-drag[0])*.012;pitch=Math.max(-1.5,Math.min(1.5,pitch+(ev.clientY-drag[1])*.012));drag=[ev.clientX,ev.clientY];draw()};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
  $("zoom").oninput=()=>{zoom=Number($("zoom").value);draw()};
  function download(name,contents,type){const a=document.createElement("a"),url=URL.createObjectURL(new Blob([contents],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)}
