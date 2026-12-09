@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>FORM 004 · Polygon Workshop</title><style>*{box-sizing:border-box}body{margin:0;background:#0b1017;color:#e8e7e1;font:15px system-ui,sans-serif}main{max-width:860px;margin:auto;padding:14px}h1{font-size:26px;color:#dfb878;margin:6px 0}p,small{color:#a5b4c2}canvas{width:100%;height:min(58dvh,600px);min-height:300px;display:block;touch-action:none;user-select:none;border:1px solid #354451;border-radius:12px}section{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}button,select,textarea{background:#1d2935;border:1px solid #51616f;color:#eee;border-radius:8px;padding:9px;font:inherit;min-height:42px}textarea{width:100%;min-height:100px;font:14px monospace}pre{white-space:pre-wrap;overflow:auto;max-height:260px;background:#151e27;border-radius:8px;padding:10px;font-size:12px}progress{width:100%;height:12px;accent-color:#7ac9b6}#swatches{display:flex;gap:4px;flex-wrap:wrap}#swatches span{width:22px;height:22px;border:1px solid #84929b;border-radius:4px}#status{color:#8ce4ca}label{display:flex;align-items:center;gap:5px}</style><main><small>WRKMAN FORGE / AI INSTRUMENTS / 004</small><h1>FORM · Polygon Workshop</h1><p>WAYFARER / original PS1-era character study. Geometry, 16 base materials, no imported assets. Drag to orbit.</p><canvas id="view"></canvas><section><button id="hero">Wayfarer</button><button id="blank">Mannequin</button><button id="empty">Empty</button><button id="undo">Undo</button></section><section><button id="front">Front</button><button id="side">Side</button><button id="back">Back</button><button id="head">Head / body</button><button id="wire">Wire</button><button id="sil">Silhouette</button><label>Zoom <input id="zoom" type="range" min=".6" max="2" step=".05" value="1"></label></section><b id="tri"></b><progress id="bar" max="1000" value="0"></progress><small id="colors"></small><section id="swatches"></section><h2>Part inspector</h2><section><select id="part"></select><select id="material"></select><button id="paint">Paint part</button></section><details><summary>Vertices and face indices</summary><pre id="partinfo"></pre></details><h2>Command port</h2><textarea id="cmd" spellcheck="false">{"op":"paint","id":"scarf","material":"coatLight"}</textarea><section><button id="run">Execute JSON</button><span id="status"></span></section><details><summary>Modeling contract</summary><pre>Coordinates: X lateral, Y up, Z forward, meters.
+{"op":"clear"}
+{"op":"loft","id":"shape","from":[0,0,0],"to":[0,1,0],"rings":[[0,0.1,0.1],[1,0.05,0.05]],"sides":6,"material":"coat"}
+{"op":"box","id":"cube","center":[0,0.2,0],"size":[0.2,0.2,0.2],"material":"metal"}
+{"op":"mirror","id":"shape","new_id":"other"}
+{"op":"move","id":"shape","delta":[0.2,0,0]}
+{"op":"scale","id":"shape","factors":[1,1.1,1]}
+{"op":"rotate","id":"shape","axis":[0,0,1],"degrees":20}
+{"op":"vertex","id":"shape","index":0,"position":[0,0,0]}
+{"op":"taper","id":"shape","axis":"y","low":1,"high":0.7}
+{"op":"inset","id":"cube","face":0,"scale":0.7}
+{"op":"extrude","id":"cube","face":0,"distance":0.05,"scale":0.9}
+{"op":"paint","id":"cube","face":0,"material":"scarf"}
+{"op":"remove","id":"cube"}
+Arrays execute atomically. Budget includes triangulated polygons. Loft rings are [axis fraction, lateral radius, depth radius]. Face indices are zero-based. Use convex planar faces for inset/extrude; no self-intersection detector. Palette: skin, skinShadow, hair, hairLight, coat, coatLight, coatDark, scarf, scarfDark, pants, boot, sole, metal, white, eye, ink.
+Browser API: window.form.execute(command), .batch(commands), .inspect(), .mesh(), .undo(), .recipe(), .obj(), .mtl().</pre></details><section><button id="obj">OBJ mesh</button><button id="mtl">MTL palette</button><button id="recipe">Export recipe</button><button id="copy">Copy recipe</button></section><h2>Diagnostics</h2><pre id="output"></pre><small>Static separate shells. No rig, UV mapping, textures, arbitrary edge bevel or automatic decimation yet. Colors are base materials; lighting adds shades. OBJ and MTL belong in the same folder.</small></main><script>function workshop(){
+ const palette={skin:"#d5a17b",skinShadow:"#a56d55",hair:"#302d3b",hairLight:"#63516a",coat:"#275b65",coatLight:"#40858a",coatDark:"#193944",scarf:"#e29a42",scarfDark:"#ae592e",pants:"#424960",boot:"#493638",sole:"#24252f",metal:"#a9bec7",white:"#e9dfce",eye:"#376d91",ink:"#171d28"};
+ const copy=x=>JSON.parse(JSON.stringify(x)),add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,k)=>a.map(v=>v*k),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.hypot(...a),unit=a=>mul(a,1/(len(a)||1)),avg=a=>mul(a.reduce(add,[0,0,0]),1/a.length);
+ const num=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b,vec=v=>Array.isArray(v)&&v.length===3&&v.every(x=>num(x,-10,10)),fail=m=>{throw Error(m)},color=c=>{if(!Object.hasOwn(palette,c))fail("Unknown material "+c);return c};
+ let parts=[],history=[],log=[];
+ const count=()=>parts.reduce((s,p)=>s+p.f.reduce((t,f)=>t+f.i.length-2,0),0);
+ function inspect(){let edges=0,orient=0,degenerate=0,volume=0;const all=parts.flatMap(p=>p.v),materials=[...new Set(parts.flatMap(p=>p.f.map(f=>f.m)))];for(const p of parts){const E=new Map();for(const f of p.f){for(let j=0;j<f.i.length;j++){const a=f.i[j],b=f.i[(j+1)%f.i.length],k=Math.min(a,b)+":"+Math.max(a,b),v=E.get(k)||[0,0];v[0]++;v[1]+=a<b?1:-1;E.set(k,v)}for(let j=1;j<f.i.length-1;j++){const [a,b,c]=[f.i[0],f.i[j],f.i[j+1]].map(i=>p.v[i]);if(len(cross(sub(b,a),sub(c,a)))<1e-10)degenerate++;volume+=dot(a,cross(b,c))/6}}for(const [n,o] of E.values()){if(n!==2)edges++;else if(o)orient++}}
+ let err=0;for(const [x,y,z] of all){let d=Infinity;for(const b of all)d=Math.min(d,(-x-b[0])**2+(y-b[1])**2+(z-b[2])**2);err+=Math.sqrt(d)}
+ return {triangles:count(),triangle_limit:1000,vertices:all.length,parts:parts.length,materials,material_limit:16,edge_errors:edges,orientation_errors:orient,degenerate_triangles:degenerate,summed_signed_volume_m3:volume,mirror_mean_vertex_error_m:all.length?err/all.length:null,bounds_m:all.length?[0,1,2].map(i=>all.reduce((a,v)=>[Math.min(a[0],v[i]),Math.max(a[1],v[i])],[Infinity,-Infinity])):null,objects:parts.map(p=>({id:p.id,vertices:p.v.length,faces:p.f.length,triangles:p.f.reduce((n,f)=>n+f.i.length-2,0)})),note:"Separate overlapping shells; mirror comparison uses vertex samples."}}
+ function newId(id){if(typeof id!=="string"||!/^[A-Za-z0-9_-]{1,45}$/.test(id)||parts.some(p=>p.id===id))fail("Invalid or duplicate ID")}
+ function mutate(c){if(!c||typeof c!=="object")fail("Expected command");if(c.op==="clear"){parts=[];return}
+ if(c.op==="box"){if(!vec(c.center)||!vec(c.size)||c.size.some(x=>x<=0))fail("Invalid box");const [x,y,z]=c.center,[w,h,d]=c.size;return mutate({op:"loft",id:c.id,from:[x,y-h/2,z],to:[x,y+h/2,z],sides:4,rings:[[0,w/Math.SQRT2,d/Math.SQRT2],[1,w/Math.SQRT2,d/Math.SQRT2]],material:c.material})}
+ if(c.op==="loft"){newId(c.id);color(c.material);const a=c.from,b=c.to,n=c.sides??6,r=c.rings;if(!vec(a)||!vec(b)||len(sub(b,a))<.0001||!Number.isInteger(n)||!num(n,3,12)||!Array.isArray(r)||r.length<2||r.length>12)fail("Invalid loft");const y=unit(sub(b,a)),x=unit(cross(y,Math.abs(y[2])>.95?[1,0,0]:[0,0,1])),z=cross(x,y),v=[],f=[];let prev=-1;for(const q of r){if(!Array.isArray(q)||q.length!==3||!num(q[0],0,1)||q[0]<=prev||!num(q[1],.001,2)||!num(q[2],.001,2))fail("Invalid ring");prev=q[0];const center=add(a,mul(sub(b,a),q[0]));for(let j=0;j<n;j++){const t=Math.PI/n+2*Math.PI*j/n;v.push(add(center,add(mul(x,q[1]*Math.cos(t)),mul(z,q[2]*Math.sin(t)))))}}f.push({i:Array.from({length:n},(_,j)=>j),m:c.material});for(let k=0;k<r.length-1;k++)for(let j=0;j<n;j++)f.push({i:[k*n+j,(k+1)*n+j,(k+1)*n+(j+1)%n,k*n+(j+1)%n],m:c.material});f.push({i:Array.from({length:n},(_,j)=>r.length*n-1-j),m:c.material});parts.push({id:c.id,v,f});return}
+ const p=parts.find(p=>p.id===c.id);if(!p)fail("Unknown part "+c.id);
+ switch(c.op){
+ case "remove":parts=parts.filter(x=>x!==p);break;
+ case "mirror":{newId(c.new_id);const q=copy(p);q.id=c.new_id;q.v=q.v.map(([x,y,z])=>[-x,y,z]);q.f.forEach(f=>f.i.reverse());parts.push(q);break}
+ case "move":if(!vec(c.delta))fail("Invalid delta");p.v=p.v.map(v=>add(v,c.delta));break;
+ case "scale":{if(!vec(c.factors)||c.factors.some(x=>x<=0))fail("Invalid scale");const a=avg(p.v);p.v=p.v.map(v=>v.map((x,i)=>a[i]+(x-a[i])*c.factors[i]));break}
+ case "rotate":{if(!vec(c.axis)||len(c.axis)<1e-8||!num(c.degrees,-360,360))fail("Invalid rotation");const u=unit(c.axis),a=c.degrees*Math.PI/180,center=c.pivot??avg(p.v);if(!vec(center))fail("Invalid pivot");p.v=p.v.map(v=>{const q=sub(v,center);return add(center,add(add(mul(q,Math.cos(a)),mul(cross(u,q),Math.sin(a))),mul(u,dot(u,q)*(1-Math.cos(a))))) });break}
+ case "vertex":if(!Number.isInteger(c.index)||!p.v[c.index]||!vec(c.position))fail("Invalid vertex");p.v[c.index]=copy(c.position);break;
+ case "taper":{const ax=["x","y","z"].indexOf(c.axis);if(ax<0||!num(c.low,.05,4)||!num(c.high,.05,4))fail("Invalid taper");const center=avg(p.v),lo=Math.min(...p.v.map(v=>v[ax])),hi=Math.max(...p.v.map(v=>v[ax]));if(hi-lo<1e-8)fail("Zero extent");p.v=p.v.map(v=>{const f=c.low+(c.high-c.low)*(v[ax]-lo)/(hi-lo);return v.map((x,i)=>i===ax?x:center[i]+(x-center[i])*f)});break}
+ case "paint":color(c.material);if(c.face===undefined)p.f.forEach(f=>f.m=c.material);else{if(!Number.isInteger(c.face)||!p.f[c.face])fail("Invalid face");p.f[c.face].m=c.material}break;
+ case "extrude":case "inset":{const f=p.f[c.face];if(!Number.isInteger(c.face)||!f)fail("Invalid face");const old=f.i.slice(),v=old.map(i=>p.v[i]),n=unit(cross(sub(v[1],v[0]),sub(v[2],v[0]))),a=avg(v),s=c.scale??(c.op==="inset"?.7:1),d=c.op==="inset"?0:c.distance;if(!num(s,.05,2)||!num(d,-1,1)||len(n)<.9||(!d&&s===1)||(c.op==="inset"&&s>=1))fail("Invalid face edit");const mat=color(c.material??f.m),ring=v.map(x=>{const i=p.v.length;p.v.push(add(add(a,mul(sub(x,a),s)),mul(n,d)));return i});f.i=ring;f.m=mat;for(let i=0;i<old.length;i++){const j=(i+1)%old.length;p.f.push({i:[old[i],old[j],ring[j],ring[i]],m:mat})}break}
+ default:fail("Unknown op "+c.op)}}
+ function batch(cs){if(!Array.isArray(cs)||cs.length>400)fail("Expected array of up to 400 commands");const old=copy(parts),l=copy(log);try{for(const c of cs){mutate(c);if(count()>1000)fail("1,000 triangle budget exceeded");if(parts.some(p=>p.v.some(v=>!vec(v))))fail("Coordinates out of bounds")}const s=inspect();if(s.edge_errors||s.orientation_errors||s.degenerate_triangles)fail("Invalid topology or degenerate triangle");history.push({parts:old,log:l});if(history.length>40)history.shift();log.push(...copy(cs));return s}catch(e){parts=old;log=l;throw e}}
+ function undo(){if(history.length){const h=history.pop();parts=h.parts;log=h.log}return inspect()}
+ function obj(){let s="# FORM 004, meters\nmtllib form-004.mtl\n",offset=1;for(const p of parts){s+="o "+p.id+"\n";for(const v of p.v)s+="v "+v.join(" ")+"\n";for(const f of p.f){s+="usemtl "+f.m+"\n";for(let j=1;j<f.i.length-1;j++)s+="f "+[f.i[0],f.i[j],f.i[j+1]].map(i=>i+offset).join(" ")+"\n"}offset+=p.v.length}return s}
+ function mtl(){return Object.entries(palette).map(([k,v])=>"newmtl "+k+"\nKd "+[1,3,5].map(i=>(parseInt(v.slice(i,i+2),16)/255).toFixed(5)).join(" ")+"\n").join("\n")}
+ return {palette,execute:c=>batch([c]),batch,undo,inspect,mesh:()=>copy(parts),recipe:()=>copy(log),obj,mtl,add,sub,mul,dot,cross,unit,avg};
+}
+function recipe(hero=true){
+ const c=[{op:"clear"}],l=(id,from,to,rings,material="white",sides=4)=>c.push({op:"loft",id,from,to,rings,material:hero?material:"white",sides}),b=(id,center,size,material)=>c.push({op:"box",id,center,size,material}),m=(id,new_id)=>c.push({op:"mirror",id,new_id});
+ l("torso",[0,.86,0],[0,1.4,0],[[0,.135,.09],[.32,.14,.09],[.85,.205,.11],[1,.125,.075]],"coat",6);
+ l("head",[0,1.43,.005],[0,1.77,-.015],[[0,.063,.065],[.24,.107,.097],[.67,.127,.109],[1,.073,.072]],"skin",8);
+ l("neck",[0,1.37,0],[0,1.49,0],[[0,.06,.052],[1,.055,.052]],"skin");
+ l("arm_L",[-.18,1.32,0],[-.31,1.10,.025],[[0,.082,.074],[1,.052,.05]],"coatLight");m("arm_L","arm_R");
+ l("forearm_L",[-.31,1.1,.025],[-.36,.88,.075],[[0,.055,.054],[.45,.067,.06],[1,.045,.046]],"skin");m("forearm_L","forearm_R");
+ l("glove_L",[-.36,.89,.08],[-.38,.77,.09],[[0,.049,.048],[.48,.065,.05],[1,.041,.035]],"boot");m("glove_L","glove_R");
+ l("leg_L",[-.093,.86,0],[-.13,.35,.005],[[0,.102,.103],[.47,.10,.10],[1,.063,.067]],"pants",6);m("leg_L","leg_R");
+ l("boot_L",[-.13,.10,.015],[-.13,.41,.005],[[0,.078,.083],[1,.09,.084]],"boot");m("boot_L","boot_R");
+ l("foot_L",[-.13,.015,.055],[-.13,.15,.05],[[0,.09,.145],[.4,.089,.145],[1,.067,.095]],"boot");m("foot_L","foot_R");
+ if(!hero)return c;
+ l("coat_skirt",[0,.68,0],[0,.94,0],[[0,.205,.13],[1,.135,.09]],"coatDark",6);
+ l("belt",[0,.86,0],[0,.93,0],[[0,.148,.103],[1,.148,.103]],"boot",6);b("buckle",[0,.895,.103],[.062,.046,.023],"metal");
+ l("hair_cap",[0,1.63,-.027],[0,1.83,-.025],[[0,.137,.103],[.5,.145,.119],[1,.05,.06]],"hair",6);
+ l("fringe_L",[-.077,1.73,.075],[-.10,1.60,.097],[[0,.073,.038],[1,.007,.007]],"hairLight");
+ l("fringe_R",[.037,1.76,.085],[.075,1.64,.109],[[0,.079,.036],[1,.006,.005]],"hair");
+ l("quiff",[-.02,1.75,-.035],[-.115,1.91,-.055],[[0,.095,.082],[1,.007,.006]],"hairLight");
+ b("ear_L",[-.12,1.585,-.005],[.05,.083,.057],"skinShadow");m("ear_L","ear_R");
+ b("eye_L",[-.047,1.585,.091],[.06,.036,.021],"white");m("eye_L","eye_R");
+ b("iris_L",[-.043,1.584,.105],[.025,.030,.010],"eye");m("iris_L","iris_R");
+ b("brow_L",[-.047,1.612,.099],[.067,.013,.022],"hair");m("brow_L","brow_R");
+ l("nose",[0,1.525,.101],[0,1.595,.09],[[0,.019,.022],[1,.012,.010]],"skinShadow");
+ b("mouth",[0,1.49,.08],[.047,.009,.016],"skinShadow");
+ l("scarf",[0,1.375,0],[0,1.47,0],[[0,.104,.086],[.6,.116,.09],[1,.091,.081]],"scarf",6);
+ l("scarf_tail",[-.1,1.43,-.01],[-.30,1.14,-.17],[[0,.052,.023],[1,.046,.013]],"scarfDark");
+ b("satchel",[.19,.82,-.105],[.16,.21,.13],"boot");b("satchel_flap",[.19,.91,-.17],[.17,.075,.045],"scarfDark");
+ l("strap",[.145,.87,.112],[-.12,1.37,.11],[[0,.025,.011],[1,.025,.011]],"boot");
+ c.push({op:"paint",id:"torso",face:3,material:"coatLight"});
+ return c;
+}
+(function ui(){
+ const e=window.form=workshop(),$=id=>document.getElementById(id),c=$("view"),ctx=c.getContext("2d");let yaw=-.3,pitch=.03,zoom=1,drag=null,wire=false,sil=false,focus=false,selected="",cached=[];
+ function draw(){const W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!W||!H)return;if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle="#10151e";ctx.fillRect(0,0,W,H);const sc=Math.min(W,H)*(focus?1.85:.48)*zoom,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),center=focus?1.66:.96;
+ const rot=([x,y,z])=>{y-=center;const X=x*cy+z*sy,Z=-x*sy+z*cy;return [X,y*cp-Z*sp,y*sp+Z*cp]},project=v=>[W/2+v[0]*sc,H/2-v[1]*sc];
+ const faces=[];for(const p of cached){const v=p.v.map(rot);for(const f of p.f)for(let j=1;j<f.i.length-1;j++){const vs=[v[f.i[0]],v[f.i[j]],v[f.i[j+1]]],n=e.unit(e.cross(e.sub(vs[1],vs[0]),e.sub(vs[2],vs[0])));if(!wire&&n[2]<=0)continue;faces.push({v:vs,n,z:e.avg(vs)[2],m:f.m,id:p.id})}}faces.sort((a,b)=>a.z-b.z);
+ for(const f of faces){const v=f.v.map(project);ctx.beginPath();ctx.moveTo(...v[0]);ctx.lineTo(...v[1]);ctx.lineTo(...v[2]);ctx.closePath();const l=.55+.45*Math.max(0,e.dot(f.n,[-.35,.55,.76])),rgb=[1,3,5].map(i=>Math.round(parseInt(e.palette[f.m].slice(i,i+2),16)*l));if(!wire){ctx.fillStyle=sil?"#dfe5e5":"rgb("+rgb.join(",")+")";ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.55;ctx.stroke()}else{ctx.strokeStyle="#8196a2";ctx.lineWidth=.7;ctx.stroke()}if(!sil&&selected===f.id){ctx.strokeStyle="#78e0cf";ctx.lineWidth=.8;ctx.stroke()}}}
+ function partInfo(){const p=cached.find(p=>p.id===selected);$("partinfo").textContent=p?JSON.stringify(p,null,2):"Select a part for coordinates and face indices."}
+ function refresh(){const s=e.inspect();cached=e.mesh();$("tri").textContent=s.triangles+" / 1,000 triangles";$("bar").value=s.triangles;$("colors").textContent=s.materials.length+" / 16 materials · "+s.parts+" parts · "+s.vertices+" vertices";$("swatches").replaceChildren(...s.materials.map(m=>{const a=document.createElement("span");a.style.background=e.palette[m];a.title=m;return a}));$("output").textContent=JSON.stringify(s,null,2);$("part").replaceChildren(new Option("All parts",""),...cached.map(p=>new Option(p.id,p.id)));if(cached.some(p=>p.id===selected))$("part").value=selected;else selected="";partInfo();draw()}
+ function run(cs){try{Array.isArray(cs)?e.batch(cs):e.execute(cs);$("status").textContent="OK";refresh()}catch(err){$("status").textContent=err.message}}
+ function preset(cs){selected="";yaw=-.3;pitch=.03;zoom=1;focus=false;$("zoom").value="1";run(cs)}
+ $("hero").onclick=()=>preset(recipe());$("blank").onclick=()=>preset(recipe(false));$("empty").onclick=()=>preset([{op:"clear"}]);$("undo").onclick=()=>{e.undo();refresh()};$("part").onchange=()=>{selected=$("part").value;partInfo();draw()};$("material").replaceChildren(...Object.keys(e.palette).map(k=>new Option(k,k)));$("paint").onclick=()=>selected?run({op:"paint",id:selected,material:$("material").value}):$("status").textContent="Select part first";
+ $("front").onclick=()=>{yaw=pitch=0;draw()};$("side").onclick=()=>{yaw=Math.PI/2;pitch=0;draw()};$("back").onclick=()=>{yaw=Math.PI;pitch=0;draw()};$("head").onclick=()=>{focus=!focus;draw()};$("wire").onclick=()=>{wire=!wire;sil=false;draw()};$("sil").onclick=()=>{sil=!sil;wire=false;draw()};$("zoom").oninput=()=>{zoom=Number($("zoom").value);draw()};
+ c.onpointerdown=ev=>{drag=[ev.clientX,ev.clientY];c.setPointerCapture(ev.pointerId)};c.onpointermove=ev=>{if(!drag)return;yaw+=(ev.clientX-drag[0])*.012;pitch=Math.max(-1.5,Math.min(1.5,pitch+(ev.clientY-drag[1])*.012));drag=[ev.clientX,ev.clientY];draw()};c.onpointerup=c.onpointercancel=()=>drag=null;
+ $("run").onclick=()=>{try{run(JSON.parse($("cmd").value))}catch(err){$("status").textContent=err.message}};
+ function download(name,data,type="text/plain"){const a=document.createElement("a"),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)}
+ $("obj").onclick=()=>download("form-004.obj",e.obj());$("mtl").onclick=()=>download("form-004.mtl",e.mtl());$("recipe").onclick=()=>download("form-004-recipe.json",JSON.stringify(e.recipe(),null,2),"application/json");$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(e.recipe(),null,2));$("status").textContent="Recipe copied"}catch{$("status").textContent="Clipboard unavailable; export recipe"}};
+ new ResizeObserver(draw).observe(c);preset(recipe());
+})();</script></html>
