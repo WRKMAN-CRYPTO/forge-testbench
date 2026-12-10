@@ -1,0 +1,869 @@
+{
+  "version": "FORM/1",
+  "journal": [
+    {
+      "request": {
+        "op": "edit",
+        "commands": [
+          {
+            "op": "loft",
+            "id": "base_plinth",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0.08,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.24,
+                0.24
+              ],
+              [
+                0.45,
+                0.24,
+                0.24
+              ],
+              [
+                0.5,
+                0.2,
+                0.2
+              ],
+              [
+                1,
+                0.2,
+                0.2
+              ]
+            ],
+            "sides": 8,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "perch_ring",
+            "from": [
+              0,
+              0.08,
+              0
+            ],
+            "to": [
+              0,
+              0.3,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.13,
+                0.05
+              ],
+              [
+                0.5,
+                0.14,
+                0.05
+              ],
+              [
+                1,
+                0.13,
+                0.05
+              ]
+            ],
+            "sides": 8,
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "perch_pillar_l",
+            "center": [
+              -0.14,
+              0.23,
+              0
+            ],
+            "size": [
+              0.03,
+              0.3,
+              0.035
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "mirror",
+            "id": "perch_pillar_l",
+            "new_id": "perch_pillar_r"
+          },
+          {
+            "op": "loft",
+            "id": "perch_bar",
+            "from": [
+              -0.21,
+              0.36,
+              0
+            ],
+            "to": [
+              0.21,
+              0.36,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.024,
+                0.024
+              ],
+              [
+                0.12,
+                0.024,
+                0.024
+              ],
+              [
+                0.14,
+                0.015,
+                0.015
+              ],
+              [
+                0.86,
+                0.015,
+                0.015
+              ],
+              [
+                0.88,
+                0.024,
+                0.024
+              ],
+              [
+                1,
+                0.024,
+                0.024
+              ]
+            ],
+            "sides": 8,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "perch_wheel",
+            "from": [
+              0.16,
+              0.36,
+              0
+            ],
+            "to": [
+              0.175,
+              0.36,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.09,
+                0.09
+              ],
+              [
+                1,
+                0.09,
+                0.09
+              ]
+            ],
+            "sides": 8,
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "leg_l",
+            "center": [
+              -0.055,
+              0.42,
+              0.01
+            ],
+            "size": [
+              0.026,
+              0.11,
+              0.026
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "foot_l",
+            "center": [
+              -0.055,
+              0.375,
+              0.02
+            ],
+            "size": [
+              0.042,
+              0.022,
+              0.05
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "mirror",
+            "id": "leg_l",
+            "new_id": "leg_r"
+          },
+          {
+            "op": "mirror",
+            "id": "foot_l",
+            "new_id": "foot_r"
+          },
+          {
+            "op": "loft",
+            "id": "torso",
+            "from": [
+              0,
+              0.46,
+              0
+            ],
+            "to": [
+              0,
+              0.84,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.08,
+                0.07
+              ],
+              [
+                0.25,
+                0.13,
+                0.115
+              ],
+              [
+                0.65,
+                0.145,
+                0.13
+              ],
+              [
+                1,
+                0.11,
+                0.1
+              ]
+            ],
+            "sides": 8,
+            "material": "coat"
+          },
+          {
+            "op": "loft",
+            "id": "chest_plate",
+            "from": [
+              0,
+              0.5,
+              0.025
+            ],
+            "to": [
+              0,
+              0.8,
+              0.025
+            ],
+            "rings": [
+              [
+                0,
+                0.04,
+                0.06
+              ],
+              [
+                0.45,
+                0.085,
+                0.105
+              ],
+              [
+                0.85,
+                0.09,
+                0.105
+              ],
+              [
+                1,
+                0.07,
+                0.08
+              ]
+            ],
+            "sides": 6,
+            "material": "white"
+          },
+          {
+            "op": "loft",
+            "id": "waist_cage_low",
+            "from": [
+              0,
+              0.54,
+              0.01
+            ],
+            "to": [
+              0,
+              0.56,
+              0.01
+            ],
+            "rings": [
+              [
+                0,
+                0.155,
+                0.145
+              ],
+              [
+                1,
+                0.155,
+                0.145
+              ]
+            ],
+            "sides": 8,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "waist_cage_high",
+            "from": [
+              0,
+              0.6,
+              0.01
+            ],
+            "to": [
+              0,
+              0.62,
+              0.01
+            ],
+            "rings": [
+              [
+                0,
+                0.16,
+                0.15
+              ],
+              [
+                1,
+                0.16,
+                0.15
+              ]
+            ],
+            "sides": 8,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "tail",
+            "from": [
+              0,
+              0.5,
+              -0.06
+            ],
+            "to": [
+              0,
+              0.31,
+              -0.13
+            ],
+            "rings": [
+              [
+                0,
+                0.07,
+                0.02
+              ],
+              [
+                1,
+                0.095,
+                0.015
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "wing_shoulder_l",
+            "from": [
+              -0.145,
+              0.77,
+              -0.01
+            ],
+            "to": [
+              -0.175,
+              0.77,
+              -0.01
+            ],
+            "rings": [
+              [
+                0,
+                0.055,
+                0.055
+              ],
+              [
+                1,
+                0.045,
+                0.045
+              ]
+            ],
+            "sides": 6,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "wing_body_l",
+            "from": [
+              -0.145,
+              0.76,
+              -0.01
+            ],
+            "to": [
+              -0.16,
+              0.41,
+              -0.05
+            ],
+            "rings": [
+              [
+                0,
+                0.03,
+                0.075
+              ],
+              [
+                0.45,
+                0.032,
+                0.095
+              ],
+              [
+                1,
+                0.018,
+                0.05
+              ]
+            ],
+            "sides": 6,
+            "material": "coatDark"
+          },
+          {
+            "op": "mirror",
+            "id": "wing_shoulder_l",
+            "new_id": "wing_shoulder_r"
+          },
+          {
+            "op": "mirror",
+            "id": "wing_body_l",
+            "new_id": "wing_body_r"
+          },
+          {
+            "op": "loft",
+            "id": "pipe_1",
+            "from": [
+              -0.07,
+              0.77,
+              -0.09
+            ],
+            "to": [
+              -0.14,
+              0.89,
+              -0.18
+            ],
+            "rings": [
+              [
+                0,
+                0.012,
+                0.012
+              ],
+              [
+                1,
+                0.012,
+                0.012
+              ]
+            ],
+            "sides": 5,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "pipe_2",
+            "from": [
+              -0.03,
+              0.78,
+              -0.1
+            ],
+            "to": [
+              -0.09,
+              0.91,
+              -0.19
+            ],
+            "rings": [
+              [
+                0,
+                0.012,
+                0.012
+              ],
+              [
+                1,
+                0.012,
+                0.012
+              ]
+            ],
+            "sides": 5,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "scarf_collar",
+            "from": [
+              0,
+              0.79,
+              0.005
+            ],
+            "to": [
+              0,
+              0.865,
+              0.005
+            ],
+            "rings": [
+              [
+                0,
+                0.135,
+                0.13
+              ],
+              [
+                0.5,
+                0.14,
+                0.135
+              ],
+              [
+                1,
+                0.125,
+                0.12
+              ]
+            ],
+            "sides": 8,
+            "material": "scarf"
+          },
+          {
+            "op": "box",
+            "id": "scarf_tail_1",
+            "center": [
+              -0.045,
+              0.72,
+              0.125
+            ],
+            "size": [
+              0.045,
+              0.14,
+              0.022
+            ],
+            "material": "scarf"
+          },
+          {
+            "op": "box",
+            "id": "scarf_tail_2",
+            "center": [
+              -0.015,
+              0.74,
+              0.12
+            ],
+            "size": [
+              0.04,
+              0.1,
+              0.02
+            ],
+            "material": "scarfDark"
+          },
+          {
+            "op": "loft",
+            "id": "head",
+            "from": [
+              0,
+              0.85,
+              0.01
+            ],
+            "to": [
+              0,
+              1.07,
+              0.01
+            ],
+            "rings": [
+              [
+                0,
+                0.105,
+                0.1
+              ],
+              [
+                0.45,
+                0.125,
+                0.12
+              ],
+              [
+                0.85,
+                0.11,
+                0.105
+              ],
+              [
+                1,
+                0.05,
+                0.05
+              ]
+            ],
+            "sides": 8,
+            "material": "coat"
+          },
+          {
+            "op": "loft",
+            "id": "face_disc_l",
+            "from": [
+              -0.046,
+              0.96,
+              0.095
+            ],
+            "to": [
+              -0.048,
+              0.96,
+              0.125
+            ],
+            "rings": [
+              [
+                0,
+                0.052,
+                0.052
+              ],
+              [
+                1,
+                0.046,
+                0.046
+              ]
+            ],
+            "sides": 6,
+            "material": "white"
+          },
+          {
+            "op": "loft",
+            "id": "eye_ring_l",
+            "from": [
+              -0.046,
+              0.96,
+              0.115
+            ],
+            "to": [
+              -0.047,
+              0.96,
+              0.132
+            ],
+            "rings": [
+              [
+                0,
+                0.036,
+                0.036
+              ],
+              [
+                1,
+                0.032,
+                0.032
+              ]
+            ],
+            "sides": 6,
+            "material": "ink"
+          },
+          {
+            "op": "loft",
+            "id": "eye_lens_l",
+            "from": [
+              -0.046,
+              0.96,
+              0.122
+            ],
+            "to": [
+              -0.046,
+              0.96,
+              0.138
+            ],
+            "rings": [
+              [
+                0,
+                0.024,
+                0.024
+              ],
+              [
+                1,
+                0.016,
+                0.016
+              ]
+            ],
+            "sides": 6,
+            "material": "eye"
+          },
+          {
+            "op": "loft",
+            "id": "ear_tuft_l",
+            "from": [
+              -0.06,
+              1.03,
+              0.05
+            ],
+            "to": [
+              -0.115,
+              1.13,
+              0.01
+            ],
+            "rings": [
+              [
+                0,
+                0.022,
+                0.032
+              ],
+              [
+                1,
+                0.005,
+                0.01
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "ear_dial_l",
+            "from": [
+              -0.115,
+              0.96,
+              0
+            ],
+            "to": [
+              -0.135,
+              0.96,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.032,
+                0.032
+              ],
+              [
+                1,
+                0.028,
+                0.028
+              ]
+            ],
+            "sides": 6,
+            "material": "metal"
+          },
+          {
+            "op": "mirror",
+            "id": "face_disc_l",
+            "new_id": "face_disc_r"
+          },
+          {
+            "op": "mirror",
+            "id": "eye_ring_l",
+            "new_id": "eye_ring_r"
+          },
+          {
+            "op": "mirror",
+            "id": "eye_lens_l",
+            "new_id": "eye_lens_r"
+          },
+          {
+            "op": "mirror",
+            "id": "ear_tuft_l",
+            "new_id": "ear_tuft_r"
+          },
+          {
+            "op": "mirror",
+            "id": "ear_dial_l",
+            "new_id": "ear_dial_r"
+          },
+          {
+            "op": "loft",
+            "id": "beak",
+            "from": [
+              0,
+              0.935,
+              0.115
+            ],
+            "to": [
+              0,
+              0.895,
+              0.148
+            ],
+            "rings": [
+              [
+                0,
+                0.022,
+                0.024
+              ],
+              [
+                1,
+                0.003,
+                0.003
+              ]
+            ],
+            "sides": 4,
+            "material": "boot"
+          },
+          {
+            "op": "group",
+            "name": "perch_stand",
+            "ids": [
+              "base_plinth",
+              "perch_ring",
+              "perch_pillar_l",
+              "perch_pillar_r",
+              "perch_bar",
+              "perch_wheel"
+            ]
+          },
+          {
+            "op": "group",
+            "name": "torso_assembly",
+            "ids": [
+              "leg_l",
+              "leg_r",
+              "foot_l",
+              "foot_r",
+              "torso",
+              "chest_plate",
+              "waist_cage_low",
+              "waist_cage_high",
+              "tail",
+              "pipe_1",
+              "pipe_2"
+            ]
+          },
+          {
+            "op": "group",
+            "name": "wings",
+            "ids": [
+              "wing_shoulder_l",
+              "wing_shoulder_r",
+              "wing_body_l",
+              "wing_body_r"
+            ]
+          },
+          {
+            "op": "group",
+            "name": "scarf",
+            "ids": [
+              "scarf_collar",
+              "scarf_tail_1",
+              "scarf_tail_2"
+            ]
+          },
+          {
+            "op": "group",
+            "name": "head_assembly",
+            "ids": [
+              "head",
+              "face_disc_l",
+              "face_disc_r",
+              "eye_ring_l",
+              "eye_ring_r",
+              "eye_lens_l",
+              "eye_lens_r",
+              "ear_tuft_l",
+              "ear_tuft_r",
+              "ear_dial_l",
+              "ear_dial_r",
+              "beak"
+            ]
+          }
+        ]
+      },
+      "ok": true,
+      "revision": 1
+    }
+  ],
+  "revision": 1
+}
