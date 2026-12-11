@@ -1,0 +1,3011 @@
+{
+  "version": "FORM/1",
+  "journal": [
+    {
+      "request": {
+        "op": "edit",
+        "commands": [
+          {
+            "op": "loft",
+            "id": "base_plinth",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0.08,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.26,
+                0.26
+              ],
+              [
+                0.45,
+                0.26,
+                0.26
+              ],
+              [
+                0.52,
+                0.21,
+                0.21
+              ],
+              [
+                1,
+                0.21,
+                0.21
+              ]
+            ],
+            "sides": 8,
+            "material": "coatDark"
+          },
+          {
+            "op": "loft",
+            "id": "pedestal_column",
+            "from": [
+              0,
+              0.08,
+              0
+            ],
+            "to": [
+              0,
+              0.18,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.085,
+                0.085
+              ],
+              [
+                0.35,
+                0.055,
+                0.055
+              ],
+              [
+                0.75,
+                0.05,
+                0.05
+              ],
+              [
+                1,
+                0.075,
+                0.075
+              ]
+            ],
+            "sides": 8,
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "yoke_base",
+            "center": [
+              0,
+              0.195,
+              0
+            ],
+            "size": [
+              0.74,
+              0.03,
+              0.055
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "yoke_arm_l",
+            "center": [
+              -0.355,
+              0.39,
+              0
+            ],
+            "size": [
+              0.03,
+              0.36,
+              0.045
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "mirror",
+            "id": "yoke_arm_l",
+            "new_id": "yoke_arm_r"
+          },
+          {
+            "op": "loft",
+            "id": "outer_pivot_l",
+            "from": [
+              -0.375,
+              0.56,
+              0
+            ],
+            "to": [
+              -0.33,
+              0.56,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.026,
+                0.026
+              ],
+              [
+                0.45,
+                0.026,
+                0.026
+              ],
+              [
+                0.55,
+                0.016,
+                0.016
+              ],
+              [
+                1,
+                0.016,
+                0.016
+              ]
+            ],
+            "sides": 6,
+            "material": "scarf"
+          },
+          {
+            "op": "mirror",
+            "id": "outer_pivot_l",
+            "new_id": "outer_pivot_r"
+          },
+          {
+            "op": "loft",
+            "id": "outer_ring",
+            "from": [
+              0,
+              0.56,
+              -0.018
+            ],
+            "to": [
+              0,
+              0.56,
+              0.018
+            ],
+            "rings": [
+              [
+                0,
+                0.34,
+                0.34
+              ],
+              [
+                1,
+                0.34,
+                0.34
+              ]
+            ],
+            "sides": 12,
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "meridian_finial_top",
+            "center": [
+              0,
+              0.915,
+              0
+            ],
+            "size": [
+              0.036,
+              0.045,
+              0.044
+            ],
+            "material": "scarf"
+          },
+          {
+            "op": "box",
+            "id": "meridian_finial_bot",
+            "center": [
+              0,
+              0.215,
+              0
+            ],
+            "size": [
+              0.036,
+              0.025,
+              0.044
+            ],
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "middle_ring",
+            "from": [
+              0,
+              0.56,
+              -0.014
+            ],
+            "to": [
+              0,
+              0.56,
+              0.014
+            ],
+            "rings": [
+              [
+                0,
+                0.275,
+                0.275
+              ],
+              [
+                1,
+                0.275,
+                0.275
+              ]
+            ],
+            "sides": 12,
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "mid_trunnion_l",
+            "from": [
+              -0.33,
+              0.56,
+              0
+            ],
+            "to": [
+              -0.27,
+              0.56,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.011,
+                0.011
+              ],
+              [
+                1,
+                0.011,
+                0.011
+              ]
+            ],
+            "sides": 6,
+            "material": "scarf"
+          },
+          {
+            "op": "mirror",
+            "id": "mid_trunnion_l",
+            "new_id": "mid_trunnion_r"
+          },
+          {
+            "op": "rotate",
+            "id": "middle_ring",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28
+          },
+          {
+            "op": "rotate",
+            "id": "mid_trunnion_l",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28
+          },
+          {
+            "op": "rotate",
+            "id": "mid_trunnion_r",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28
+          },
+          {
+            "op": "loft",
+            "id": "inner_ring",
+            "from": [
+              0,
+              0.56,
+              -0.012
+            ],
+            "to": [
+              0,
+              0.56,
+              0.012
+            ],
+            "rings": [
+              [
+                0,
+                0.205,
+                0.205
+              ],
+              [
+                1,
+                0.205,
+                0.205
+              ]
+            ],
+            "sides": 10,
+            "material": "scarf"
+          },
+          {
+            "op": "box",
+            "id": "alidade_bar",
+            "center": [
+              0,
+              0.56,
+              0.018
+            ],
+            "size": [
+              0.39,
+              0.016,
+              0.008
+            ],
+            "material": "white"
+          },
+          {
+            "op": "loft",
+            "id": "alidade_pointer",
+            "from": [
+              0.15,
+              0.56,
+              0.022
+            ],
+            "to": [
+              0.225,
+              0.56,
+              0.022
+            ],
+            "rings": [
+              [
+                0,
+                0.016,
+                0.006
+              ],
+              [
+                1,
+                0.002,
+                0.003
+              ]
+            ],
+            "sides": 4,
+            "material": "scarfDark"
+          },
+          {
+            "op": "loft",
+            "id": "alidade_counterweight",
+            "from": [
+              -0.185,
+              0.56,
+              0.018
+            ],
+            "to": [
+              -0.155,
+              0.56,
+              0.018
+            ],
+            "rings": [
+              [
+                0,
+                0.022,
+                0.022
+              ],
+              [
+                1,
+                0.022,
+                0.022
+              ]
+            ],
+            "sides": 6,
+            "material": "ink"
+          },
+          {
+            "op": "rotate",
+            "id": "inner_ring",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "degrees": -32
+          },
+          {
+            "op": "rotate",
+            "id": "alidade_bar",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "degrees": -32
+          },
+          {
+            "op": "rotate",
+            "id": "alidade_pointer",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "degrees": -32
+          },
+          {
+            "op": "rotate",
+            "id": "alidade_counterweight",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "degrees": -32
+          },
+          {
+            "op": "rotate",
+            "id": "inner_ring",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 18
+          },
+          {
+            "op": "rotate",
+            "id": "alidade_bar",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 18
+          },
+          {
+            "op": "rotate",
+            "id": "alidade_pointer",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 18
+          },
+          {
+            "op": "rotate",
+            "id": "alidade_counterweight",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 18
+          },
+          {
+            "op": "loft",
+            "id": "axis_spindle",
+            "from": [
+              0,
+              0.365,
+              0
+            ],
+            "to": [
+              0,
+              0.755,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.009,
+                0.009
+              ],
+              [
+                1,
+                0.009,
+                0.009
+              ]
+            ],
+            "sides": 6,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "core_globe",
+            "from": [
+              0,
+              0.492,
+              0
+            ],
+            "to": [
+              0,
+              0.628,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.022,
+                0.022
+              ],
+              [
+                0.25,
+                0.056,
+                0.056
+              ],
+              [
+                0.5,
+                0.068,
+                0.068
+              ],
+              [
+                0.75,
+                0.056,
+                0.056
+              ],
+              [
+                1,
+                0.022,
+                0.022
+              ]
+            ],
+            "sides": 8,
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "core_equator_band",
+            "from": [
+              0,
+              0.552,
+              0
+            ],
+            "to": [
+              0,
+              0.568,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.074,
+                0.074
+              ],
+              [
+                1,
+                0.074,
+                0.074
+              ]
+            ],
+            "sides": 8,
+            "material": "white"
+          },
+          {
+            "op": "loft",
+            "id": "core_cap_north",
+            "from": [
+              0,
+              0.624,
+              0
+            ],
+            "to": [
+              0,
+              0.642,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.026,
+                0.026
+              ],
+              [
+                1,
+                0.012,
+                0.012
+              ]
+            ],
+            "sides": 6,
+            "material": "ink"
+          },
+          {
+            "op": "loft",
+            "id": "core_cap_south",
+            "from": [
+              0,
+              0.496,
+              0
+            ],
+            "to": [
+              0,
+              0.478,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.026,
+                0.026
+              ],
+              [
+                1,
+                0.012,
+                0.012
+              ]
+            ],
+            "sides": 6,
+            "material": "ink"
+          },
+          {
+            "op": "rotate",
+            "id": "axis_spindle",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": -22
+          },
+          {
+            "op": "rotate",
+            "id": "core_globe",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": -22
+          },
+          {
+            "op": "rotate",
+            "id": "core_equator_band",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": -22
+          },
+          {
+            "op": "rotate",
+            "id": "core_cap_north",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": -22
+          },
+          {
+            "op": "rotate",
+            "id": "core_cap_south",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": -22
+          },
+          {
+            "op": "group",
+            "name": "stand_assembly",
+            "ids": [
+              "base_plinth",
+              "pedestal_column",
+              "yoke_base",
+              "yoke_arm_l",
+              "yoke_arm_r",
+              "outer_pivot_l",
+              "outer_pivot_r"
+            ]
+          },
+          {
+            "op": "group",
+            "name": "outer_meridian",
+            "ids": [
+              "outer_ring",
+              "meridian_finial_top",
+              "meridian_finial_bot"
+            ]
+          },
+          {
+            "op": "group",
+            "name": "middle_gimbal",
+            "ids": [
+              "middle_ring",
+              "mid_trunnion_l",
+              "mid_trunnion_r"
+            ]
+          },
+          {
+            "op": "group",
+            "name": "inner_ecliptic",
+            "ids": [
+              "inner_ring",
+              "alidade_bar",
+              "alidade_pointer",
+              "alidade_counterweight"
+            ]
+          },
+          {
+            "op": "group",
+            "name": "celestial_core",
+            "ids": [
+              "axis_spindle",
+              "core_globe",
+              "core_equator_band",
+              "core_cap_north",
+              "core_cap_south"
+            ]
+          }
+        ]
+      },
+      "ok": true,
+      "revision": 1
+    },
+    {
+      "request": {
+        "op": "edit",
+        "commands": [
+          {
+            "op": "remove",
+            "id": "outer_ring"
+          },
+          {
+            "op": "remove",
+            "id": "middle_ring"
+          },
+          {
+            "op": "remove",
+            "id": "inner_ring"
+          },
+          {
+            "op": "remove",
+            "id": "axis_spindle"
+          },
+          {
+            "op": "loft",
+            "id": "outer_ring_s00",
+            "from": [
+              0.33,
+              0.56,
+              0
+            ],
+            "to": [
+              0.3186,
+              0.6455,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_ring_s01",
+            "from": [
+              0.2858,
+              0.725,
+              0
+            ],
+            "to": [
+              0.2339,
+              0.785,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_ring_s02",
+            "from": [
+              0.165,
+              0.8458,
+              0
+            ],
+            "to": [
+              0.0855,
+              0.888,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_ring_s03",
+            "from": [
+              0,
+              0.9,
+              0
+            ],
+            "to": [
+              -0.0855,
+              0.888,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_ring_s04",
+            "from": [
+              -0.165,
+              0.8458,
+              0
+            ],
+            "to": [
+              -0.2339,
+              0.785,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_ring_s05",
+            "from": [
+              -0.2858,
+              0.725,
+              0
+            ],
+            "to": [
+              -0.3186,
+              0.6455,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_ring_s06",
+            "from": [
+              -0.33,
+              0.56,
+              0
+            ],
+            "to": [
+              -0.3186,
+              0.4745,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_ring_s07",
+            "from": [
+              -0.2858,
+              0.395,
+              0
+            ],
+            "to": [
+              -0.2339,
+              0.335,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_ring_s08",
+            "from": [
+              -0.165,
+              0.2742,
+              0
+            ],
+            "to": [
+              -0.0855,
+              0.232,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_ring_s09",
+            "from": [
+              0,
+              0.22,
+              0
+            ],
+            "to": [
+              0.0855,
+              0.232,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_ring_s10",
+            "from": [
+              0.165,
+              0.2742,
+              0
+            ],
+            "to": [
+              0.2339,
+              0.335,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_ring_s11",
+            "from": [
+              0.2858,
+              0.395,
+              0
+            ],
+            "to": [
+              0.3186,
+              0.4745,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "middle_ring_s00",
+            "from": [
+              0.265,
+              0.56,
+              0
+            ],
+            "to": [
+              0.2144,
+              0.6756,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.013,
+                0.014
+              ],
+              [
+                1,
+                0.013,
+                0.014
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "middle_ring_s01",
+            "from": [
+              0.1558,
+              0.7758,
+              0
+            ],
+            "to": [
+              0.0819,
+              0.8121,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.013,
+                0.014
+              ],
+              [
+                1,
+                0.013,
+                0.014
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "middle_ring_s02",
+            "from": [
+              0,
+              0.825,
+              0
+            ],
+            "to": [
+              -0.0819,
+              0.8121,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.013,
+                0.014
+              ],
+              [
+                1,
+                0.013,
+                0.014
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "middle_ring_s03",
+            "from": [
+              -0.1558,
+              0.7758,
+              0
+            ],
+            "to": [
+              -0.2144,
+              0.6756,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.013,
+                0.014
+              ],
+              [
+                1,
+                0.013,
+                0.014
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "middle_ring_s04",
+            "from": [
+              -0.265,
+              0.56,
+              0
+            ],
+            "to": [
+              -0.2144,
+              0.4444,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.013,
+                0.014
+              ],
+              [
+                1,
+                0.013,
+                0.014
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "middle_ring_s05",
+            "from": [
+              -0.1558,
+              0.3442,
+              0
+            ],
+            "to": [
+              -0.0819,
+              0.3079,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.013,
+                0.014
+              ],
+              [
+                1,
+                0.013,
+                0.014
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "middle_ring_s06",
+            "from": [
+              0,
+              0.295,
+              0
+            ],
+            "to": [
+              0.0819,
+              0.3079,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.013,
+                0.014
+              ],
+              [
+                1,
+                0.013,
+                0.014
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "middle_ring_s07",
+            "from": [
+              0.1558,
+              0.3442,
+              0
+            ],
+            "to": [
+              0.2144,
+              0.4444,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.013,
+                0.014
+              ],
+              [
+                1,
+                0.013,
+                0.014
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "rotate",
+            "id": "middle_ring_s00",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28
+          },
+          {
+            "op": "rotate",
+            "id": "middle_ring_s01",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28
+          },
+          {
+            "op": "rotate",
+            "id": "middle_ring_s02",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28
+          },
+          {
+            "op": "rotate",
+            "id": "middle_ring_s03",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28
+          },
+          {
+            "op": "rotate",
+            "id": "middle_ring_s04",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28
+          },
+          {
+            "op": "rotate",
+            "id": "middle_ring_s05",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28
+          },
+          {
+            "op": "rotate",
+            "id": "middle_ring_s06",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28
+          },
+          {
+            "op": "rotate",
+            "id": "middle_ring_s07",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28
+          },
+          {
+            "op": "loft",
+            "id": "inner_ring_s00",
+            "from": [
+              0.199,
+              0.56,
+              0
+            ],
+            "to": [
+              0.1407,
+              0.7007,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.011,
+                0.012
+              ],
+              [
+                1,
+                0.011,
+                0.012
+              ]
+            ],
+            "sides": 4,
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "inner_ring_s01",
+            "from": [
+              0,
+              0.759,
+              0
+            ],
+            "to": [
+              -0.1407,
+              0.7007,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.011,
+                0.012
+              ],
+              [
+                1,
+                0.011,
+                0.012
+              ]
+            ],
+            "sides": 4,
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "inner_ring_s02",
+            "from": [
+              -0.199,
+              0.56,
+              0
+            ],
+            "to": [
+              -0.1407,
+              0.4193,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.011,
+                0.012
+              ],
+              [
+                1,
+                0.011,
+                0.012
+              ]
+            ],
+            "sides": 4,
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "inner_ring_s03",
+            "from": [
+              0,
+              0.361,
+              0
+            ],
+            "to": [
+              0.1407,
+              0.4193,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.011,
+                0.012
+              ],
+              [
+                1,
+                0.011,
+                0.012
+              ]
+            ],
+            "sides": 4,
+            "material": "scarf"
+          },
+          {
+            "op": "rotate",
+            "id": "inner_ring_s00",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "degrees": -32
+          },
+          {
+            "op": "rotate",
+            "id": "inner_ring_s01",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "degrees": -32
+          },
+          {
+            "op": "rotate",
+            "id": "inner_ring_s02",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "degrees": -32
+          },
+          {
+            "op": "rotate",
+            "id": "inner_ring_s03",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "degrees": -32
+          },
+          {
+            "op": "rotate",
+            "id": "inner_ring_s00",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 18
+          },
+          {
+            "op": "rotate",
+            "id": "inner_ring_s01",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 18
+          },
+          {
+            "op": "rotate",
+            "id": "inner_ring_s02",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 18
+          },
+          {
+            "op": "rotate",
+            "id": "inner_ring_s03",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 18
+          },
+          {
+            "op": "loft",
+            "id": "axis_spindle",
+            "from": [
+              0,
+              0.41,
+              0
+            ],
+            "to": [
+              0,
+              0.71,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.008,
+                0.008
+              ],
+              [
+                1,
+                0.008,
+                0.008
+              ]
+            ],
+            "sides": 6,
+            "material": "metal"
+          },
+          {
+            "op": "rotate",
+            "id": "axis_spindle",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": -22
+          },
+          {
+            "op": "group",
+            "name": "outer_meridian",
+            "ids": [
+              "outer_ring_s00",
+              "outer_ring_s01",
+              "outer_ring_s02",
+              "outer_ring_s03",
+              "outer_ring_s04",
+              "outer_ring_s05",
+              "outer_ring_s06",
+              "outer_ring_s07",
+              "outer_ring_s08",
+              "outer_ring_s09",
+              "outer_ring_s10",
+              "outer_ring_s11",
+              "meridian_finial_top",
+              "meridian_finial_bot"
+            ]
+          },
+          {
+            "op": "group",
+            "name": "middle_gimbal",
+            "ids": [
+              "middle_ring_s00",
+              "middle_ring_s01",
+              "middle_ring_s02",
+              "middle_ring_s03",
+              "middle_ring_s04",
+              "middle_ring_s05",
+              "middle_ring_s06",
+              "middle_ring_s07",
+              "mid_trunnion_l",
+              "mid_trunnion_r"
+            ]
+          },
+          {
+            "op": "group",
+            "name": "inner_ecliptic",
+            "ids": [
+              "inner_ring_s00",
+              "inner_ring_s01",
+              "inner_ring_s02",
+              "inner_ring_s03",
+              "alidade_bar",
+              "alidade_pointer",
+              "alidade_counterweight"
+            ]
+          },
+          {
+            "op": "group",
+            "name": "celestial_core",
+            "ids": [
+              "axis_spindle",
+              "core_globe",
+              "core_equator_band",
+              "core_cap_north",
+              "core_cap_south"
+            ]
+          }
+        ]
+      },
+      "ok": true,
+      "revision": 2
+    },
+    {
+      "request": {
+        "op": "edit",
+        "commands": [
+          {
+            "op": "remove",
+            "id": "outer_ring_s00"
+          },
+          {
+            "op": "remove",
+            "id": "outer_ring_s01"
+          },
+          {
+            "op": "remove",
+            "id": "outer_ring_s02"
+          },
+          {
+            "op": "remove",
+            "id": "outer_ring_s03"
+          },
+          {
+            "op": "remove",
+            "id": "outer_ring_s04"
+          },
+          {
+            "op": "remove",
+            "id": "outer_ring_s05"
+          },
+          {
+            "op": "remove",
+            "id": "outer_ring_s06"
+          },
+          {
+            "op": "remove",
+            "id": "outer_ring_s07"
+          },
+          {
+            "op": "remove",
+            "id": "outer_ring_s08"
+          },
+          {
+            "op": "remove",
+            "id": "outer_ring_s09"
+          },
+          {
+            "op": "remove",
+            "id": "outer_ring_s10"
+          },
+          {
+            "op": "remove",
+            "id": "outer_ring_s11"
+          },
+          {
+            "op": "remove",
+            "id": "middle_ring_s00"
+          },
+          {
+            "op": "remove",
+            "id": "middle_ring_s01"
+          },
+          {
+            "op": "remove",
+            "id": "middle_ring_s02"
+          },
+          {
+            "op": "remove",
+            "id": "middle_ring_s03"
+          },
+          {
+            "op": "remove",
+            "id": "middle_ring_s04"
+          },
+          {
+            "op": "remove",
+            "id": "middle_ring_s05"
+          },
+          {
+            "op": "remove",
+            "id": "middle_ring_s06"
+          },
+          {
+            "op": "remove",
+            "id": "middle_ring_s07"
+          },
+          {
+            "op": "remove",
+            "id": "inner_ring_s00"
+          },
+          {
+            "op": "remove",
+            "id": "inner_ring_s01"
+          },
+          {
+            "op": "remove",
+            "id": "inner_ring_s02"
+          },
+          {
+            "op": "remove",
+            "id": "inner_ring_s03"
+          },
+          {
+            "op": "loft",
+            "id": "outer_v3_s00",
+            "from": [
+              0.33,
+              0.56,
+              0
+            ],
+            "to": [
+              0.2858,
+              0.725,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_v3_s01",
+            "from": [
+              0.2858,
+              0.725,
+              0
+            ],
+            "to": [
+              0.165,
+              0.8458,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_v3_s02",
+            "from": [
+              0.165,
+              0.8458,
+              0
+            ],
+            "to": [
+              0,
+              0.9,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_v3_s03",
+            "from": [
+              0,
+              0.9,
+              0
+            ],
+            "to": [
+              -0.165,
+              0.8458,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_v3_s04",
+            "from": [
+              -0.165,
+              0.8458,
+              0
+            ],
+            "to": [
+              -0.2858,
+              0.725,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_v3_s05",
+            "from": [
+              -0.2858,
+              0.725,
+              0
+            ],
+            "to": [
+              -0.33,
+              0.56,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_v3_s06",
+            "from": [
+              -0.33,
+              0.56,
+              0
+            ],
+            "to": [
+              -0.2858,
+              0.395,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_v3_s07",
+            "from": [
+              -0.2858,
+              0.395,
+              0
+            ],
+            "to": [
+              -0.165,
+              0.2742,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_v3_s08",
+            "from": [
+              -0.165,
+              0.2742,
+              0
+            ],
+            "to": [
+              0,
+              0.22,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_v3_s09",
+            "from": [
+              0,
+              0.22,
+              0
+            ],
+            "to": [
+              0.165,
+              0.2742,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_v3_s10",
+            "from": [
+              0.165,
+              0.2742,
+              0
+            ],
+            "to": [
+              0.2858,
+              0.395,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "outer_v3_s11",
+            "from": [
+              0.2858,
+              0.395,
+              0
+            ],
+            "to": [
+              0.33,
+              0.56,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.015,
+                0.018
+              ],
+              [
+                1,
+                0.015,
+                0.018
+              ]
+            ],
+            "sides": 4,
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "mid_v3_s00",
+            "from": [
+              0.265,
+              0.56,
+              0
+            ],
+            "to": [
+              0.1874,
+              0.7474,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.013,
+                0.014
+              ],
+              [
+                1,
+                0.013,
+                0.014
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "mid_v3_s01",
+            "from": [
+              0.1874,
+              0.7474,
+              0
+            ],
+            "to": [
+              0,
+              0.825,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.013,
+                0.014
+              ],
+              [
+                1,
+                0.013,
+                0.014
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "mid_v3_s02",
+            "from": [
+              0,
+              0.825,
+              0
+            ],
+            "to": [
+              -0.1874,
+              0.7474,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.013,
+                0.014
+              ],
+              [
+                1,
+                0.013,
+                0.014
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "mid_v3_s03",
+            "from": [
+              -0.1874,
+              0.7474,
+              0
+            ],
+            "to": [
+              -0.265,
+              0.56,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.013,
+                0.014
+              ],
+              [
+                1,
+                0.013,
+                0.014
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "mid_v3_s04",
+            "from": [
+              -0.265,
+              0.56,
+              0
+            ],
+            "to": [
+              -0.1874,
+              0.3726,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.013,
+                0.014
+              ],
+              [
+                1,
+                0.013,
+                0.014
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "mid_v3_s05",
+            "from": [
+              -0.1874,
+              0.3726,
+              0
+            ],
+            "to": [
+              0,
+              0.295,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.013,
+                0.014
+              ],
+              [
+                1,
+                0.013,
+                0.014
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "mid_v3_s06",
+            "from": [
+              0,
+              0.295,
+              0
+            ],
+            "to": [
+              0.1874,
+              0.3726,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.013,
+                0.014
+              ],
+              [
+                1,
+                0.013,
+                0.014
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "mid_v3_s07",
+            "from": [
+              0.1874,
+              0.3726,
+              0
+            ],
+            "to": [
+              0.265,
+              0.56,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.013,
+                0.014
+              ],
+              [
+                1,
+                0.013,
+                0.014
+              ]
+            ],
+            "sides": 4,
+            "material": "coatLight"
+          },
+          {
+            "op": "rotate",
+            "id": "mid_v3_s00",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "mid_v3_s01",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "mid_v3_s02",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "mid_v3_s03",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "mid_v3_s04",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "mid_v3_s05",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "mid_v3_s06",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "mid_v3_s07",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "loft",
+            "id": "inner_v3_s00",
+            "from": [
+              0.199,
+              0.56,
+              0
+            ],
+            "to": [
+              0.1407,
+              0.7007,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.011,
+                0.012
+              ],
+              [
+                1,
+                0.011,
+                0.012
+              ]
+            ],
+            "sides": 4,
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "inner_v3_s01",
+            "from": [
+              0.1407,
+              0.7007,
+              0
+            ],
+            "to": [
+              0,
+              0.759,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.011,
+                0.012
+              ],
+              [
+                1,
+                0.011,
+                0.012
+              ]
+            ],
+            "sides": 4,
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "inner_v3_s02",
+            "from": [
+              0,
+              0.759,
+              0
+            ],
+            "to": [
+              -0.1407,
+              0.7007,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.011,
+                0.012
+              ],
+              [
+                1,
+                0.011,
+                0.012
+              ]
+            ],
+            "sides": 4,
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "inner_v3_s03",
+            "from": [
+              -0.1407,
+              0.7007,
+              0
+            ],
+            "to": [
+              -0.199,
+              0.56,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.011,
+                0.012
+              ],
+              [
+                1,
+                0.011,
+                0.012
+              ]
+            ],
+            "sides": 4,
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "inner_v3_s04",
+            "from": [
+              -0.199,
+              0.56,
+              0
+            ],
+            "to": [
+              -0.1407,
+              0.4193,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.011,
+                0.012
+              ],
+              [
+                1,
+                0.011,
+                0.012
+              ]
+            ],
+            "sides": 4,
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "inner_v3_s05",
+            "from": [
+              -0.1407,
+              0.4193,
+              0
+            ],
+            "to": [
+              0,
+              0.361,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.011,
+                0.012
+              ],
+              [
+                1,
+                0.011,
+                0.012
+              ]
+            ],
+            "sides": 4,
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "inner_v3_s06",
+            "from": [
+              0,
+              0.361,
+              0
+            ],
+            "to": [
+              0.1407,
+              0.4193,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.011,
+                0.012
+              ],
+              [
+                1,
+                0.011,
+                0.012
+              ]
+            ],
+            "sides": 4,
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "inner_v3_s07",
+            "from": [
+              0.1407,
+              0.4193,
+              0
+            ],
+            "to": [
+              0.199,
+              0.56,
+              0
+            ],
+            "rings": [
+              [
+                0,
+                0.011,
+                0.012
+              ],
+              [
+                1,
+                0.011,
+                0.012
+              ]
+            ],
+            "sides": 4,
+            "material": "scarf"
+          },
+          {
+            "op": "rotate",
+            "id": "inner_v3_s00",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "degrees": -32,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "inner_v3_s01",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "degrees": -32,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "inner_v3_s02",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "degrees": -32,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "inner_v3_s03",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "degrees": -32,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "inner_v3_s04",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "degrees": -32,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "inner_v3_s05",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "degrees": -32,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "inner_v3_s06",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "degrees": -32,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "inner_v3_s07",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "degrees": -32,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "inner_v3_s00",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 18,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "inner_v3_s01",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 18,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "inner_v3_s02",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 18,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "inner_v3_s03",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 18,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "inner_v3_s04",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 18,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "inner_v3_s05",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 18,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "inner_v3_s06",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 18,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "inner_v3_s07",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 18,
+            "pivot": [
+              0,
+              0.56,
+              0
+            ]
+          },
+          {
+            "op": "group",
+            "name": "outer_meridian",
+            "ids": [
+              "outer_v3_s00",
+              "outer_v3_s01",
+              "outer_v3_s02",
+              "outer_v3_s03",
+              "outer_v3_s04",
+              "outer_v3_s05",
+              "outer_v3_s06",
+              "outer_v3_s07",
+              "outer_v3_s08",
+              "outer_v3_s09",
+              "outer_v3_s10",
+              "outer_v3_s11",
+              "meridian_finial_top",
+              "meridian_finial_bot"
+            ]
+          },
+          {
+            "op": "group",
+            "name": "middle_gimbal",
+            "ids": [
+              "mid_v3_s00",
+              "mid_v3_s01",
+              "mid_v3_s02",
+              "mid_v3_s03",
+              "mid_v3_s04",
+              "mid_v3_s05",
+              "mid_v3_s06",
+              "mid_v3_s07",
+              "mid_trunnion_l",
+              "mid_trunnion_r"
+            ]
+          },
+          {
+            "op": "group",
+            "name": "inner_ecliptic",
+            "ids": [
+              "inner_v3_s00",
+              "inner_v3_s01",
+              "inner_v3_s02",
+              "inner_v3_s03",
+              "inner_v3_s04",
+              "inner_v3_s05",
+              "inner_v3_s06",
+              "inner_v3_s07",
+              "alidade_bar",
+              "alidade_pointer",
+              "alidade_counterweight"
+            ]
+          }
+        ]
+      },
+      "ok": true,
+      "revision": 3
+    }
+  ],
+  "revision": 3
+}
