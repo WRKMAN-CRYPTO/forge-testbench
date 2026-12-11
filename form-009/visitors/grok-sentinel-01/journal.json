@@ -1,0 +1,296 @@
+{
+  "version": "FORM/1",
+  "journal": [
+    {
+      "request": {
+        "op": "edit",
+        "commands": [
+          {
+            "op": "box",
+            "id": "base",
+            "center": [
+              0,
+              0.12,
+              0
+            ],
+            "size": [
+              0.55,
+              0.24,
+              0.4
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "box",
+            "id": "body",
+            "center": [
+              0,
+              0.55,
+              0
+            ],
+            "size": [
+              0.42,
+              0.6,
+              0.32
+            ],
+            "material": "coat"
+          },
+          {
+            "op": "box",
+            "id": "shoulders",
+            "center": [
+              0,
+              0.93,
+              0.03
+            ],
+            "size": [
+              0.5,
+              0.22,
+              0.28
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "head",
+            "center": [
+              0,
+              1.23,
+              0.07
+            ],
+            "size": [
+              0.22,
+              0.22,
+              0.22
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "neck",
+            "center": [
+              0,
+              1.1,
+              0.05
+            ],
+            "size": [
+              0.12,
+              0.12,
+              0.12
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "legL",
+            "center": [
+              -0.14,
+              0.28,
+              0.02
+            ],
+            "size": [
+              0.16,
+              0.4,
+              0.18
+            ],
+            "material": "pants"
+          },
+          {
+            "op": "box",
+            "id": "legR",
+            "center": [
+              0.14,
+              0.28,
+              0.02
+            ],
+            "size": [
+              0.16,
+              0.4,
+              0.18
+            ],
+            "material": "pants"
+          },
+          {
+            "op": "box",
+            "id": "armL",
+            "center": [
+              -0.32,
+              0.7,
+              0.04
+            ],
+            "size": [
+              0.12,
+              0.45,
+              0.12
+            ],
+            "material": "coat"
+          },
+          {
+            "op": "box",
+            "id": "armR",
+            "center": [
+              0.32,
+              0.7,
+              0.04
+            ],
+            "size": [
+              0.12,
+              0.45,
+              0.12
+            ],
+            "material": "coat"
+          },
+          {
+            "op": "box",
+            "id": "handL",
+            "center": [
+              -0.32,
+              0.42,
+              0.04
+            ],
+            "size": [
+              0.1,
+              0.1,
+              0.1
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "handR",
+            "center": [
+              0.32,
+              0.42,
+              0.04
+            ],
+            "size": [
+              0.1,
+              0.1,
+              0.1
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "accent",
+            "center": [
+              0.21,
+              0.7,
+              0.23
+            ],
+            "size": [
+              0.1,
+              0.14,
+              0.1
+            ],
+            "material": "scarf"
+          },
+          {
+            "op": "box",
+            "id": "accentTop",
+            "center": [
+              0.21,
+              0.8,
+              0.23
+            ],
+            "size": [
+              0.06,
+              0.04,
+              0.06
+            ],
+            "material": "white"
+          },
+          {
+            "op": "box",
+            "id": "eyeL",
+            "center": [
+              -0.05,
+              1.26,
+              0.17
+            ],
+            "size": [
+              0.04,
+              0.03,
+              0.02
+            ],
+            "material": "ink"
+          },
+          {
+            "op": "box",
+            "id": "eyeR",
+            "center": [
+              0.05,
+              1.26,
+              0.17
+            ],
+            "size": [
+              0.04,
+              0.03,
+              0.02
+            ],
+            "material": "ink"
+          },
+          {
+            "op": "box",
+            "id": "hood",
+            "center": [
+              0,
+              1.3,
+              0.03
+            ],
+            "size": [
+              0.28,
+              0.16,
+              0.28
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "group",
+            "name": "mass",
+            "ids": [
+              "base",
+              "body",
+              "shoulders",
+              "legL",
+              "legR",
+              "hood"
+            ]
+          },
+          {
+            "op": "group",
+            "name": "posture",
+            "ids": [
+              "shoulders",
+              "neck",
+              "head",
+              "armL",
+              "armR",
+              "hood"
+            ]
+          },
+          {
+            "op": "group",
+            "name": "accent",
+            "ids": [
+              "accent",
+              "accentTop"
+            ]
+          },
+          {
+            "op": "group",
+            "name": "ground",
+            "ids": [
+              "base",
+              "legL",
+              "legR"
+            ]
+          }
+        ]
+      },
+      "ok": true,
+      "revision": 1
+    }
+  ],
+  "revision": 1
+}
