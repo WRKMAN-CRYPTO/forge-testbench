@@ -1,0 +1,118 @@
+{
+  "tests": [
+    {
+      "name": "Front ambiguous, side distinguishes",
+      "pass": true
+    },
+    {
+      "name": "Enclosed alternative matches all samples",
+      "pass": true
+    },
+    {
+      "name": "Evidence only RGB and camera",
+      "pass": true
+    },
+    {
+      "name": "Reject extra metadata",
+      "pass": true
+    },
+    {
+      "name": "Reject malformed RGB",
+      "pass": true
+    },
+    {
+      "name": "Fixed framing independent of hidden geometry",
+      "pass": true
+    },
+    {
+      "name": "Matrix occlusion distinguished from undefined contrast",
+      "pass": true
+    },
+    {
+      "name": "Matrix side reveals rear",
+      "pass": true
+    },
+    {
+      "name": "Selector and paging",
+      "pass": true
+    },
+    {
+      "name": "Atlas eight samples",
+      "pass": true
+    },
+    {
+      "name": "Relationship wrapper",
+      "pass": true
+    },
+    {
+      "name": "Original source journal replay",
+      "pass": true
+    }
+  ],
+  "experiment": {
+    "rear": {
+      "observations": [
+        {
+          "index": 0,
+          "changed_pixels": 0,
+          "total_pixels": 4096,
+          "changed_fraction": 0,
+          "mean_absolute_channel_error": 0,
+          "max_pixel_L1_error": 0,
+          "exact_match": true
+        },
+        {
+          "index": 1,
+          "changed_pixels": 36,
+          "total_pixels": 4096,
+          "changed_fraction": 0.0087890625,
+          "mean_absolute_channel_error": 0.9697265625,
+          "max_pixel_L1_error": 331,
+          "exact_match": false
+        },
+        {
+          "index": 2,
+          "changed_pixels": 36,
+          "total_pixels": 4096,
+          "changed_fraction": 0.0087890625,
+          "mean_absolute_channel_error": 0.744140625,
+          "max_pixel_L1_error": 254,
+          "exact_match": false
+        }
+      ],
+      "note": "Agreement with sampled RGB only; not evidence of unique geometry."
+    },
+    "inside": {
+      "observations": [
+        {
+          "index": 0,
+          "changed_pixels": 0,
+          "total_pixels": 4096,
+          "changed_fraction": 0,
+          "mean_absolute_channel_error": 0,
+          "max_pixel_L1_error": 0,
+          "exact_match": true
+        },
+        {
+          "index": 1,
+          "changed_pixels": 0,
+          "total_pixels": 4096,
+          "changed_fraction": 0,
+          "mean_absolute_channel_error": 0,
+          "max_pixel_L1_error": 0,
+          "exact_match": true
+        },
+        {
+          "index": 2,
+          "changed_pixels": 0,
+          "total_pixels": 4096,
+          "changed_fraction": 0,
+          "mean_absolute_channel_error": 0,
+          "max_pixel_L1_error": 0,
+          "exact_match": true
+        }
+      ],
+      "note": "Agreement with sampled RGB only; not evidence of unique geometry."
+    }
+  }
+}
