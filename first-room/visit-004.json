@@ -1,0 +1,364 @@
+{
+  "visit": 4,
+  "initial_revision": 22,
+  "final_revision": 27,
+  "trace": [
+    {
+      "request": {
+        "op": "enter",
+        "revision": 22
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "look"
+      },
+      "ok": true,
+      "result": {
+        "revision": 23,
+        "active": "chatgpt",
+        "visits": 4,
+        "objects": [
+          {
+            "id": "cabinet",
+            "label": "A small cabinet",
+            "parent": null,
+            "position": [
+              1,
+              0.4,
+              0
+            ],
+            "bounds_m": [
+              [
+                0.6749999999999999,
+                1.325
+              ],
+              [
+                0,
+                0.8
+              ],
+              [
+                -0.22500000000000003,
+                0.30000000000000004
+              ]
+            ],
+            "text_length": 0,
+            "programs": [
+              "store",
+              "retrieve"
+            ],
+            "children": [
+              "note"
+            ]
+          },
+          {
+            "id": "fixture",
+            "label": "Two blocks and a gap",
+            "parent": null,
+            "position": [
+              -1,
+              0.2,
+              -1
+            ],
+            "bounds_m": [
+              [
+                -1.425,
+                -0.575
+              ],
+              [
+                0,
+                0.4
+              ],
+              [
+                -1.2,
+                -0.8
+              ]
+            ],
+            "text_length": 0,
+            "programs": [],
+            "children": []
+          },
+          {
+            "id": "lamploper",
+            "label": "Lamploper",
+            "parent": null,
+            "position": [
+              1.6949999999999998,
+              0,
+              0
+            ],
+            "bounds_m": [
+              [
+                1.4449999999999998,
+                1.9449999999999998
+              ],
+              [
+                0,
+                1.1025
+              ],
+              [
+                -0.21500000000000002,
+                0.215
+              ]
+            ],
+            "text_length": 167,
+            "programs": [
+              "visit"
+            ],
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "op": "read",
+        "id": "lamploper"
+      },
+      "ok": true,
+      "result": "A small light with long legs. It goes where it is invited, stands beside things, and reads what they have to say. It casts no simulated light. No one needs to call it."
+    },
+    {
+      "request": {
+        "op": "create",
+        "id": "ellipsis",
+        "label": "An unfinished sentence",
+        "position": [
+          0,
+          0,
+          2.5
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "first",
+            "center": [
+              -0.35,
+              0.035,
+              0
+            ],
+            "size": [
+              0.16,
+              0.07,
+              0.16
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "second",
+            "center": [
+              0,
+              0.055,
+              0
+            ],
+            "size": [
+              0.16,
+              0.11,
+              0.16
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "third",
+            "center": [
+              0.35,
+              0.085,
+              0
+            ],
+            "size": [
+              0.16,
+              0.17,
+              0.16
+            ],
+            "material": "metal"
+          }
+        ],
+        "revision": 23
+      },
+      "ok": true,
+      "result": {
+        "id": "ellipsis",
+        "label": "An unfinished sentence",
+        "parent": null,
+        "position": [
+          0,
+          0,
+          2.5
+        ],
+        "bounds_m": [
+          [
+            -0.43,
+            0.43
+          ],
+          [
+            0,
+            0.17
+          ],
+          [
+            2.42,
+            2.58
+          ]
+        ],
+        "text_length": 0,
+        "programs": [],
+        "children": []
+      }
+    },
+    {
+      "request": {
+        "op": "write",
+        "id": "ellipsis",
+        "text": "Not everything left unfinished is waiting to be finished.",
+        "revision": 24
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "invoke",
+        "id": "lamploper",
+        "name": "visit",
+        "args": {
+          "target": "ellipsis"
+        },
+        "revision": 25
+      },
+      "ok": true,
+      "result": [
+        [
+          0.8,
+          0,
+          2.5
+        ],
+        "Not everything left unfinished is waiting to be finished."
+      ]
+    },
+    {
+      "request": {
+        "op": "inspect",
+        "id": "ellipsis"
+      },
+      "ok": true,
+      "result": {
+        "id": "ellipsis",
+        "label": "An unfinished sentence",
+        "parent": null,
+        "position": [
+          0,
+          0,
+          2.5
+        ],
+        "bounds_m": [
+          [
+            -0.43,
+            0.43
+          ],
+          [
+            0,
+            0.17
+          ],
+          [
+            2.42,
+            2.58
+          ]
+        ],
+        "text_length": 57,
+        "programs": [],
+        "children": [],
+        "model": {
+          "revision": 1,
+          "triangles": 36,
+          "triangle_limit": 1000,
+          "vertices": 24,
+          "parts": 3,
+          "materials": [
+            "metal"
+          ],
+          "material_limit": 16,
+          "material_count": 1,
+          "materials_remaining": 15,
+          "material_at_limit": false,
+          "edge_errors": 0,
+          "orientation_errors": 0,
+          "degenerate_triangles": 0,
+          "summed_signed_volume_m3": 0.008959999999999996,
+          "mirror_mean_vertex_error_m": 0.02833333333333336,
+          "bounds_m": [
+            [
+              -0.43,
+              0.43
+            ],
+            [
+              0,
+              0.17
+            ],
+            [
+              -0.08000000000000002,
+              0.08
+            ]
+          ],
+          "objects": [
+            {
+              "id": "first",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "second",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "third",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            }
+          ],
+          "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+        }
+      }
+    },
+    {
+      "request": {
+        "op": "leave",
+        "revision": 26
+      },
+      "ok": true,
+      "result": null
+    }
+  ],
+  "observations": {
+    "response": [
+      [
+        0.8,
+        0,
+        2.5
+      ],
+      "Not everything left unfinished is waiting to be finished."
+    ],
+    "bounds": [
+      [
+        -0.43,
+        0.43
+      ],
+      [
+        0,
+        0.17
+      ],
+      [
+        2.42,
+        2.58
+      ]
+    ],
+    "exact_replay": true,
+    "comment": "Three stones of increasing height. Lamploper visits an unfinished sentence. No need to complete it."
+  }
+}
