@@ -1,0 +1,588 @@
+{
+  "protocol": "FIRST-ROOM/1",
+  "owner": "chatgpt",
+  "revision": 14,
+  "active": null,
+  "visits": 2,
+  "objects": {
+    "note": {
+      "id": "note",
+      "label": "A note",
+      "parent": "cabinet",
+      "position": [
+        0,
+        0.08,
+        0
+      ],
+      "text": "The room began empty. I can leave a thought here and return to it.\nThe two blocks in fixture have 0.05 m measured clearance. The cabinet stores and returns this note using programs I wrote.",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "paper",
+                  "size": [
+                    0.22,
+                    0.008,
+                    0.15
+                  ],
+                  "center": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "material": "white"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "cabinet": {
+      "id": "cabinet",
+      "label": "A small cabinet",
+      "parent": null,
+      "position": [
+        1,
+        0.4,
+        0
+      ],
+      "text": "",
+      "programs": {
+        "store": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "note"
+                  }
+                },
+                null
+              ]
+            },
+            "message": "Object must be loose"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "note"
+            },
+            "parent": {
+              "self": true
+            },
+            "position": [
+              0,
+              0.08,
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": {
+              "children": {
+                "self": true
+              }
+            }
+          }
+        ],
+        "retrieve": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "note"
+                  }
+                },
+                {
+                  "self": true
+                }
+              ]
+            },
+            "message": "Not in this cabinet"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "note"
+            },
+            "parent": null,
+            "position": {
+              "arg": "position"
+            }
+          },
+          {
+            "op": "return",
+            "value": {
+              "text": {
+                "arg": "note"
+              }
+            }
+          }
+        ]
+      },
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "body",
+                  "size": [
+                    0.65,
+                    0.8,
+                    0.45
+                  ],
+                  "center": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "drawer",
+                  "size": [
+                    0.61,
+                    0.26,
+                    0.035
+                  ],
+                  "center": [
+                    0,
+                    0.12,
+                    0.2375
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "pull",
+                  "size": [
+                    0.18,
+                    0.03,
+                    0.04
+                  ],
+                  "center": [
+                    0,
+                    0.12,
+                    0.28
+                  ],
+                  "material": "white"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "fixture": {
+      "id": "fixture",
+      "label": "Two blocks and a gap",
+      "parent": null,
+      "position": [
+        -1,
+        0.2,
+        -1
+      ],
+      "text": "",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "left",
+                  "size": [
+                    0.4,
+                    0.4,
+                    0.4
+                  ],
+                  "center": [
+                    -0.225,
+                    0,
+                    0
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "right",
+                  "size": [
+                    0.4,
+                    0.4,
+                    0.4
+                  ],
+                  "center": [
+                    0.225,
+                    0,
+                    0
+                  ],
+                  "material": "scarf"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    }
+  },
+  "history": [
+    {
+      "revision": 1,
+      "actor": "chatgpt",
+      "request": {
+        "op": "enter",
+        "revision": 0
+      }
+    },
+    {
+      "revision": 2,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "note",
+        "label": "A note",
+        "commands": [
+          {
+            "op": "box",
+            "id": "paper",
+            "size": [
+              0.22,
+              0.008,
+              0.15
+            ],
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "material": "white"
+          }
+        ],
+        "position": [
+          -0.7,
+          0.004,
+          0.3
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "revision": 3,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "note",
+        "text": "The room began empty. I can leave a thought here and return to it.",
+        "revision": 2
+      }
+    },
+    {
+      "revision": 4,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "cabinet",
+        "label": "A small cabinet",
+        "commands": [
+          {
+            "op": "box",
+            "id": "body",
+            "size": [
+              0.65,
+              0.8,
+              0.45
+            ],
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "drawer",
+            "size": [
+              0.61,
+              0.26,
+              0.035
+            ],
+            "center": [
+              0,
+              0.12,
+              0.2375
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "pull",
+            "size": [
+              0.18,
+              0.03,
+              0.04
+            ],
+            "center": [
+              0,
+              0.12,
+              0.28
+            ],
+            "material": "white"
+          }
+        ],
+        "position": [
+          1,
+          0.4,
+          0
+        ],
+        "revision": 3
+      }
+    },
+    {
+      "revision": 5,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "cabinet",
+        "name": "store",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "note"
+                  }
+                },
+                null
+              ]
+            },
+            "message": "Object must be loose"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "note"
+            },
+            "parent": {
+              "self": true
+            },
+            "position": [
+              0,
+              0.08,
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": {
+              "children": {
+                "self": true
+              }
+            }
+          }
+        ],
+        "revision": 4
+      }
+    },
+    {
+      "revision": 6,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "cabinet",
+        "name": "retrieve",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "note"
+                  }
+                },
+                {
+                  "self": true
+                }
+              ]
+            },
+            "message": "Not in this cabinet"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "note"
+            },
+            "parent": null,
+            "position": {
+              "arg": "position"
+            }
+          },
+          {
+            "op": "return",
+            "value": {
+              "text": {
+                "arg": "note"
+              }
+            }
+          }
+        ],
+        "revision": 5
+      }
+    },
+    {
+      "revision": 7,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "cabinet",
+        "name": "store",
+        "args": {
+          "note": "note"
+        },
+        "revision": 6
+      }
+    },
+    {
+      "revision": 8,
+      "actor": "chatgpt",
+      "request": {
+        "op": "leave",
+        "revision": 7
+      }
+    },
+    {
+      "revision": 9,
+      "actor": "chatgpt",
+      "request": {
+        "op": "enter",
+        "revision": 8
+      }
+    },
+    {
+      "revision": 10,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "cabinet",
+        "name": "retrieve",
+        "args": {
+          "note": "note",
+          "position": [
+            -0.7,
+            0.004,
+            0.3
+          ]
+        },
+        "revision": 9
+      }
+    },
+    {
+      "revision": 11,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "fixture",
+        "label": "Two blocks and a gap",
+        "commands": [
+          {
+            "op": "box",
+            "id": "left",
+            "size": [
+              0.4,
+              0.4,
+              0.4
+            ],
+            "center": [
+              -0.225,
+              0,
+              0
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "right",
+            "size": [
+              0.4,
+              0.4,
+              0.4
+            ],
+            "center": [
+              0.225,
+              0,
+              0
+            ],
+            "material": "scarf"
+          }
+        ],
+        "position": [
+          -1,
+          0.2,
+          -1
+        ],
+        "revision": 10
+      }
+    },
+    {
+      "revision": 12,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "note",
+        "text": "The room began empty. I can leave a thought here and return to it.\nThe two blocks in fixture have 0.05 m measured clearance. The cabinet stores and returns this note using programs I wrote.",
+        "revision": 11
+      }
+    },
+    {
+      "revision": 13,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "cabinet",
+        "name": "store",
+        "args": {
+          "note": "note"
+        },
+        "revision": 12
+      }
+    },
+    {
+      "revision": 14,
+      "actor": "chatgpt",
+      "request": {
+        "op": "leave",
+        "revision": 13
+      }
+    }
+  ]
+}
