@@ -1,0 +1,1740 @@
+{
+  "visit": 3,
+  "initial_revision": 14,
+  "final_revision": 22,
+  "engine_blob": "49f8efd1f22eb608beb5238452437d8b478126e6",
+  "form_blob": "bab6f735878569d8f0ad48d9815fe4dfa67b4600",
+  "trace": [
+    {
+      "request": {
+        "op": "enter",
+        "revision": 14
+      },
+      "result": null,
+      "revision": 15
+    },
+    {
+      "request": {
+        "op": "look"
+      },
+      "result": {
+        "revision": 15,
+        "active": "chatgpt",
+        "visits": 3,
+        "objects": [
+          {
+            "id": "cabinet",
+            "label": "A small cabinet",
+            "parent": null,
+            "position": [
+              1,
+              0.4,
+              0
+            ],
+            "bounds_m": [
+              [
+                0.6749999999999999,
+                1.325
+              ],
+              [
+                0,
+                0.8
+              ],
+              [
+                -0.22500000000000003,
+                0.30000000000000004
+              ]
+            ],
+            "text_length": 0,
+            "programs": [
+              "store",
+              "retrieve"
+            ],
+            "children": [
+              "note"
+            ]
+          },
+          {
+            "id": "fixture",
+            "label": "Two blocks and a gap",
+            "parent": null,
+            "position": [
+              -1,
+              0.2,
+              -1
+            ],
+            "bounds_m": [
+              [
+                -1.425,
+                -0.575
+              ],
+              [
+                0,
+                0.4
+              ],
+              [
+                -1.2,
+                -0.8
+              ]
+            ],
+            "text_length": 0,
+            "programs": [],
+            "children": []
+          }
+        ]
+      },
+      "revision": 15
+    },
+    {
+      "request": {
+        "op": "contents",
+        "id": "cabinet"
+      },
+      "result": [
+        {
+          "id": "note",
+          "label": "A note",
+          "parent": "cabinet",
+          "position": [
+            1,
+            0.48000000000000004,
+            0
+          ],
+          "bounds_m": [
+            [
+              0.89,
+              1.11
+            ],
+            [
+              0.47600000000000003,
+              0.48400000000000004
+            ],
+            [
+              -0.07500000000000001,
+              0.075
+            ]
+          ],
+          "text_length": 189,
+          "programs": [],
+          "children": []
+        }
+      ],
+      "revision": 15
+    },
+    {
+      "request": {
+        "op": "read",
+        "id": "note"
+      },
+      "result": "The room began empty. I can leave a thought here and return to it.\nThe two blocks in fixture have 0.05 m measured clearance. The cabinet stores and returns this note using programs I wrote.",
+      "revision": 15
+    },
+    {
+      "request": {
+        "op": "create",
+        "id": "lamploper",
+        "label": "Lamploper",
+        "commands": [
+          {
+            "op": "box",
+            "id": "foot_l",
+            "center": [
+              -0.14,
+              0.035,
+              0.035
+            ],
+            "size": [
+              0.13,
+              0.07,
+              0.22
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "box",
+            "id": "foot_r",
+            "center": [
+              0.14,
+              0.035,
+              -0.025
+            ],
+            "size": [
+              0.13,
+              0.07,
+              0.22
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "box",
+            "id": "shin_l",
+            "center": [
+              -0.14,
+              0.16,
+              0.015
+            ],
+            "size": [
+              0.085,
+              0.23,
+              0.085
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "shin_r",
+            "center": [
+              0.14,
+              0.18,
+              -0.035
+            ],
+            "size": [
+              0.085,
+              0.27,
+              0.085
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "knee_l",
+            "center": [
+              -0.14,
+              0.285,
+              0.035
+            ],
+            "size": [
+              0.13,
+              0.08,
+              0.13
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "knee_r",
+            "center": [
+              0.14,
+              0.32,
+              -0.015
+            ],
+            "size": [
+              0.13,
+              0.08,
+              0.13
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "lower_frame",
+            "center": [
+              0,
+              0.39,
+              0
+            ],
+            "size": [
+              0.43,
+              0.095,
+              0.36
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "amber",
+            "center": [
+              0,
+              0.59,
+              0
+            ],
+            "size": [
+              0.32,
+              0.31,
+              0.25
+            ],
+            "material": "scarf"
+          },
+          {
+            "op": "box",
+            "id": "corner_lf",
+            "center": [
+              -0.175,
+              0.59,
+              0.14
+            ],
+            "size": [
+              0.04,
+              0.34,
+              0.04
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "corner_rf",
+            "center": [
+              0.175,
+              0.59,
+              0.14
+            ],
+            "size": [
+              0.04,
+              0.34,
+              0.04
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "corner_lb",
+            "center": [
+              -0.175,
+              0.59,
+              -0.14
+            ],
+            "size": [
+              0.04,
+              0.34,
+              0.04
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "corner_rb",
+            "center": [
+              0.175,
+              0.59,
+              -0.14
+            ],
+            "size": [
+              0.04,
+              0.34,
+              0.04
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "upper_frame",
+            "center": [
+              0,
+              0.775,
+              0
+            ],
+            "size": [
+              0.43,
+              0.07,
+              0.36
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "roof_lower",
+            "center": [
+              0,
+              0.835,
+              0
+            ],
+            "size": [
+              0.5,
+              0.05,
+              0.43
+            ],
+            "material": "coat"
+          },
+          {
+            "op": "box",
+            "id": "roof_middle",
+            "center": [
+              0,
+              0.89,
+              0
+            ],
+            "size": [
+              0.39,
+              0.06,
+              0.32
+            ],
+            "material": "coat"
+          },
+          {
+            "op": "box",
+            "id": "roof_upper",
+            "center": [
+              0,
+              0.945,
+              0
+            ],
+            "size": [
+              0.27,
+              0.05,
+              0.22
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "handle_left",
+            "center": [
+              -0.08,
+              1.025,
+              0
+            ],
+            "size": [
+              0.035,
+              0.13,
+              0.035
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "handle_right",
+            "center": [
+              0.08,
+              1.025,
+              0
+            ],
+            "size": [
+              0.035,
+              0.13,
+              0.035
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "handle_top",
+            "center": [
+              0,
+              1.085,
+              0
+            ],
+            "size": [
+              0.19,
+              0.035,
+              0.035
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "warm_window",
+            "center": [
+              0,
+              0.59,
+              0.131
+            ],
+            "size": [
+              0.19,
+              0.2,
+              0.014
+            ],
+            "material": "white"
+          }
+        ],
+        "position": [
+          -0.2,
+          0,
+          1.2
+        ],
+        "revision": 15
+      },
+      "result": {
+        "id": "lamploper",
+        "label": "Lamploper",
+        "parent": null,
+        "position": [
+          -0.2,
+          0,
+          1.2
+        ],
+        "bounds_m": [
+          [
+            -0.45000000000000007,
+            0.04999999999999999
+          ],
+          [
+            0,
+            1.1025
+          ],
+          [
+            0.9849999999999999,
+            1.415
+          ]
+        ],
+        "text_length": 0,
+        "programs": [],
+        "children": []
+      },
+      "revision": 16
+    },
+    {
+      "request": {
+        "op": "write",
+        "id": "lamploper",
+        "text": "A small light with long legs. It goes where it is invited, stands beside things, and reads what they have to say. It casts no simulated light. No one needs to call it.",
+        "revision": 16
+      },
+      "result": null,
+      "revision": 17
+    },
+    {
+      "request": {
+        "op": "program",
+        "id": "lamploper",
+        "name": "visit",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "not": {
+                "eq": [
+                  {
+                    "arg": "target"
+                  },
+                  {
+                    "self": true
+                  }
+                ]
+              }
+            },
+            "message": "Already here."
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "self": true
+            },
+            "parent": null,
+            "position": [
+              {
+                "sub": [
+                  {
+                    "add": [
+                      {
+                        "index": [
+                          {
+                            "index": [
+                              {
+                                "bounds": {
+                                  "arg": "target"
+                                }
+                              },
+                              0
+                            ]
+                          },
+                          1
+                        ]
+                      },
+                      0.12
+                    ]
+                  },
+                  {
+                    "sub": [
+                      {
+                        "index": [
+                          {
+                            "index": [
+                              {
+                                "bounds": {
+                                  "self": true
+                                }
+                              },
+                              0
+                            ]
+                          },
+                          0
+                        ]
+                      },
+                      {
+                        "index": [
+                          {
+                            "position": {
+                              "self": true
+                            }
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "sub": [
+                  {
+                    "index": [
+                      {
+                        "position": {
+                          "self": true
+                        }
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "index": [
+                      {
+                        "index": [
+                          {
+                            "bounds": {
+                              "self": true
+                            }
+                          },
+                          1
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": [
+                  {
+                    "position": {
+                      "arg": "target"
+                    }
+                  },
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "op": "return",
+            "value": [
+              {
+                "position": {
+                  "self": true
+                }
+              },
+              {
+                "text": {
+                  "arg": "target"
+                }
+              }
+            ]
+          }
+        ],
+        "revision": 17
+      },
+      "result": null,
+      "revision": 18
+    },
+    {
+      "request": {
+        "op": "model_query",
+        "id": "lamploper",
+        "query": {
+          "op": "inspect"
+        }
+      },
+      "result": {
+        "revision": 1,
+        "triangles": 240,
+        "triangle_limit": 1000,
+        "vertices": 160,
+        "parts": 20,
+        "materials": [
+          "boot",
+          "metal",
+          "coatDark",
+          "scarf",
+          "coat",
+          "white"
+        ],
+        "material_limit": 16,
+        "material_count": 6,
+        "materials_remaining": 10,
+        "material_at_limit": false,
+        "edge_errors": 0,
+        "orientation_errors": 0,
+        "degenerate_triangles": 0,
+        "summed_signed_volume_m3": 0.08512974999999992,
+        "mirror_mean_vertex_error_m": 0.01474258780081611,
+        "bounds_m": [
+          [
+            -0.25000000000000006,
+            0.25
+          ],
+          [
+            0,
+            1.1025
+          ],
+          [
+            -0.21500000000000002,
+            0.215
+          ]
+        ],
+        "objects": [
+          {
+            "id": "foot_l",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "foot_r",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "shin_l",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "shin_r",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "knee_l",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "knee_r",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "lower_frame",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "amber",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "corner_lf",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "corner_rf",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "corner_lb",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "corner_rb",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "upper_frame",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "roof_lower",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "roof_middle",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "roof_upper",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "handle_left",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "handle_right",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "handle_top",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "warm_window",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          }
+        ],
+        "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+      },
+      "revision": 18
+    },
+    {
+      "request": {
+        "op": "invoke",
+        "id": "lamploper",
+        "name": "visit",
+        "args": {
+          "target": "fixture"
+        },
+        "revision": 18
+      },
+      "result": [
+        [
+          -0.2049999999999999,
+          0,
+          -1
+        ],
+        ""
+      ],
+      "revision": 19
+    },
+    {
+      "request": {
+        "op": "inspect",
+        "id": "lamploper"
+      },
+      "result": {
+        "id": "lamploper",
+        "label": "Lamploper",
+        "parent": null,
+        "position": [
+          -0.2049999999999999,
+          0,
+          -1
+        ],
+        "bounds_m": [
+          [
+            -0.45499999999999996,
+            0.045000000000000095
+          ],
+          [
+            0,
+            1.1025
+          ],
+          [
+            -1.215,
+            -0.785
+          ]
+        ],
+        "text_length": 167,
+        "programs": [
+          "visit"
+        ],
+        "children": [],
+        "model": {
+          "revision": 1,
+          "triangles": 240,
+          "triangle_limit": 1000,
+          "vertices": 160,
+          "parts": 20,
+          "materials": [
+            "boot",
+            "metal",
+            "coatDark",
+            "scarf",
+            "coat",
+            "white"
+          ],
+          "material_limit": 16,
+          "material_count": 6,
+          "materials_remaining": 10,
+          "material_at_limit": false,
+          "edge_errors": 0,
+          "orientation_errors": 0,
+          "degenerate_triangles": 0,
+          "summed_signed_volume_m3": 0.08512974999999992,
+          "mirror_mean_vertex_error_m": 0.01474258780081611,
+          "bounds_m": [
+            [
+              -0.25000000000000006,
+              0.25
+            ],
+            [
+              0,
+              1.1025
+            ],
+            [
+              -0.21500000000000002,
+              0.215
+            ]
+          ],
+          "objects": [
+            {
+              "id": "foot_l",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "foot_r",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "shin_l",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "shin_r",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "knee_l",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "knee_r",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "lower_frame",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "amber",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "corner_lf",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "corner_rf",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "corner_lb",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "corner_rb",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "upper_frame",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "roof_lower",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "roof_middle",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "roof_upper",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "handle_left",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "handle_right",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "handle_top",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "warm_window",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            }
+          ],
+          "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+        }
+      },
+      "revision": 19
+    },
+    {
+      "request": {
+        "op": "inspect",
+        "id": "fixture"
+      },
+      "result": {
+        "id": "fixture",
+        "label": "Two blocks and a gap",
+        "parent": null,
+        "position": [
+          -1,
+          0.2,
+          -1
+        ],
+        "bounds_m": [
+          [
+            -1.425,
+            -0.575
+          ],
+          [
+            0,
+            0.4
+          ],
+          [
+            -1.2,
+            -0.8
+          ]
+        ],
+        "text_length": 0,
+        "programs": [],
+        "children": [],
+        "model": {
+          "revision": 1,
+          "triangles": 24,
+          "triangle_limit": 1000,
+          "vertices": 16,
+          "parts": 2,
+          "materials": [
+            "metal",
+            "scarf"
+          ],
+          "material_limit": 16,
+          "material_count": 2,
+          "materials_remaining": 14,
+          "material_at_limit": false,
+          "edge_errors": 0,
+          "orientation_errors": 0,
+          "degenerate_triangles": 0,
+          "summed_signed_volume_m3": 0.12799999999999997,
+          "mirror_mean_vertex_error_m": 8.137913100570197e-17,
+          "bounds_m": [
+            [
+              -0.42500000000000004,
+              0.42500000000000004
+            ],
+            [
+              -0.2,
+              0.2
+            ],
+            [
+              -0.20000000000000004,
+              0.2
+            ]
+          ],
+          "objects": [
+            {
+              "id": "left",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "right",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            }
+          ],
+          "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+        }
+      },
+      "revision": 19
+    },
+    {
+      "request": {
+        "op": "invoke",
+        "id": "lamploper",
+        "name": "visit",
+        "args": {
+          "target": "note"
+        },
+        "revision": 19
+      },
+      "result": [
+        [
+          1.48,
+          0,
+          0
+        ],
+        "The room began empty. I can leave a thought here and return to it.\nThe two blocks in fixture have 0.05 m measured clearance. The cabinet stores and returns this note using programs I wrote."
+      ],
+      "revision": 20
+    },
+    {
+      "request": {
+        "op": "inspect",
+        "id": "lamploper"
+      },
+      "result": {
+        "id": "lamploper",
+        "label": "Lamploper",
+        "parent": null,
+        "position": [
+          1.48,
+          0,
+          0
+        ],
+        "bounds_m": [
+          [
+            1.23,
+            1.73
+          ],
+          [
+            0,
+            1.1025
+          ],
+          [
+            -0.21500000000000002,
+            0.215
+          ]
+        ],
+        "text_length": 167,
+        "programs": [
+          "visit"
+        ],
+        "children": [],
+        "model": {
+          "revision": 1,
+          "triangles": 240,
+          "triangle_limit": 1000,
+          "vertices": 160,
+          "parts": 20,
+          "materials": [
+            "boot",
+            "metal",
+            "coatDark",
+            "scarf",
+            "coat",
+            "white"
+          ],
+          "material_limit": 16,
+          "material_count": 6,
+          "materials_remaining": 10,
+          "material_at_limit": false,
+          "edge_errors": 0,
+          "orientation_errors": 0,
+          "degenerate_triangles": 0,
+          "summed_signed_volume_m3": 0.08512974999999992,
+          "mirror_mean_vertex_error_m": 0.01474258780081611,
+          "bounds_m": [
+            [
+              -0.25000000000000006,
+              0.25
+            ],
+            [
+              0,
+              1.1025
+            ],
+            [
+              -0.21500000000000002,
+              0.215
+            ]
+          ],
+          "objects": [
+            {
+              "id": "foot_l",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "foot_r",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "shin_l",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "shin_r",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "knee_l",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "knee_r",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "lower_frame",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "amber",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "corner_lf",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "corner_rf",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "corner_lb",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "corner_rb",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "upper_frame",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "roof_lower",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "roof_middle",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "roof_upper",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "handle_left",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "handle_right",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "handle_top",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "warm_window",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            }
+          ],
+          "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+        }
+      },
+      "revision": 20
+    },
+    {
+      "request": {
+        "op": "inspect",
+        "id": "note"
+      },
+      "result": {
+        "id": "note",
+        "label": "A note",
+        "parent": "cabinet",
+        "position": [
+          1,
+          0.48000000000000004,
+          0
+        ],
+        "bounds_m": [
+          [
+            0.89,
+            1.11
+          ],
+          [
+            0.47600000000000003,
+            0.48400000000000004
+          ],
+          [
+            -0.07500000000000001,
+            0.075
+          ]
+        ],
+        "text_length": 189,
+        "programs": [],
+        "children": [],
+        "model": {
+          "revision": 1,
+          "triangles": 12,
+          "triangle_limit": 1000,
+          "vertices": 8,
+          "parts": 1,
+          "materials": [
+            "white"
+          ],
+          "material_limit": 16,
+          "material_count": 1,
+          "materials_remaining": 15,
+          "material_at_limit": false,
+          "edge_errors": 0,
+          "orientation_errors": 0,
+          "degenerate_triangles": 0,
+          "summed_signed_volume_m3": 0.00026399999999999997,
+          "mirror_mean_vertex_error_m": 4.654751537338637e-17,
+          "bounds_m": [
+            [
+              -0.11000000000000003,
+              0.11000000000000001
+            ],
+            [
+              -0.004,
+              0.004
+            ],
+            [
+              -0.07500000000000001,
+              0.075
+            ]
+          ],
+          "objects": [
+            {
+              "id": "paper",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            }
+          ],
+          "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+        }
+      },
+      "revision": 20
+    },
+    {
+      "request": {
+        "op": "inspect",
+        "id": "cabinet"
+      },
+      "result": {
+        "id": "cabinet",
+        "label": "A small cabinet",
+        "parent": null,
+        "position": [
+          1,
+          0.4,
+          0
+        ],
+        "bounds_m": [
+          [
+            0.6749999999999999,
+            1.325
+          ],
+          [
+            0,
+            0.8
+          ],
+          [
+            -0.22500000000000003,
+            0.30000000000000004
+          ]
+        ],
+        "text_length": 0,
+        "programs": [
+          "store",
+          "retrieve"
+        ],
+        "children": [
+          "note"
+        ],
+        "model": {
+          "revision": 1,
+          "triangles": 36,
+          "triangle_limit": 1000,
+          "vertices": 24,
+          "parts": 3,
+          "materials": [
+            "coatDark",
+            "metal",
+            "white"
+          ],
+          "material_limit": 16,
+          "material_count": 3,
+          "materials_remaining": 13,
+          "material_at_limit": false,
+          "edge_errors": 0,
+          "orientation_errors": 0,
+          "degenerate_triangles": 0,
+          "summed_signed_volume_m3": 0.2397669999999999,
+          "mirror_mean_vertex_error_m": 8.624298418068984e-17,
+          "bounds_m": [
+            [
+              -0.32500000000000007,
+              0.325
+            ],
+            [
+              -0.4,
+              0.4
+            ],
+            [
+              -0.22500000000000003,
+              0.30000000000000004
+            ]
+          ],
+          "objects": [
+            {
+              "id": "body",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "drawer",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "pull",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            }
+          ],
+          "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+        }
+      },
+      "revision": 20
+    },
+    {
+      "request": {
+        "op": "invoke",
+        "id": "lamploper",
+        "name": "visit",
+        "args": {
+          "target": "cabinet"
+        },
+        "revision": 20
+      },
+      "result": [
+        [
+          1.6949999999999998,
+          0,
+          0
+        ],
+        ""
+      ],
+      "revision": 21
+    },
+    {
+      "request": {
+        "op": "inspect",
+        "id": "lamploper"
+      },
+      "result": {
+        "id": "lamploper",
+        "label": "Lamploper",
+        "parent": null,
+        "position": [
+          1.6949999999999998,
+          0,
+          0
+        ],
+        "bounds_m": [
+          [
+            1.4449999999999998,
+            1.9449999999999998
+          ],
+          [
+            0,
+            1.1025
+          ],
+          [
+            -0.21500000000000002,
+            0.215
+          ]
+        ],
+        "text_length": 167,
+        "programs": [
+          "visit"
+        ],
+        "children": [],
+        "model": {
+          "revision": 1,
+          "triangles": 240,
+          "triangle_limit": 1000,
+          "vertices": 160,
+          "parts": 20,
+          "materials": [
+            "boot",
+            "metal",
+            "coatDark",
+            "scarf",
+            "coat",
+            "white"
+          ],
+          "material_limit": 16,
+          "material_count": 6,
+          "materials_remaining": 10,
+          "material_at_limit": false,
+          "edge_errors": 0,
+          "orientation_errors": 0,
+          "degenerate_triangles": 0,
+          "summed_signed_volume_m3": 0.08512974999999992,
+          "mirror_mean_vertex_error_m": 0.01474258780081611,
+          "bounds_m": [
+            [
+              -0.25000000000000006,
+              0.25
+            ],
+            [
+              0,
+              1.1025
+            ],
+            [
+              -0.21500000000000002,
+              0.215
+            ]
+          ],
+          "objects": [
+            {
+              "id": "foot_l",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "foot_r",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "shin_l",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "shin_r",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "knee_l",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "knee_r",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "lower_frame",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "amber",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "corner_lf",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "corner_rf",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "corner_lb",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "corner_rb",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "upper_frame",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "roof_lower",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "roof_middle",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "roof_upper",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "handle_left",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "handle_right",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "handle_top",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "warm_window",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            }
+          ],
+          "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+        }
+      },
+      "revision": 21
+    },
+    {
+      "request": {
+        "op": "leave",
+        "revision": 21
+      },
+      "result": null,
+      "revision": 22
+    }
+  ],
+  "observations": {
+    "fixture_clearance": 0.12,
+    "note_clearance": 0.11999999999999988,
+    "cabinet_x_interval_gap": -0.09499999999999997,
+    "fixture_response": [
+      [
+        -0.2049999999999999,
+        0,
+        -1
+      ],
+      ""
+    ],
+    "note_response": [
+      [
+        1.48,
+        0,
+        0
+      ],
+      "The room began empty. I can leave a thought here and return to it.\nThe two blocks in fixture have 0.05 m measured clearance. The cabinet stores and returns this note using programs I wrote."
+    ],
+    "final_cabinet_clearance": 0.11999999999999988,
+    "model_triangles": 240,
+    "original_objects_unchanged": true,
+    "exact_replay": true,
+    "limitations": "visit moves instantly, does not navigate, does not simulate illumination, does not account for containers or other objects; target note clearance overlapped cabinet x interval."
+  }
+}
