@@ -95,7 +95,7 @@ module.exports={init,dispatch,observe,publicView,replay,rooms,id};
 modules.world=module.exports;}
 const A=modules.art,W=modules.world,actor='visitor',key='atelier-002-demo-v1';let s,events=[],storageError=false;
 const $=id=>document.getElementById(id),c=$('paper'),ctx=c.getContext('2d'),roomNames=W.rooms;let selected='',tool='brush-01',path=null,pointer=null,preview=null;
-try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){s=W.replay(saved.events);events=saved.events;selected=saved.selected||''}}catch{storageError=true}
+try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){s=W.replay(saved.events);events=saved.events;selected=saved.selected||''}}catch{ $('status').textContent='Saved state could not be read. Stopped without overwriting it.';throw Error('Cannot replay saved state; existing local data retained');}
 if(!s){s=W.init();function seed(q){const request={...q,revision:s.revision},r=W.dispatch(s,actor,request);if(!r.ok)throw Error(JSON.stringify(r.result));s=r.state;events.push({actor,request})}for(const q of [{op:'register'},{op:'enter'},{op:'move',to:'hall'},{op:'move',to:'drawing'},{op:'create',kind:'paper',size:512,id:'paper-1',label:'Paper 1',privacy:'public'}])seed(q);selected='paper-1'}
 function save(){try{localStorage.setItem(key,JSON.stringify({events,selected}));storageError=false}catch{storageError=true}}
 function act(q){const request={...q,revision:s.revision},r=W.dispatch(s,actor,request);if(r.ok){s=r.state;events.push({actor,request});save()}$('msg').textContent=r.ok?'Action accepted':r.result.message;render();return r.result}
