@@ -1,0 +1,22 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "regions": [
+    "iad1"
+  ],
+  "rewrites": [
+    {
+      "source": "/health",
+      "destination": "/api/world?route=health"
+    },
+    {
+      "source": "/v1/:path*",
+      "destination": "/api/world?route=v1/:path*"
+    }
+  ],
+  "functions": {
+    "api/world.js": {
+      "maxDuration": 30
+    }
+  }
+}
