@@ -1,9 +1,9 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 14,
+  "revision": 22,
   "active": null,
-  "visits": 2,
+  "visits": 3,
   "objects": {
     "note": {
       "id": "note",
@@ -241,6 +241,468 @@
                     0
                   ],
                   "material": "scarf"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "lamploper": {
+      "id": "lamploper",
+      "label": "Lamploper",
+      "parent": null,
+      "position": [
+        1.6949999999999998,
+        0,
+        0
+      ],
+      "text": "A small light with long legs. It goes where it is invited, stands beside things, and reads what they have to say. It casts no simulated light. No one needs to call it.",
+      "programs": {
+        "visit": [
+          {
+            "op": "require",
+            "condition": {
+              "not": {
+                "eq": [
+                  {
+                    "arg": "target"
+                  },
+                  {
+                    "self": true
+                  }
+                ]
+              }
+            },
+            "message": "Already here."
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "self": true
+            },
+            "parent": null,
+            "position": [
+              {
+                "sub": [
+                  {
+                    "add": [
+                      {
+                        "index": [
+                          {
+                            "index": [
+                              {
+                                "bounds": {
+                                  "arg": "target"
+                                }
+                              },
+                              0
+                            ]
+                          },
+                          1
+                        ]
+                      },
+                      0.12
+                    ]
+                  },
+                  {
+                    "sub": [
+                      {
+                        "index": [
+                          {
+                            "index": [
+                              {
+                                "bounds": {
+                                  "self": true
+                                }
+                              },
+                              0
+                            ]
+                          },
+                          0
+                        ]
+                      },
+                      {
+                        "index": [
+                          {
+                            "position": {
+                              "self": true
+                            }
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "sub": [
+                  {
+                    "index": [
+                      {
+                        "position": {
+                          "self": true
+                        }
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "index": [
+                      {
+                        "index": [
+                          {
+                            "bounds": {
+                              "self": true
+                            }
+                          },
+                          1
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": [
+                  {
+                    "position": {
+                      "arg": "target"
+                    }
+                  },
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "op": "return",
+            "value": [
+              {
+                "position": {
+                  "self": true
+                }
+              },
+              {
+                "text": {
+                  "arg": "target"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "foot_l",
+                  "center": [
+                    -0.14,
+                    0.035,
+                    0.035
+                  ],
+                  "size": [
+                    0.13,
+                    0.07,
+                    0.22
+                  ],
+                  "material": "boot"
+                },
+                {
+                  "op": "box",
+                  "id": "foot_r",
+                  "center": [
+                    0.14,
+                    0.035,
+                    -0.025
+                  ],
+                  "size": [
+                    0.13,
+                    0.07,
+                    0.22
+                  ],
+                  "material": "boot"
+                },
+                {
+                  "op": "box",
+                  "id": "shin_l",
+                  "center": [
+                    -0.14,
+                    0.16,
+                    0.015
+                  ],
+                  "size": [
+                    0.085,
+                    0.23,
+                    0.085
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "shin_r",
+                  "center": [
+                    0.14,
+                    0.18,
+                    -0.035
+                  ],
+                  "size": [
+                    0.085,
+                    0.27,
+                    0.085
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "knee_l",
+                  "center": [
+                    -0.14,
+                    0.285,
+                    0.035
+                  ],
+                  "size": [
+                    0.13,
+                    0.08,
+                    0.13
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "knee_r",
+                  "center": [
+                    0.14,
+                    0.32,
+                    -0.015
+                  ],
+                  "size": [
+                    0.13,
+                    0.08,
+                    0.13
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "lower_frame",
+                  "center": [
+                    0,
+                    0.39,
+                    0
+                  ],
+                  "size": [
+                    0.43,
+                    0.095,
+                    0.36
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "amber",
+                  "center": [
+                    0,
+                    0.59,
+                    0
+                  ],
+                  "size": [
+                    0.32,
+                    0.31,
+                    0.25
+                  ],
+                  "material": "scarf"
+                },
+                {
+                  "op": "box",
+                  "id": "corner_lf",
+                  "center": [
+                    -0.175,
+                    0.59,
+                    0.14
+                  ],
+                  "size": [
+                    0.04,
+                    0.34,
+                    0.04
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "corner_rf",
+                  "center": [
+                    0.175,
+                    0.59,
+                    0.14
+                  ],
+                  "size": [
+                    0.04,
+                    0.34,
+                    0.04
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "corner_lb",
+                  "center": [
+                    -0.175,
+                    0.59,
+                    -0.14
+                  ],
+                  "size": [
+                    0.04,
+                    0.34,
+                    0.04
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "corner_rb",
+                  "center": [
+                    0.175,
+                    0.59,
+                    -0.14
+                  ],
+                  "size": [
+                    0.04,
+                    0.34,
+                    0.04
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "upper_frame",
+                  "center": [
+                    0,
+                    0.775,
+                    0
+                  ],
+                  "size": [
+                    0.43,
+                    0.07,
+                    0.36
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "roof_lower",
+                  "center": [
+                    0,
+                    0.835,
+                    0
+                  ],
+                  "size": [
+                    0.5,
+                    0.05,
+                    0.43
+                  ],
+                  "material": "coat"
+                },
+                {
+                  "op": "box",
+                  "id": "roof_middle",
+                  "center": [
+                    0,
+                    0.89,
+                    0
+                  ],
+                  "size": [
+                    0.39,
+                    0.06,
+                    0.32
+                  ],
+                  "material": "coat"
+                },
+                {
+                  "op": "box",
+                  "id": "roof_upper",
+                  "center": [
+                    0,
+                    0.945,
+                    0
+                  ],
+                  "size": [
+                    0.27,
+                    0.05,
+                    0.22
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "handle_left",
+                  "center": [
+                    -0.08,
+                    1.025,
+                    0
+                  ],
+                  "size": [
+                    0.035,
+                    0.13,
+                    0.035
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "handle_right",
+                  "center": [
+                    0.08,
+                    1.025,
+                    0
+                  ],
+                  "size": [
+                    0.035,
+                    0.13,
+                    0.035
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "handle_top",
+                  "center": [
+                    0,
+                    1.085,
+                    0
+                  ],
+                  "size": [
+                    0.19,
+                    0.035,
+                    0.035
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "warm_window",
+                  "center": [
+                    0,
+                    0.59,
+                    0.131
+                  ],
+                  "size": [
+                    0.19,
+                    0.2,
+                    0.014
+                  ],
+                  "material": "white"
                 }
               ]
             },
@@ -582,6 +1044,532 @@
       "request": {
         "op": "leave",
         "revision": 13
+      }
+    },
+    {
+      "revision": 15,
+      "actor": "chatgpt",
+      "request": {
+        "op": "enter",
+        "revision": 14
+      }
+    },
+    {
+      "revision": 16,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "lamploper",
+        "label": "Lamploper",
+        "commands": [
+          {
+            "op": "box",
+            "id": "foot_l",
+            "center": [
+              -0.14,
+              0.035,
+              0.035
+            ],
+            "size": [
+              0.13,
+              0.07,
+              0.22
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "box",
+            "id": "foot_r",
+            "center": [
+              0.14,
+              0.035,
+              -0.025
+            ],
+            "size": [
+              0.13,
+              0.07,
+              0.22
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "box",
+            "id": "shin_l",
+            "center": [
+              -0.14,
+              0.16,
+              0.015
+            ],
+            "size": [
+              0.085,
+              0.23,
+              0.085
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "shin_r",
+            "center": [
+              0.14,
+              0.18,
+              -0.035
+            ],
+            "size": [
+              0.085,
+              0.27,
+              0.085
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "knee_l",
+            "center": [
+              -0.14,
+              0.285,
+              0.035
+            ],
+            "size": [
+              0.13,
+              0.08,
+              0.13
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "knee_r",
+            "center": [
+              0.14,
+              0.32,
+              -0.015
+            ],
+            "size": [
+              0.13,
+              0.08,
+              0.13
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "lower_frame",
+            "center": [
+              0,
+              0.39,
+              0
+            ],
+            "size": [
+              0.43,
+              0.095,
+              0.36
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "amber",
+            "center": [
+              0,
+              0.59,
+              0
+            ],
+            "size": [
+              0.32,
+              0.31,
+              0.25
+            ],
+            "material": "scarf"
+          },
+          {
+            "op": "box",
+            "id": "corner_lf",
+            "center": [
+              -0.175,
+              0.59,
+              0.14
+            ],
+            "size": [
+              0.04,
+              0.34,
+              0.04
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "corner_rf",
+            "center": [
+              0.175,
+              0.59,
+              0.14
+            ],
+            "size": [
+              0.04,
+              0.34,
+              0.04
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "corner_lb",
+            "center": [
+              -0.175,
+              0.59,
+              -0.14
+            ],
+            "size": [
+              0.04,
+              0.34,
+              0.04
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "corner_rb",
+            "center": [
+              0.175,
+              0.59,
+              -0.14
+            ],
+            "size": [
+              0.04,
+              0.34,
+              0.04
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "upper_frame",
+            "center": [
+              0,
+              0.775,
+              0
+            ],
+            "size": [
+              0.43,
+              0.07,
+              0.36
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "roof_lower",
+            "center": [
+              0,
+              0.835,
+              0
+            ],
+            "size": [
+              0.5,
+              0.05,
+              0.43
+            ],
+            "material": "coat"
+          },
+          {
+            "op": "box",
+            "id": "roof_middle",
+            "center": [
+              0,
+              0.89,
+              0
+            ],
+            "size": [
+              0.39,
+              0.06,
+              0.32
+            ],
+            "material": "coat"
+          },
+          {
+            "op": "box",
+            "id": "roof_upper",
+            "center": [
+              0,
+              0.945,
+              0
+            ],
+            "size": [
+              0.27,
+              0.05,
+              0.22
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "handle_left",
+            "center": [
+              -0.08,
+              1.025,
+              0
+            ],
+            "size": [
+              0.035,
+              0.13,
+              0.035
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "handle_right",
+            "center": [
+              0.08,
+              1.025,
+              0
+            ],
+            "size": [
+              0.035,
+              0.13,
+              0.035
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "handle_top",
+            "center": [
+              0,
+              1.085,
+              0
+            ],
+            "size": [
+              0.19,
+              0.035,
+              0.035
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "warm_window",
+            "center": [
+              0,
+              0.59,
+              0.131
+            ],
+            "size": [
+              0.19,
+              0.2,
+              0.014
+            ],
+            "material": "white"
+          }
+        ],
+        "position": [
+          -0.2,
+          0,
+          1.2
+        ],
+        "revision": 15
+      }
+    },
+    {
+      "revision": 17,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "lamploper",
+        "text": "A small light with long legs. It goes where it is invited, stands beside things, and reads what they have to say. It casts no simulated light. No one needs to call it.",
+        "revision": 16
+      }
+    },
+    {
+      "revision": 18,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "lamploper",
+        "name": "visit",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "not": {
+                "eq": [
+                  {
+                    "arg": "target"
+                  },
+                  {
+                    "self": true
+                  }
+                ]
+              }
+            },
+            "message": "Already here."
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "self": true
+            },
+            "parent": null,
+            "position": [
+              {
+                "sub": [
+                  {
+                    "add": [
+                      {
+                        "index": [
+                          {
+                            "index": [
+                              {
+                                "bounds": {
+                                  "arg": "target"
+                                }
+                              },
+                              0
+                            ]
+                          },
+                          1
+                        ]
+                      },
+                      0.12
+                    ]
+                  },
+                  {
+                    "sub": [
+                      {
+                        "index": [
+                          {
+                            "index": [
+                              {
+                                "bounds": {
+                                  "self": true
+                                }
+                              },
+                              0
+                            ]
+                          },
+                          0
+                        ]
+                      },
+                      {
+                        "index": [
+                          {
+                            "position": {
+                              "self": true
+                            }
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "sub": [
+                  {
+                    "index": [
+                      {
+                        "position": {
+                          "self": true
+                        }
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "index": [
+                      {
+                        "index": [
+                          {
+                            "bounds": {
+                              "self": true
+                            }
+                          },
+                          1
+                        ]
+                      },
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": [
+                  {
+                    "position": {
+                      "arg": "target"
+                    }
+                  },
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "op": "return",
+            "value": [
+              {
+                "position": {
+                  "self": true
+                }
+              },
+              {
+                "text": {
+                  "arg": "target"
+                }
+              }
+            ]
+          }
+        ],
+        "revision": 17
+      }
+    },
+    {
+      "revision": 19,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "lamploper",
+        "name": "visit",
+        "args": {
+          "target": "fixture"
+        },
+        "revision": 18
+      }
+    },
+    {
+      "revision": 20,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "lamploper",
+        "name": "visit",
+        "args": {
+          "target": "note"
+        },
+        "revision": 19
+      }
+    },
+    {
+      "revision": 21,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "lamploper",
+        "name": "visit",
+        "args": {
+          "target": "cabinet"
+        },
+        "revision": 20
+      }
+    },
+    {
+      "revision": 22,
+      "actor": "chatgpt",
+      "request": {
+        "op": "leave",
+        "revision": 21
       }
     }
   ]
