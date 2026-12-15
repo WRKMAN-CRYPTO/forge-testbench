@@ -12,6 +12,21 @@ await s.close();s=openStore(process.env.DATABASE_URL);h=createHandler(s,admin);a
 for(const q of [{op:'enter'},{op:'move',to:'hall'},{op:'move',to:'music'}])await act(bt,q);assert.equal((await call('v1/observe',bt,{op:'export',id:tape,format:'wav'})).status,403);assert.equal((await call('v1/public/audio/'+tape+'.wav')).status,404);
 const q={op:'stop',id:tape,revision:rev},key='repeat-'+tag;const r=await call('v1/action',at,q,key);assert.equal(r.status,200);rev=r.body.revision;assert.equal((await call('v1/action',at,q,key)).body.replayed,true);assert.equal((await s.read()).revision,rev);
 const race=await Promise.all(['one','two'].map((text,i)=>call('v1/action',at,{op:'write',id:tape,text,revision:rev},'race-'+tag+i)));assert.deepEqual(race.map(x=>x.status).sort(),[200,409]);rev++;await act(at,{op:'privacy',id:tape,value:'public'});const wav=await call('v1/public/audio/'+tape+'.wav');assert.equal(wav.status,200);assert.equal(wav.body.subarray(0,4).toString(),'RIFF');await act(at,{op:'leave'});await act(bt,{op:'leave'});assert.equal((await s.verify()).revision,rev);
+
+async function browser(route,body,cookie,opts={}){const req={method:body===undefined?'GET':'POST',url:'/v1/browser/'+route,headers:{host:'atelier.test',origin:'https://atelier.test','x-atelier-browser':'1','content-type':'application/json',cookie:cookie||'','idempotency-key':opts.key||'browser-'+tag+'-'+(++n),...opts.headers},body};let raw,code;const headers={};const res={statusCode:200,setHeader(k,v){headers[k.toLowerCase()]=v},end(x){raw=x;code=this.statusCode}};await h(req,res);return {status:code,body:JSON.parse(raw),headers}}
+assert.equal((await browser('session')).status,401);
+assert.equal((await browser('login',{key:'0'.repeat(64)})).status,401);
+assert.equal((await browser('login',{key:at},'',{headers:{origin:'https://other.test'}})).status,403);
+assert.equal((await browser('login',{key:at},'',{headers:{'x-atelier-browser':''}})).status,403);
+const login=await browser('login',{key:at});assert.equal(login.status,200);assert.equal(login.body.actor,alice);assert.equal(login.body.inside,false);assert.equal(login.body.revision,rev);assert(!JSON.stringify(login.body).includes(at));const sc=login.headers['set-cookie'];assert(sc.startsWith('__Host-atelier_session='));for(const attr of ['Path=/','Secure','HttpOnly','SameSite=Strict','Max-Age=28800'])assert(sc.includes(attr));const cookie=sc.split(';')[0];
+assert.equal((await browser('session',undefined,cookie)).body.actor,alice);
+assert.equal((await browser('action',{op:'enter',revision:rev},cookie,{headers:{origin:'https://other.test'}})).status,403);
+assert.equal((await browser('action',{op:'enter',revision:rev},'')).status,401);
+const enter=await browser('action',{op:'enter',revision:rev},cookie);assert.equal(enter.status,200);rev=enter.body.revision;assert.equal((await browser('observe',{op:'look'},cookie)).body.room,'music');
+const data=await browser('observe',{op:'notes',id:tape},cookie);assert.equal(data.status,200);assert.equal(data.body.cursor,250);
+const leave=await browser('action',{op:'leave',revision:rev},cookie);assert.equal(leave.status,200);rev=leave.body.revision;
+const logout=await browser('logout',{},cookie);assert.equal(logout.status,200);assert(logout.headers['set-cookie'].includes('Max-Age=0'));assert.equal((await browser('session',undefined,'')).status,401);assert.equal((await s.verify()).revision,rev);
+console.log('BROWSER SESSION PASS: invalid credentials, cross-origin denial, custom header, cookie flags, session restoration, authenticated enter/look/notes/leave, logout, exact replay.');
 console.log('NEON INTEGRATION PASS: distinct bearer credentials, real Postgres persistence after pool reopen, drawing pixels, recording cursor, private export, idempotency, concurrent row lock, public WAV, exact replay.');
 }finally{await s.close()}}
 main().catch(()=>{console.error('Neon integration failed; inspect test assertions without dumping secrets.');process.exitCode=1});
