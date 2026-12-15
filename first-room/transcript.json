@@ -1,0 +1,745 @@
+[
+  {
+    "request": {
+      "op": "enter"
+    },
+    "actor": "grok",
+    "revision": 0,
+    "rejected": "Owner only"
+  },
+  {
+    "request": {
+      "op": "enter",
+      "revision": 0
+    },
+    "revision": 1,
+    "result": null
+  },
+  {
+    "request": {
+      "op": "create",
+      "id": "note",
+      "label": "A note",
+      "commands": [
+        {
+          "op": "box",
+          "id": "paper",
+          "size": [
+            0.22,
+            0.008,
+            0.15
+          ],
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "material": "white"
+        }
+      ],
+      "position": [
+        -0.7,
+        0.004,
+        0.3
+      ],
+      "revision": 1
+    },
+    "revision": 2,
+    "result": {
+      "id": "note",
+      "label": "A note",
+      "parent": null,
+      "position": [
+        -0.7,
+        0.004,
+        0.3
+      ],
+      "bounds_m": [
+        [
+          -0.8099999999999999,
+          -0.59
+        ],
+        [
+          0,
+          0.008
+        ],
+        [
+          0.22499999999999998,
+          0.375
+        ]
+      ],
+      "text_length": 0,
+      "programs": [],
+      "children": []
+    }
+  },
+  {
+    "request": {
+      "op": "write",
+      "id": "note",
+      "text": "The room began empty. I can leave a thought here and return to it.",
+      "revision": 2
+    },
+    "revision": 3,
+    "result": null
+  },
+  {
+    "request": {
+      "op": "inspect",
+      "id": "note"
+    },
+    "revision": 3,
+    "result": {
+      "id": "note",
+      "label": "A note",
+      "parent": null,
+      "position": [
+        -0.7,
+        0.004,
+        0.3
+      ],
+      "bounds_m": [
+        [
+          -0.8099999999999999,
+          -0.59
+        ],
+        [
+          0,
+          0.008
+        ],
+        [
+          0.22499999999999998,
+          0.375
+        ]
+      ],
+      "text_length": 66,
+      "programs": [],
+      "children": [],
+      "model": {
+        "revision": 1,
+        "triangles": 12,
+        "triangle_limit": 1000,
+        "vertices": 8,
+        "parts": 1,
+        "materials": [
+          "white"
+        ],
+        "material_limit": 16,
+        "material_count": 1,
+        "materials_remaining": 15,
+        "material_at_limit": false,
+        "edge_errors": 0,
+        "orientation_errors": 0,
+        "degenerate_triangles": 0,
+        "summed_signed_volume_m3": 0.00026399999999999997,
+        "mirror_mean_vertex_error_m": 4.654751537338637e-17,
+        "bounds_m": [
+          [
+            -0.11000000000000003,
+            0.11000000000000001
+          ],
+          [
+            -0.004,
+            0.004
+          ],
+          [
+            -0.07500000000000001,
+            0.075
+          ]
+        ],
+        "objects": [
+          {
+            "id": "paper",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          }
+        ],
+        "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+      }
+    }
+  },
+  {
+    "request": {
+      "op": "create",
+      "id": "cabinet",
+      "label": "A small cabinet",
+      "commands": [
+        {
+          "op": "box",
+          "id": "body",
+          "size": [
+            0.65,
+            0.8,
+            0.45
+          ],
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "material": "coatDark"
+        },
+        {
+          "op": "box",
+          "id": "drawer",
+          "size": [
+            0.61,
+            0.26,
+            0.035
+          ],
+          "center": [
+            0,
+            0.12,
+            0.2375
+          ],
+          "material": "metal"
+        },
+        {
+          "op": "box",
+          "id": "pull",
+          "size": [
+            0.18,
+            0.03,
+            0.04
+          ],
+          "center": [
+            0,
+            0.12,
+            0.28
+          ],
+          "material": "white"
+        }
+      ],
+      "position": [
+        1,
+        0.4,
+        0
+      ],
+      "revision": 3
+    },
+    "revision": 4,
+    "result": {
+      "id": "cabinet",
+      "label": "A small cabinet",
+      "parent": null,
+      "position": [
+        1,
+        0.4,
+        0
+      ],
+      "bounds_m": [
+        [
+          0.6749999999999999,
+          1.325
+        ],
+        [
+          0,
+          0.8
+        ],
+        [
+          -0.22500000000000003,
+          0.30000000000000004
+        ]
+      ],
+      "text_length": 0,
+      "programs": [],
+      "children": []
+    }
+  },
+  {
+    "request": {
+      "op": "program",
+      "id": "cabinet",
+      "name": "store",
+      "steps": [
+        {
+          "op": "require",
+          "condition": {
+            "eq": [
+              {
+                "parent": {
+                  "arg": "note"
+                }
+              },
+              null
+            ]
+          },
+          "message": "Object must be loose"
+        },
+        {
+          "op": "reparent",
+          "id": {
+            "arg": "note"
+          },
+          "parent": {
+            "self": true
+          },
+          "position": [
+            0,
+            0.08,
+            0
+          ]
+        },
+        {
+          "op": "return",
+          "value": {
+            "children": {
+              "self": true
+            }
+          }
+        }
+      ],
+      "revision": 4
+    },
+    "revision": 5,
+    "result": null
+  },
+  {
+    "request": {
+      "op": "program",
+      "id": "cabinet",
+      "name": "retrieve",
+      "steps": [
+        {
+          "op": "require",
+          "condition": {
+            "eq": [
+              {
+                "parent": {
+                  "arg": "note"
+                }
+              },
+              {
+                "self": true
+              }
+            ]
+          },
+          "message": "Not in this cabinet"
+        },
+        {
+          "op": "reparent",
+          "id": {
+            "arg": "note"
+          },
+          "parent": null,
+          "position": {
+            "arg": "position"
+          }
+        },
+        {
+          "op": "return",
+          "value": {
+            "text": {
+              "arg": "note"
+            }
+          }
+        }
+      ],
+      "revision": 5
+    },
+    "revision": 6,
+    "result": null
+  },
+  {
+    "request": {
+      "op": "invoke",
+      "id": "cabinet",
+      "name": "store",
+      "args": {
+        "note": "note"
+      },
+      "revision": 6
+    },
+    "revision": 7,
+    "result": [
+      "note"
+    ]
+  },
+  {
+    "request": {
+      "op": "look"
+    },
+    "revision": 7,
+    "result": {
+      "revision": 7,
+      "active": "chatgpt",
+      "visits": 1,
+      "objects": [
+        {
+          "id": "cabinet",
+          "label": "A small cabinet",
+          "parent": null,
+          "position": [
+            1,
+            0.4,
+            0
+          ],
+          "bounds_m": [
+            [
+              0.6749999999999999,
+              1.325
+            ],
+            [
+              0,
+              0.8
+            ],
+            [
+              -0.22500000000000003,
+              0.30000000000000004
+            ]
+          ],
+          "text_length": 0,
+          "programs": [
+            "store",
+            "retrieve"
+          ],
+          "children": [
+            "note"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "request": {
+      "op": "invoke",
+      "id": "cabinet",
+      "name": "store",
+      "args": {
+        "note": "note"
+      }
+    },
+    "actor": "chatgpt",
+    "revision": 7,
+    "rejected": "Object must be loose"
+  },
+  {
+    "request": {
+      "op": "invoke",
+      "id": "cabinet",
+      "name": "store",
+      "args": {
+        "note": "cabinet"
+      }
+    },
+    "actor": "chatgpt",
+    "revision": 7,
+    "rejected": "Parent cycle"
+  },
+  {
+    "request": {
+      "op": "write",
+      "id": "note",
+      "text": "bad",
+      "revision": 6
+    },
+    "actor": "chatgpt",
+    "revision": 7,
+    "rejected": "Revision conflict"
+  },
+  {
+    "request": {
+      "op": "program",
+      "id": "cabinet",
+      "name": "evil",
+      "steps": [
+        {
+          "op": "eval"
+        }
+      ]
+    },
+    "actor": "chatgpt",
+    "revision": 7,
+    "rejected": "Invalid program"
+  },
+  {
+    "request": {
+      "op": "leave",
+      "revision": 7
+    },
+    "revision": 8,
+    "result": null
+  },
+  {
+    "request": {
+      "op": "write",
+      "id": "note",
+      "text": "bad"
+    },
+    "actor": "chatgpt",
+    "revision": 8,
+    "rejected": "Enter first"
+  },
+  {
+    "request": {
+      "op": "enter",
+      "revision": 8
+    },
+    "revision": 9,
+    "result": null
+  },
+  {
+    "request": {
+      "op": "invoke",
+      "id": "cabinet",
+      "name": "retrieve",
+      "args": {
+        "note": "note",
+        "position": [
+          -0.7,
+          0.004,
+          0.3
+        ]
+      },
+      "revision": 9
+    },
+    "revision": 10,
+    "result": "The room began empty. I can leave a thought here and return to it."
+  },
+  {
+    "request": {
+      "op": "invoke",
+      "id": "cabinet",
+      "name": "retrieve",
+      "args": {
+        "note": "note",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "actor": "chatgpt",
+    "revision": 10,
+    "rejected": "Not in this cabinet"
+  },
+  {
+    "request": {
+      "op": "create",
+      "id": "fixture",
+      "label": "Two blocks and a gap",
+      "commands": [
+        {
+          "op": "box",
+          "id": "left",
+          "size": [
+            0.4,
+            0.4,
+            0.4
+          ],
+          "center": [
+            -0.225,
+            0,
+            0
+          ],
+          "material": "metal"
+        },
+        {
+          "op": "box",
+          "id": "right",
+          "size": [
+            0.4,
+            0.4,
+            0.4
+          ],
+          "center": [
+            0.225,
+            0,
+            0
+          ],
+          "material": "scarf"
+        }
+      ],
+      "position": [
+        -1,
+        0.2,
+        -1
+      ],
+      "revision": 10
+    },
+    "revision": 11,
+    "result": {
+      "id": "fixture",
+      "label": "Two blocks and a gap",
+      "parent": null,
+      "position": [
+        -1,
+        0.2,
+        -1
+      ],
+      "bounds_m": [
+        [
+          -1.425,
+          -0.575
+        ],
+        [
+          0,
+          0.4
+        ],
+        [
+          -1.2,
+          -0.8
+        ]
+      ],
+      "text_length": 0,
+      "programs": [],
+      "children": []
+    }
+  },
+  {
+    "request": {
+      "op": "model_query",
+      "id": "fixture",
+      "query": {
+        "op": "contact_probe",
+        "a": "left",
+        "b": "right",
+        "mode": "fine"
+      }
+    },
+    "revision": 11,
+    "result": {
+      "revision": 1,
+      "mode": "fine",
+      "pairs": [
+        {
+          "a": {
+            "kind": "part",
+            "id": "left"
+          },
+          "b": {
+            "kind": "part",
+            "id": "right"
+          },
+          "bounds_a_m": [
+            [
+              -0.42500000000000004,
+              -0.024999999999999994
+            ],
+            [
+              -0.2,
+              0.2
+            ],
+            [
+              -0.20000000000000004,
+              0.2
+            ]
+          ],
+          "bounds_b_m": [
+            [
+              0.024999999999999967,
+              0.42500000000000004
+            ],
+            [
+              -0.2,
+              0.2
+            ],
+            [
+              -0.20000000000000004,
+              0.2
+            ]
+          ],
+          "axis_interval_gap_m": [
+            0.04999999999999996,
+            -0.4,
+            -0.4
+          ],
+          "aabb_separation_m": 0.04999999999999996,
+          "aabb_overlap_m3": 0,
+          "aabb_center_delta_b_minus_a_m": [
+            0.45,
+            0,
+            0
+          ],
+          "aabb_contains": {
+            "a_contains_b": false,
+            "b_contains_a": false
+          },
+          "a_min_minus_b_max_m": [
+            -0.8500000000000001,
+            -0.4,
+            -0.4
+          ],
+          "a_max_minus_b_min_m": [
+            -0.04999999999999996,
+            0.4,
+            0.4
+          ],
+          "a_min_minus_b_min_m": [
+            -0.45,
+            0,
+            0
+          ],
+          "a_max_minus_b_max_m": [
+            -0.45000000000000007,
+            0,
+            0
+          ],
+          "vertex_mean_delta_b_minus_a_m": [
+            0.45,
+            0,
+            0
+          ],
+          "constituent_count": 1,
+          "surface_distance_m": 0.04999999999999999,
+          "relation": "separated",
+          "signed_proximity_estimate_m": 0.04999999999999999,
+          "sampled_inside": {
+            "a_in_b": 0,
+            "b_in_a": 0
+          },
+          "sampled_max_inside_depth_m": 0,
+          "triangle_pairs": 144
+        }
+      ],
+      "page": {
+        "start": 0,
+        "next": null,
+        "total": 1
+      },
+      "budget": {
+        "max_triangle_pairs": 250000,
+        "triangle_pairs": 144,
+        "part_pairs": 1,
+        "max_part_pairs": 4096
+      },
+      "tolerance_m": 1e-8,
+      "note": "AABB interval overlap is not surface contact. Fine uses triangulated surfaces and vertex winding samples; negative estimates are sampled inside depths, not penetration depth. Touch/cross ambiguity and shell validity remain explicit. Groups are not boolean unions."
+    }
+  },
+  {
+    "request": {
+      "op": "write",
+      "id": "note",
+      "text": "The room began empty. I can leave a thought here and return to it.\nThe two blocks in fixture have 0.05 m measured clearance. The cabinet stores and returns this note using programs I wrote.",
+      "revision": 11
+    },
+    "revision": 12,
+    "result": null
+  },
+  {
+    "request": {
+      "op": "invoke",
+      "id": "cabinet",
+      "name": "store",
+      "args": {
+        "note": "note"
+      },
+      "revision": 12
+    },
+    "revision": 13,
+    "result": [
+      "note"
+    ]
+  },
+  {
+    "request": {
+      "op": "leave",
+      "revision": 13
+    },
+    "revision": 14,
+    "result": null
+  }
+]
