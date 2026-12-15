@@ -1,9 +1,9 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 22,
+  "revision": 26,
   "active": null,
-  "visits": 3,
+  "visits": 4,
   "objects": {
     "note": {
       "id": "note",
@@ -703,6 +703,123 @@
                     0.014
                   ],
                   "material": "white"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "nowhere": {
+      "id": "nowhere",
+      "label": "A door to nowhere",
+      "parent": null,
+      "position": [
+        0,
+        0,
+        -2
+      ],
+      "text": "A doorway without a wall. You are already on both sides.",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "threshold",
+                  "center": [
+                    0,
+                    0.035,
+                    0
+                  ],
+                  "size": [
+                    0.84,
+                    0.07,
+                    0.33
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "left",
+                  "center": [
+                    -0.36,
+                    0.68,
+                    0
+                  ],
+                  "size": [
+                    0.12,
+                    1.29,
+                    0.15
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "right",
+                  "center": [
+                    0.36,
+                    0.68,
+                    0
+                  ],
+                  "size": [
+                    0.12,
+                    1.29,
+                    0.15
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "lintel",
+                  "center": [
+                    0,
+                    1.36,
+                    0
+                  ],
+                  "size": [
+                    0.84,
+                    0.1,
+                    0.15
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "keystone",
+                  "center": [
+                    0,
+                    1.44,
+                    0
+                  ],
+                  "size": [
+                    0.18,
+                    0.09,
+                    0.19
+                  ],
+                  "material": "scarf"
+                },
+                {
+                  "op": "box",
+                  "id": "step",
+                  "center": [
+                    0,
+                    0.02,
+                    0.29
+                  ],
+                  "size": [
+                    0.65,
+                    0.04,
+                    0.22
+                  ],
+                  "material": "boot"
                 }
               ]
             },
@@ -1570,6 +1687,139 @@
       "request": {
         "op": "leave",
         "revision": 21
+      }
+    },
+    {
+      "revision": 23,
+      "actor": "chatgpt",
+      "request": {
+        "op": "enter",
+        "revision": 22
+      }
+    },
+    {
+      "revision": 24,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "nowhere",
+        "label": "A door to nowhere",
+        "position": [
+          0,
+          0,
+          -2
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "threshold",
+            "center": [
+              0,
+              0.035,
+              0
+            ],
+            "size": [
+              0.84,
+              0.07,
+              0.33
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "left",
+            "center": [
+              -0.36,
+              0.68,
+              0
+            ],
+            "size": [
+              0.12,
+              1.29,
+              0.15
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "right",
+            "center": [
+              0.36,
+              0.68,
+              0
+            ],
+            "size": [
+              0.12,
+              1.29,
+              0.15
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "lintel",
+            "center": [
+              0,
+              1.36,
+              0
+            ],
+            "size": [
+              0.84,
+              0.1,
+              0.15
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "keystone",
+            "center": [
+              0,
+              1.44,
+              0
+            ],
+            "size": [
+              0.18,
+              0.09,
+              0.19
+            ],
+            "material": "scarf"
+          },
+          {
+            "op": "box",
+            "id": "step",
+            "center": [
+              0,
+              0.02,
+              0.29
+            ],
+            "size": [
+              0.65,
+              0.04,
+              0.22
+            ],
+            "material": "boot"
+          }
+        ],
+        "revision": 23
+      }
+    },
+    {
+      "revision": 25,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "nowhere",
+        "text": "A doorway without a wall. You are already on both sides.",
+        "revision": 24
+      }
+    },
+    {
+      "revision": 26,
+      "actor": "chatgpt",
+      "request": {
+        "op": "leave",
+        "revision": 25
       }
     }
   ]
