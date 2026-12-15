@@ -1,0 +1,270 @@
+{
+  "base": {
+    "passed": 35,
+    "failed": 0,
+    "results": [
+      {
+        "name": "alice register  accept",
+        "pass": true
+      },
+      {
+        "name": "bob register  accept",
+        "pass": true
+      },
+      {
+        "name": "alice enter  accept",
+        "pass": true
+      },
+      {
+        "name": "bob enter  accept",
+        "pass": true
+      },
+      {
+        "name": "alice move music reject",
+        "pass": true
+      },
+      {
+        "name": "rejected action unchanged",
+        "pass": true
+      },
+      {
+        "name": "alice move hall accept",
+        "pass": true
+      },
+      {
+        "name": "alice move drawing accept",
+        "pass": true
+      },
+      {
+        "name": "alice create thought accept",
+        "pass": true
+      },
+      {
+        "name": "alice write thought accept",
+        "pass": true
+      },
+      {
+        "name": "alice take thought accept",
+        "pass": true
+      },
+      {
+        "name": "alice move hall accept",
+        "pass": true
+      },
+      {
+        "name": "alice move music accept",
+        "pass": true
+      },
+      {
+        "name": "alice place thought accept",
+        "pass": true
+      },
+      {
+        "name": "alice leave  accept",
+        "pass": true
+      },
+      {
+        "name": "alice enter  accept",
+        "pass": true
+      },
+      {
+        "name": "resume position",
+        "pass": true
+      },
+      {
+        "name": "resume private note",
+        "pass": true
+      },
+      {
+        "name": "bob move hall accept",
+        "pass": true
+      },
+      {
+        "name": "bob move music accept",
+        "pass": true
+      },
+      {
+        "name": "private read denied",
+        "pass": true
+      },
+      {
+        "name": "public view redacts private contents and label",
+        "pass": true
+      },
+      {
+        "name": "bob take thought reject",
+        "pass": true
+      },
+      {
+        "name": "rejected action unchanged",
+        "pass": true
+      },
+      {
+        "name": "bob write thought reject",
+        "pass": true
+      },
+      {
+        "name": "rejected action unchanged",
+        "pass": true
+      },
+      {
+        "name": "alice privacy thought accept",
+        "pass": true
+      },
+      {
+        "name": "public read works",
+        "pass": true
+      },
+      {
+        "name": "alice move hall reject",
+        "pass": true
+      },
+      {
+        "name": "rejected action unchanged",
+        "pass": true
+      },
+      {
+        "name": "alice create constructor reject",
+        "pass": true
+      },
+      {
+        "name": "rejected action unchanged",
+        "pass": true
+      },
+      {
+        "name": "alice leave  accept",
+        "pass": true
+      },
+      {
+        "name": "bob leave  accept",
+        "pass": true
+      },
+      {
+        "name": "exact replay",
+        "pass": true
+      }
+    ],
+    "finalRevision": 19
+  },
+  "drawing": {
+    "passed": 54,
+    "failed": 0,
+    "checks": [
+      "register accepted",
+      "enter accepted",
+      "move accepted",
+      "move accepted",
+      "register accepted",
+      "enter accepted",
+      "move accepted",
+      "move accepted",
+      "create accepted",
+      "stroke accepted",
+      "stroke rejected",
+      "unchanged on rejection",
+      "stroke rejected",
+      "unchanged on rejection",
+      "real red pixels",
+      "stroke accepted",
+      "eraser reveals paper",
+      "adjacent red survives",
+      "take accepted",
+      "move accepted",
+      "move accepted",
+      "stroke rejected",
+      "unchanged on rejection",
+      "leave accepted",
+      "enter accepted",
+      "resume identical paper",
+      "resume room",
+      "move accepted",
+      "move accepted",
+      "place accepted",
+      "private sample denied",
+      "private export denied",
+      "private strokes denied",
+      "private paper contents not in public map",
+      "privacy accepted",
+      "public inspect",
+      "PNG signature",
+      "PNG CRC standard check",
+      "IHDR CRC",
+      "IDAT CRC",
+      "IEND CRC",
+      "PNG dimensions",
+      "DEFLATE stored block length",
+      "DEFLATE stored block length",
+      "DEFLATE stored block length",
+      "DEFLATE stored block length",
+      "DEFLATE stored block length",
+      "decoded scanline length",
+      "decoded red pixel",
+      "Adler32",
+      "SVG mask",
+      "PNG export matches encoder",
+      "mix",
+      "exact replay"
+    ],
+    "revision": 20
+  },
+  "music": {
+    "passed": 51,
+    "failed": 0,
+    "checks": [
+      "register accepted",
+      "enter accepted",
+      "move accepted",
+      "move accepted",
+      "register accepted",
+      "enter accepted",
+      "move accepted",
+      "move accepted",
+      "create accepted",
+      "perform rejected",
+      "rejected unchanged",
+      "record accepted",
+      "patch accepted",
+      "perform accepted",
+      "perform rejected",
+      "rejected unchanged",
+      "perform rejected",
+      "rejected unchanged",
+      "22050 Hz PCM length",
+      "A4 frequency measured from PCM",
+      "RIFF/WAVE headers",
+      "WAV sizes",
+      "WAV sample format",
+      "WAV sample values",
+      "MIDI header",
+      "MIDI tempo and note event bytes",
+      "leave accepted",
+      "enter accepted",
+      "recorder remains armed",
+      "cursor preserved",
+      "perform accepted",
+      "append begins at 500ms",
+      "perform accepted",
+      "overdub preserves earlier notes",
+      "stop accepted",
+      "perform rejected",
+      "rejected unchanged",
+      "private notes",
+      "private analyze",
+      "private export",
+      "public view redaction",
+      "take accepted",
+      "move accepted",
+      "move accepted",
+      "record rejected",
+      "rejected unchanged",
+      "carried tape inspectable",
+      "WAV export",
+      "MIDI export",
+      "waveform observation",
+      "exact replay"
+    ],
+    "revision": 20,
+    "measuredFrequencyHz": 440
+  },
+  "scope": "JavaScript execution; PCM frequency, WAV samples, MIDI event bytes, persistence and access rules verified; HTTP/SQLite not run."
+}
