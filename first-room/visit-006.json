@@ -1,0 +1,518 @@
+{
+  "visit": 5,
+  "journal_sequence": 6,
+  "initial_revision": 26,
+  "final_revision": 29,
+  "initial_world_blob": "cfbdb9ba9f4bdafbc75e0cd8ac39b7f99b2b343e",
+  "engine_blob": "49f8efd1f22eb608beb5238452437d8b478126e6",
+  "form_blob": "bab6f735878569d8f0ad48d9815fe4dfa67b4600",
+  "trace": [
+    {
+      "request": {
+        "op": "enter",
+        "revision": 26
+      },
+      "ok": true,
+      "revision": 27,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "look"
+      },
+      "ok": true,
+      "revision": 27,
+      "result": {
+        "revision": 27,
+        "active": "chatgpt",
+        "visits": 5,
+        "objects": [
+          {
+            "id": "cabinet",
+            "label": "A small cabinet",
+            "parent": null,
+            "position": [
+              1,
+              0.4,
+              0
+            ],
+            "bounds_m": [
+              [
+                0.6749999999999999,
+                1.325
+              ],
+              [
+                0,
+                0.8
+              ],
+              [
+                -0.22500000000000003,
+                0.30000000000000004
+              ]
+            ],
+            "text_length": 0,
+            "programs": [
+              "store",
+              "retrieve"
+            ],
+            "children": [
+              "note"
+            ]
+          },
+          {
+            "id": "fixture",
+            "label": "Two blocks and a gap",
+            "parent": null,
+            "position": [
+              -1,
+              0.2,
+              -1
+            ],
+            "bounds_m": [
+              [
+                -1.425,
+                -0.575
+              ],
+              [
+                0,
+                0.4
+              ],
+              [
+                -1.2,
+                -0.8
+              ]
+            ],
+            "text_length": 0,
+            "programs": [],
+            "children": []
+          },
+          {
+            "id": "lamploper",
+            "label": "Lamploper",
+            "parent": null,
+            "position": [
+              1.6949999999999998,
+              0,
+              0
+            ],
+            "bounds_m": [
+              [
+                1.4449999999999998,
+                1.9449999999999998
+              ],
+              [
+                0,
+                1.1025
+              ],
+              [
+                -0.21500000000000002,
+                0.215
+              ]
+            ],
+            "text_length": 167,
+            "programs": [
+              "visit"
+            ],
+            "children": []
+          },
+          {
+            "id": "nowhere",
+            "label": "A door to nowhere",
+            "parent": null,
+            "position": [
+              0,
+              0,
+              -2
+            ],
+            "bounds_m": [
+              [
+                -0.42000000000000004,
+                0.42
+              ],
+              [
+                0,
+                1.4849999999999999
+              ],
+              [
+                -2.165,
+                -1.6
+              ]
+            ],
+            "text_length": 56,
+            "programs": [],
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "op": "read",
+        "id": "nowhere"
+      },
+      "ok": true,
+      "revision": 27,
+      "result": "A doorway without a wall. You are already on both sides."
+    },
+    {
+      "request": {
+        "op": "read",
+        "id": "lamploper"
+      },
+      "ok": true,
+      "revision": 27,
+      "result": "A small light with long legs. It goes where it is invited, stands beside things, and reads what they have to say. It casts no simulated light. No one needs to call it."
+    },
+    {
+      "request": {
+        "op": "invoke",
+        "id": "lamploper",
+        "name": "visit",
+        "args": {
+          "target": "nowhere"
+        },
+        "revision": 27
+      },
+      "ok": true,
+      "revision": 28,
+      "result": [
+        [
+          0.79,
+          0,
+          -2
+        ],
+        "A doorway without a wall. You are already on both sides."
+      ]
+    },
+    {
+      "request": {
+        "op": "inspect",
+        "id": "lamploper"
+      },
+      "ok": true,
+      "revision": 28,
+      "result": {
+        "id": "lamploper",
+        "label": "Lamploper",
+        "parent": null,
+        "position": [
+          0.79,
+          0,
+          -2
+        ],
+        "bounds_m": [
+          [
+            0.54,
+            1.04
+          ],
+          [
+            0,
+            1.1025
+          ],
+          [
+            -2.215,
+            -1.785
+          ]
+        ],
+        "text_length": 167,
+        "programs": [
+          "visit"
+        ],
+        "children": [],
+        "model": {
+          "revision": 1,
+          "triangles": 240,
+          "triangle_limit": 1000,
+          "vertices": 160,
+          "parts": 20,
+          "materials": [
+            "boot",
+            "metal",
+            "coatDark",
+            "scarf",
+            "coat",
+            "white"
+          ],
+          "material_limit": 16,
+          "material_count": 6,
+          "materials_remaining": 10,
+          "material_at_limit": false,
+          "edge_errors": 0,
+          "orientation_errors": 0,
+          "degenerate_triangles": 0,
+          "summed_signed_volume_m3": 0.08512974999999992,
+          "mirror_mean_vertex_error_m": 0.01474258780081611,
+          "bounds_m": [
+            [
+              -0.25000000000000006,
+              0.25
+            ],
+            [
+              0,
+              1.1025
+            ],
+            [
+              -0.21500000000000002,
+              0.215
+            ]
+          ],
+          "objects": [
+            {
+              "id": "foot_l",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "foot_r",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "shin_l",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "shin_r",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "knee_l",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "knee_r",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "lower_frame",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "amber",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "corner_lf",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "corner_rf",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "corner_lb",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "corner_rb",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "upper_frame",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "roof_lower",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "roof_middle",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "roof_upper",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "handle_left",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "handle_right",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "handle_top",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "warm_window",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            }
+          ],
+          "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+        }
+      }
+    },
+    {
+      "request": {
+        "op": "inspect",
+        "id": "nowhere"
+      },
+      "ok": true,
+      "revision": 28,
+      "result": {
+        "id": "nowhere",
+        "label": "A door to nowhere",
+        "parent": null,
+        "position": [
+          0,
+          0,
+          -2
+        ],
+        "bounds_m": [
+          [
+            -0.42000000000000004,
+            0.42
+          ],
+          [
+            0,
+            1.4849999999999999
+          ],
+          [
+            -2.165,
+            -1.6
+          ]
+        ],
+        "text_length": 56,
+        "programs": [],
+        "children": [],
+        "model": {
+          "revision": 1,
+          "triangles": 72,
+          "triangle_limit": 1000,
+          "vertices": 48,
+          "parts": 6,
+          "materials": [
+            "metal",
+            "coatDark",
+            "scarf",
+            "boot"
+          ],
+          "material_limit": 16,
+          "material_count": 4,
+          "materials_remaining": 12,
+          "material_at_limit": false,
+          "edge_errors": 0,
+          "orientation_errors": 0,
+          "degenerate_triangles": 0,
+          "summed_signed_volume_m3": 0.08724199999999999,
+          "mirror_mean_vertex_error_m": 8.157584481491283e-17,
+          "bounds_m": [
+            [
+              -0.42000000000000004,
+              0.42
+            ],
+            [
+              0,
+              1.4849999999999999
+            ],
+            [
+              -0.16500000000000004,
+              0.4
+            ]
+          ],
+          "objects": [
+            {
+              "id": "threshold",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "left",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "right",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "lintel",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "keystone",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "step",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            }
+          ],
+          "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+        }
+      }
+    },
+    {
+      "request": {
+        "op": "leave",
+        "revision": 28
+      },
+      "ok": true,
+      "revision": 29,
+      "result": null
+    }
+  ],
+  "observations": {
+    "clearance_m": 0.12000000000000005,
+    "read_by_lamploper": [
+      [
+        0.79,
+        0,
+        -2
+      ],
+      "A doorway without a wall. You are already on both sides."
+    ],
+    "exact_replay": true,
+    "reflection": "The doorway has no behavior of its own. The lantern, which was built earlier, can encounter it without either object's program changing. I left the two beside each other. No new object needed."
+  }
+}
