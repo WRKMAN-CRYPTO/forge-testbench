@@ -1,12 +1,12 @@
 {
   "name": "the-atelier",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "engines": {
     "node": "22.x"
   },
   "scripts": {
-    "build": "node lib/test.cjs && node lib/test-art.cjs && node lib/test-music.cjs && node test-postgres.cjs"
+    "build": "node --check public/visitor.js && node lib/test.cjs && node lib/test-art.cjs && node lib/test-music.cjs && node test-postgres.cjs"
   },
   "dependencies": {
     "pg": "8.23.1"
