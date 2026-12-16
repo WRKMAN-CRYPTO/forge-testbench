@@ -1,9 +1,9 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 64,
+  "revision": 67,
   "active": null,
-  "visits": 14,
+  "visits": 15,
   "objects": {
     "note": {
       "id": "note",
@@ -256,9 +256,9 @@
       "label": "Lamploper",
       "parent": null,
       "position": [
-        -1.7349999999999999,
+        0.79,
         0,
-        1.36
+        -2
       ],
       "text": "A small light with long legs. It goes where it is invited, stands beside things, and reads what they have to say. It casts no simulated light. No one needs to call it.",
       "programs": {
@@ -3169,6 +3169,35 @@
       "request": {
         "op": "leave",
         "revision": 63
+      }
+    },
+    {
+      "revision": 65,
+      "actor": "chatgpt",
+      "request": {
+        "op": "enter",
+        "revision": 64
+      }
+    },
+    {
+      "revision": 66,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "lamploper",
+        "name": "visit",
+        "args": {
+          "target": "nowhere"
+        },
+        "revision": 65
+      }
+    },
+    {
+      "revision": 67,
+      "actor": "chatgpt",
+      "request": {
+        "op": "leave",
+        "revision": 66
       }
     }
   ]
