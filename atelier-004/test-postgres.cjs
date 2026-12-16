@@ -33,6 +33,18 @@ await act(at,{op:'share',id:tape,with:bob,allow:true});await act(bt,{op:'write',
 await s.close();s=openStore(process.env.DATABASE_URL);h=createHandler(s,admin);assert.equal((await s.verify()).revision,rev);assert.equal((await call('v1/observe',bt,{op:'read',id:tape})).body.text,'Shared edit');
 await act(at,{op:'share',id:tape,with:bob,allow:false});assert.equal((await call('v1/observe',bt,{op:'read',id:tape})).status,403);const deniedAgain=await call('v1/action',bt,{op:'write',id:tape,text:'Revoked',revision:rev},'deny-revoked-'+tag);assert.equal(deniedAgain.body.code,'FORBIDDEN');
 await act(at,{op:'leave'});await act(bt,{op:'leave'});assert.equal((await s.verify()).revision,rev);
+
+for(const token of [at,bt])for(const q of [{op:'enter'},{op:'move',to:'hall'},{op:'move',to:'computer'}])await act(token,q);
+await act(at,{op:'pc_power',on:true});const program='test-'+tag+'.vm',privateFile='secret-'+tag+'.txt';
+await act(at,{op:'pc_save',name:program,kind:'program',privacy:'public',content:'[{"op":"push","value":6},{"op":"push","value":7},{"op":"mul"},{"op":"print"}]'});
+await act(at,{op:'pc_save',name:privateFile,kind:'text',privacy:'private',content:'private test'});
+assert.equal((await call('v1/observe',bt,{op:'pc_run',name:program})).body.output,'42');
+assert.equal((await call('v1/observe',bt,{op:'pc_read',name:privateFile})).body.code,'NO_FILE');
+assert(!(await call('v1/observe',bt,{op:'pc_status'})).body.files.some(f=>f.name===privateFile));
+await act(at,{op:'pc_power',on:false});await s.close();s=openStore(process.env.DATABASE_URL);h=createHandler(s,admin);assert.equal((await s.verify()).revision,rev);assert.equal((await call('v1/observe',bt,{op:'pc_status'})).body.on,false);
+await act(bt,{op:'pc_power',on:true});assert.equal((await call('v1/observe',bt,{op:'pc_run',name:program})).body.output,'42');
+await act(at,{op:'pc_delete',name:program});await act(at,{op:'pc_delete',name:privateFile});await act(at,{op:'pc_power',on:false});await act(at,{op:'leave'});await act(bt,{op:'leave'});assert.equal((await s.verify()).revision,rev);
+console.log('COMPUTER STORAGE PASS: real PostgreSQL files and power persist, cross-identity program execution, private file denial, cleanup, exact replay.');
 console.log('SHARED STORAGE PASS: non-owner rejected, owner grant, persisted collaborator edit, private access, reconnect, revocation, exact replay.');
 console.log('BROWSER SESSION PASS: invalid credentials, cross-origin denial, custom header, cookie flags, session restoration, authenticated enter/look/notes/leave, logout, exact replay.');
 console.log('NEON INTEGRATION PASS: distinct bearer credentials, real Postgres persistence after pool reopen, drawing pixels, recording cursor, private export, idempotency, concurrent row lock, public WAV, exact replay.');
