@@ -27,6 +27,7 @@ function showLook(data){if(!session)return;session.revision=data.revision;sessio
  for(const d of data.doors||[])$('navigation').append(makeButton('Move to '+d,()=>act({op:'move',to:d})));
  for(const o of data.objects||[]){const box=document.createElement('div');box.className='object';const name=document.createElement('strong');name.textContent=o.label+' · '+o.id;box.append(name);
  const p=document.createElement('p');p.textContent=o.kind+' · '+o.privacy+(o.carrier?' · carried by '+o.carrier:'')+(o.owner?' · '+o.owner:'');box.append(p);
+ if(o.computer){box.append(makeButton(o.computer.on?'Power off':'Power on',()=>act({op:'pc_power',on:!o.computer.on})),makeButton('List files',()=>obs({op:'pc_status'})),makeButton('New file',()=>{if(busy)return;$('mode').value='action';$('request').value=JSON.stringify({op:'pc_save',name:'',kind:'text',privacy:'private',content:''},null,2);$('request').focus()}));}
  if(o.text!==undefined){const t=document.createElement('p');t.textContent=o.text;box.append(t)}
  if(o.openEdit||o.editors?.length){const sharing=document.createElement('p');sharing.textContent=(o.openEdit?'Open editing. ':'')+(o.editors?.length?'Editors: '+o.editors.join(', '):'');box.append(sharing)}
  if(o.privacy==='public'||o.owner===session.actor||o.editors?.includes(session.actor)){box.append(makeButton('Inspect',()=>obs({op:'inspect',id:o.id})));for(const f of o.paper?['svg','png','json']:o.tape?['wav','mid','json']:[])box.append(makeButton('Export '+f.toUpperCase(),()=>obs({op:'export',id:o.id,format:f})))}
