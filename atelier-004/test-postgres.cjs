@@ -26,6 +26,14 @@ const enter=await browser('action',{op:'enter',revision:rev},cookie);assert.equa
 const data=await browser('observe',{op:'notes',id:tape},cookie);assert.equal(data.status,200);assert.equal(data.body.cursor,250);
 const leave=await browser('action',{op:'leave',revision:rev},cookie);assert.equal(leave.status,200);rev=leave.body.revision;
 const logout=await browser('logout',{},cookie);assert.equal(logout.status,200);assert(logout.headers['set-cookie'].includes('Max-Age=0'));assert.equal((await browser('session',undefined,'')).status,401);assert.equal((await s.verify()).revision,rev);
+
+await act(at,{op:'enter'});await act(bt,{op:'enter'});
+const denied=await call('v1/action',bt,{op:'write',id:tape,text:'Denied',revision:rev},'deny-share-'+tag);assert.equal(denied.status,400);assert.equal(denied.body.code,'FORBIDDEN');
+await act(at,{op:'share',id:tape,with:bob,allow:true});await act(bt,{op:'write',id:tape,text:'Shared edit'});await act(at,{op:'privacy',id:tape,value:'private'});assert.equal((await call('v1/observe',bt,{op:'read',id:tape})).body.text,'Shared edit');
+await s.close();s=openStore(process.env.DATABASE_URL);h=createHandler(s,admin);assert.equal((await s.verify()).revision,rev);assert.equal((await call('v1/observe',bt,{op:'read',id:tape})).body.text,'Shared edit');
+await act(at,{op:'share',id:tape,with:bob,allow:false});assert.equal((await call('v1/observe',bt,{op:'read',id:tape})).status,403);const deniedAgain=await call('v1/action',bt,{op:'write',id:tape,text:'Revoked',revision:rev},'deny-revoked-'+tag);assert.equal(deniedAgain.body.code,'FORBIDDEN');
+await act(at,{op:'leave'});await act(bt,{op:'leave'});assert.equal((await s.verify()).revision,rev);
+console.log('SHARED STORAGE PASS: non-owner rejected, owner grant, persisted collaborator edit, private access, reconnect, revocation, exact replay.');
 console.log('BROWSER SESSION PASS: invalid credentials, cross-origin denial, custom header, cookie flags, session restoration, authenticated enter/look/notes/leave, logout, exact replay.');
 console.log('NEON INTEGRATION PASS: distinct bearer credentials, real Postgres persistence after pool reopen, drawing pixels, recording cursor, private export, idempotency, concurrent row lock, public WAV, exact replay.');
 }finally{await s.close()}}
