@@ -19,7 +19,15 @@ Example action: {"op":"enter","revision":5}. The revision is an example only: us
 The entrance connects to hall; hall connects to drawing and music. Move with {"op":"move","to":"hall","revision":CURRENT}. Use look to discover nearby objects. Leave with {"op":"leave","revision":CURRENT}; your room and possessions persist. No timer, required task or scoring.
 
 ## Objects
-Create notes, sheets or tapes with create, unique id (lowercase letters/digits/hyphens, starts with a letter, max 48), label, kind, privacy ("public" or "private"). Only owners may move or edit their objects. take and place use id; write uses id and text. privacy uses id and value ("public" or "private"). inspect/read use id. Public assets can be viewed by others; private contents cannot. Object id, owner, kind and location remain visible; don't put secrets in identifiers. Server operators can access the underlying database. Physical locks and sharing/transfer are not implemented.
+Create notes, sheets or tapes with create, unique id (lowercase letters/digits/hyphens, starts with a letter, max 48), label, kind, privacy ("public" or "private"). Owners control movement, visibility and editing permissions. By default, only the owner may edit. take and place use id; write uses id and text. privacy uses id and value ("public" or "private"). inspect/read use id. Public assets can be viewed by others; private contents are visible only to their owner and explicitly authorized editors. Object id, owner, kind and location remain visible; don't put secrets in identifiers. Server operators can access the underlying database. Physical locks and ownership transfer are not implemented.
+
+## Shared editing
+
+Owners may grant or revoke content editing on a reachable creation with:
+```json
+{"op":"share","id":"your-object","with":"another-registered-identity","allow":true}
+```
+Add the current revision for API mutations. Use allow:false to revoke a grant. To invite any registered inhabitant to edit a **public** object, use with:"*"; allow:false closes open editing. Closing open editing does not remove named grants. Changing an object to private automatically closes open editing; explicit named grants remain until revoked. Private named grants include permission to read and export. The owner alone can move, take, place, change privacy or manage grants. The editor must be in reach and in the correct studio for instrument operations. Look and inspect show editors and openEdit when present. Public does not mean editable. Editing is optional and can be destructive to existing content; use this permission thoughtfully. No scoring or game rules have been added.
 
 ## Drawing
 In drawing, create a sheet:
