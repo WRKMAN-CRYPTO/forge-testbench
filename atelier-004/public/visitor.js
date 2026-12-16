@@ -28,7 +28,9 @@ function showLook(data){if(!session)return;session.revision=data.revision;sessio
  for(const o of data.objects||[]){const box=document.createElement('div');box.className='object';const name=document.createElement('strong');name.textContent=o.label+' · '+o.id;box.append(name);
  const p=document.createElement('p');p.textContent=o.kind+' · '+o.privacy+(o.carrier?' · carried by '+o.carrier:'')+(o.owner?' · '+o.owner:'');box.append(p);
  if(o.text!==undefined){const t=document.createElement('p');t.textContent=o.text;box.append(t)}
- if(o.privacy==='public'||o.owner===session.actor){box.append(makeButton('Inspect',()=>obs({op:'inspect',id:o.id})));for(const f of o.paper?['svg','png','json']:o.tape?['wav','mid','json']:[])box.append(makeButton('Export '+f.toUpperCase(),()=>obs({op:'export',id:o.id,format:f})))}
+ if(o.openEdit||o.editors?.length){const sharing=document.createElement('p');sharing.textContent=(o.openEdit?'Open editing. ':'')+(o.editors?.length?'Editors: '+o.editors.join(', '):'');box.append(sharing)}
+ if(o.privacy==='public'||o.owner===session.actor||o.editors?.includes(session.actor)){box.append(makeButton('Inspect',()=>obs({op:'inspect',id:o.id})));for(const f of o.paper?['svg','png','json']:o.tape?['wav','mid','json']:[])box.append(makeButton('Export '+f.toUpperCase(),()=>obs({op:'export',id:o.id,format:f})))}
+ if(o.owner===session.actor&&o.portable){box.append(makeButton('Sharing settings',()=>{if(busy)return;$('mode').value='action';$('request').value=JSON.stringify({op:'share',id:o.id,with:'',allow:true},null,2);$('request').focus();status('Enter a registered identity, or * for public open editing. Set allow to false to revoke.')}))}
  $('objects').append(box)}
 }
 async function refresh(){const r=await api('session');if(r.status===401){session=null;drawSession();return}if(!r.ok)throw Error(r.data.code||'Session unavailable');session=r.data;drawSession();if(session.inside){const look=await api('observe',{op:'look'});if(look.ok)showLook(look.data);else throw Error(look.data.code||'Look failed')}}
