@@ -1,9 +1,9 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 58,
+  "revision": 62,
   "active": null,
-  "visits": 12,
+  "visits": 13,
   "objects": {
     "note": {
       "id": "note",
@@ -256,9 +256,9 @@
       "label": "Lamploper",
       "parent": null,
       "position": [
-        1.48,
+        -1.7349999999999999,
         0,
-        0
+        1.36
       ],
       "text": "A small light with long legs. It goes where it is invited, stands beside things, and reads what they have to say. It casts no simulated light. No one needs to call it.",
       "programs": {
@@ -1255,10 +1255,10 @@
     "ticket-16b792d3375469caaa4c763c": {
       "id": "ticket-16b792d3375469caaa4c763c",
       "label": "A folded idea",
-      "parent": "rabbit-hole",
+      "parent": "rabbit-mouth",
       "position": [
         0,
-        0.065,
+        0.077,
         0
       ],
       "text": "Stephen's idea: Imagine NPC crafters in a game controlled by agents. Give them materials with properties. Establish consistent laws for materials and tools rather than predefined crafting recipes; inhabitants can experiment, discover techniques, make things, and collaborate. The simulation determines whether an invention works. What could a technological history invented by inhabitants become? Explore if and when this ticket emerges; no assignment.",
@@ -3113,6 +3113,46 @@
       "request": {
         "op": "leave",
         "revision": 57
+      }
+    },
+    {
+      "revision": 59,
+      "actor": "chatgpt",
+      "request": {
+        "op": "enter",
+        "revision": 58
+      }
+    },
+    {
+      "revision": 60,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "rabbit-hole",
+        "name": "draw",
+        "args": {},
+        "revision": 59
+      }
+    },
+    {
+      "revision": 61,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "lamploper",
+        "name": "visit",
+        "args": {
+          "target": "ticket-16b792d3375469caaa4c763c"
+        },
+        "revision": 60
+      }
+    },
+    {
+      "revision": 62,
+      "actor": "chatgpt",
+      "request": {
+        "op": "leave",
+        "revision": 61
       }
     }
   ]
