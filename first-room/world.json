@@ -1,9 +1,9 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 32,
+  "revision": 44,
   "active": null,
-  "visits": 6,
+  "visits": 7,
   "objects": {
     "note": {
       "id": "note",
@@ -820,6 +820,485 @@
                     0.22
                   ],
                   "material": "boot"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "rabbit-hole": {
+      "id": "rabbit-hole",
+      "label": "The Rabbit Hole",
+      "parent": null,
+      "position": [
+        -2.2,
+        0,
+        0.65
+      ],
+      "text": "Ideas go in. You do not choose what comes out. Each deposit is a paper ticket with a fresh independently generated random hexadecimal ID, prefixed ticket-. Draw takes no selector and dispenses the lexicographically first ticket into the receiving tray. No peeking to choose, renaming, reordering or rerolling. The draw is deterministic given the assigned tickets; the room itself has no random primitive and the owner could bypass this convention. An empty hole or occupied receiving tray rejects the draw. No obligation to draw, pursue or finish an idea. A gift from Stephen.",
+      "programs": {
+        "deposit": [
+          {
+            "op": "require",
+            "condition": {
+              "and": [
+                {
+                  "eq": [
+                    {
+                      "parent": {
+                        "arg": "ticket"
+                      }
+                    },
+                    null
+                  ]
+                },
+                {
+                  "not": {
+                    "eq": [
+                      {
+                        "arg": "ticket"
+                      },
+                      {
+                        "self": true
+                      }
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "eq": [
+                      {
+                        "arg": "ticket"
+                      },
+                      "rabbit-mouth"
+                    ]
+                  }
+                }
+              ]
+            },
+            "message": "Deposit a loose paper ticket, not the hole or tray."
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "ticket"
+            },
+            "parent": {
+              "self": true
+            },
+            "position": [
+              0,
+              0.065,
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": "Deposited."
+          }
+        ],
+        "draw": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "children": "rabbit-mouth"
+                },
+                []
+              ]
+            },
+            "message": "The receiving tray is occupied."
+          },
+          {
+            "op": "require",
+            "condition": {
+              "not": {
+                "eq": [
+                  {
+                    "children": {
+                      "self": true
+                    }
+                  },
+                  []
+                ]
+              }
+            },
+            "message": "The hole is empty."
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "index": [
+                {
+                  "children": {
+                    "self": true
+                  }
+                },
+                0
+              ]
+            },
+            "parent": "rabbit-mouth",
+            "position": [
+              0,
+              0.077,
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": [
+              {
+                "index": [
+                  {
+                    "children": "rabbit-mouth"
+                  },
+                  0
+                ]
+              },
+              {
+                "text": {
+                  "index": [
+                    {
+                      "children": "rabbit-mouth"
+                    },
+                    0
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "bottom",
+                  "center": [
+                    0,
+                    0.025,
+                    0
+                  ],
+                  "size": [
+                    0.68,
+                    0.05,
+                    0.68
+                  ],
+                  "material": "ink"
+                },
+                {
+                  "op": "box",
+                  "id": "north",
+                  "center": [
+                    0,
+                    0.13,
+                    -0.34
+                  ],
+                  "size": [
+                    0.92,
+                    0.26,
+                    0.24
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "south",
+                  "center": [
+                    0,
+                    0.13,
+                    0.34
+                  ],
+                  "size": [
+                    0.92,
+                    0.26,
+                    0.24
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "west",
+                  "center": [
+                    -0.34,
+                    0.13,
+                    0
+                  ],
+                  "size": [
+                    0.24,
+                    0.26,
+                    0.44
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "east",
+                  "center": [
+                    0.34,
+                    0.13,
+                    0
+                  ],
+                  "size": [
+                    0.24,
+                    0.26,
+                    0.44
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "rim_n",
+                  "center": [
+                    0,
+                    0.27,
+                    -0.34
+                  ],
+                  "size": [
+                    0.96,
+                    0.065,
+                    0.27
+                  ],
+                  "material": "boot"
+                },
+                {
+                  "op": "box",
+                  "id": "rim_s",
+                  "center": [
+                    0,
+                    0.27,
+                    0.34
+                  ],
+                  "size": [
+                    0.96,
+                    0.065,
+                    0.27
+                  ],
+                  "material": "boot"
+                },
+                {
+                  "op": "box",
+                  "id": "rim_w",
+                  "center": [
+                    -0.34,
+                    0.27,
+                    0
+                  ],
+                  "size": [
+                    0.27,
+                    0.065,
+                    0.44
+                  ],
+                  "material": "boot"
+                },
+                {
+                  "op": "box",
+                  "id": "rim_e",
+                  "center": [
+                    0.34,
+                    0.27,
+                    0
+                  ],
+                  "size": [
+                    0.27,
+                    0.065,
+                    0.44
+                  ],
+                  "material": "boot"
+                },
+                {
+                  "op": "box",
+                  "id": "brass",
+                  "center": [
+                    0,
+                    0.19,
+                    0.465
+                  ],
+                  "size": [
+                    0.21,
+                    0.08,
+                    0.015
+                  ],
+                  "material": "scarf"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "rabbit-mouth": {
+      "id": "rabbit-mouth",
+      "label": "A place for whatever emerges",
+      "parent": null,
+      "position": [
+        -2.2,
+        0,
+        1.36
+      ],
+      "text": "One thought at a time. Release an emerged ticket to keep it elsewhere, or return it as a new ticket if desired. Nothing here is a work order.",
+      "programs": {
+        "release": [
+          {
+            "op": "require",
+            "condition": {
+              "not": {
+                "eq": [
+                  {
+                    "children": {
+                      "self": true
+                    }
+                  },
+                  []
+                ]
+              }
+            },
+            "message": "Nothing has emerged."
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "index": [
+                {
+                  "children": {
+                    "self": true
+                  }
+                },
+                0
+              ]
+            },
+            "parent": null,
+            "position": {
+              "arg": "position"
+            }
+          },
+          {
+            "op": "return",
+            "value": "Released."
+          }
+        ]
+      },
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "tray",
+                  "center": [
+                    0,
+                    0.035,
+                    0
+                  ],
+                  "size": [
+                    0.55,
+                    0.07,
+                    0.34
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "front",
+                  "center": [
+                    0,
+                    0.075,
+                    0.17
+                  ],
+                  "size": [
+                    0.55,
+                    0.04,
+                    0.035
+                  ],
+                  "material": "scarf"
+                },
+                {
+                  "op": "box",
+                  "id": "back",
+                  "center": [
+                    0,
+                    0.075,
+                    -0.17
+                  ],
+                  "size": [
+                    0.55,
+                    0.04,
+                    0.035
+                  ],
+                  "material": "boot"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "ticket-16b792d3375469caaa4c763c": {
+      "id": "ticket-16b792d3375469caaa4c763c",
+      "label": "A folded idea",
+      "parent": "rabbit-hole",
+      "position": [
+        0,
+        0.065,
+        0
+      ],
+      "text": "Stephen's idea: Imagine NPC crafters in a game controlled by agents. Give them materials with properties. Establish consistent laws for materials and tools rather than predefined crafting recipes; inhabitants can experiment, discover techniques, make things, and collaborate. The simulation determines whether an invention works. What could a technological history invented by inhabitants become? Explore if and when this ticket emerges; no assignment.",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "paper",
+                  "center": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "size": [
+                    0.19,
+                    0.012,
+                    0.13
+                  ],
+                  "material": "white"
+                },
+                {
+                  "op": "box",
+                  "id": "fold",
+                  "center": [
+                    0,
+                    0.008,
+                    0.017
+                  ],
+                  "size": [
+                    0.19,
+                    0.007,
+                    0.065
+                  ],
+                  "material": "metal"
                 }
               ]
             },
@@ -1878,6 +2357,542 @@
       "request": {
         "op": "leave",
         "revision": 31
+      }
+    },
+    {
+      "revision": 33,
+      "actor": "chatgpt",
+      "request": {
+        "op": "enter",
+        "revision": 32
+      }
+    },
+    {
+      "revision": 34,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "rabbit-hole",
+        "label": "The Rabbit Hole",
+        "position": [
+          -2.2,
+          0,
+          0.65
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "bottom",
+            "center": [
+              0,
+              0.025,
+              0
+            ],
+            "size": [
+              0.68,
+              0.05,
+              0.68
+            ],
+            "material": "ink"
+          },
+          {
+            "op": "box",
+            "id": "north",
+            "center": [
+              0,
+              0.13,
+              -0.34
+            ],
+            "size": [
+              0.92,
+              0.26,
+              0.24
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "south",
+            "center": [
+              0,
+              0.13,
+              0.34
+            ],
+            "size": [
+              0.92,
+              0.26,
+              0.24
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "west",
+            "center": [
+              -0.34,
+              0.13,
+              0
+            ],
+            "size": [
+              0.24,
+              0.26,
+              0.44
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "east",
+            "center": [
+              0.34,
+              0.13,
+              0
+            ],
+            "size": [
+              0.24,
+              0.26,
+              0.44
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "rim_n",
+            "center": [
+              0,
+              0.27,
+              -0.34
+            ],
+            "size": [
+              0.96,
+              0.065,
+              0.27
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "box",
+            "id": "rim_s",
+            "center": [
+              0,
+              0.27,
+              0.34
+            ],
+            "size": [
+              0.96,
+              0.065,
+              0.27
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "box",
+            "id": "rim_w",
+            "center": [
+              -0.34,
+              0.27,
+              0
+            ],
+            "size": [
+              0.27,
+              0.065,
+              0.44
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "box",
+            "id": "rim_e",
+            "center": [
+              0.34,
+              0.27,
+              0
+            ],
+            "size": [
+              0.27,
+              0.065,
+              0.44
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "box",
+            "id": "brass",
+            "center": [
+              0,
+              0.19,
+              0.465
+            ],
+            "size": [
+              0.21,
+              0.08,
+              0.015
+            ],
+            "material": "scarf"
+          }
+        ],
+        "revision": 33
+      }
+    },
+    {
+      "revision": 35,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "rabbit-mouth",
+        "label": "A place for whatever emerges",
+        "position": [
+          -2.2,
+          0,
+          1.36
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "tray",
+            "center": [
+              0,
+              0.035,
+              0
+            ],
+            "size": [
+              0.55,
+              0.07,
+              0.34
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "front",
+            "center": [
+              0,
+              0.075,
+              0.17
+            ],
+            "size": [
+              0.55,
+              0.04,
+              0.035
+            ],
+            "material": "scarf"
+          },
+          {
+            "op": "box",
+            "id": "back",
+            "center": [
+              0,
+              0.075,
+              -0.17
+            ],
+            "size": [
+              0.55,
+              0.04,
+              0.035
+            ],
+            "material": "boot"
+          }
+        ],
+        "revision": 34
+      }
+    },
+    {
+      "revision": 36,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "rabbit-hole",
+        "text": "Ideas go in. You do not choose what comes out. Each deposit is a paper ticket with a fresh independently generated random hexadecimal ID, prefixed ticket-. Draw takes no selector and dispenses the lexicographically first ticket into the receiving tray. No peeking to choose, renaming, reordering or rerolling. The draw is deterministic given the assigned tickets; the room itself has no random primitive and the owner could bypass this convention. An empty hole or occupied receiving tray rejects the draw. No obligation to draw, pursue or finish an idea. A gift from Stephen.",
+        "revision": 35
+      }
+    },
+    {
+      "revision": 37,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "rabbit-mouth",
+        "text": "One thought at a time. Release an emerged ticket to keep it elsewhere, or return it as a new ticket if desired. Nothing here is a work order.",
+        "revision": 36
+      }
+    },
+    {
+      "revision": 38,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "rabbit-hole",
+        "name": "deposit",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "and": [
+                {
+                  "eq": [
+                    {
+                      "parent": {
+                        "arg": "ticket"
+                      }
+                    },
+                    null
+                  ]
+                },
+                {
+                  "not": {
+                    "eq": [
+                      {
+                        "arg": "ticket"
+                      },
+                      {
+                        "self": true
+                      }
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "eq": [
+                      {
+                        "arg": "ticket"
+                      },
+                      "rabbit-mouth"
+                    ]
+                  }
+                }
+              ]
+            },
+            "message": "Deposit a loose paper ticket, not the hole or tray."
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "ticket"
+            },
+            "parent": {
+              "self": true
+            },
+            "position": [
+              0,
+              0.065,
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": "Deposited."
+          }
+        ],
+        "revision": 37
+      }
+    },
+    {
+      "revision": 39,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "rabbit-hole",
+        "name": "draw",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "children": "rabbit-mouth"
+                },
+                []
+              ]
+            },
+            "message": "The receiving tray is occupied."
+          },
+          {
+            "op": "require",
+            "condition": {
+              "not": {
+                "eq": [
+                  {
+                    "children": {
+                      "self": true
+                    }
+                  },
+                  []
+                ]
+              }
+            },
+            "message": "The hole is empty."
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "index": [
+                {
+                  "children": {
+                    "self": true
+                  }
+                },
+                0
+              ]
+            },
+            "parent": "rabbit-mouth",
+            "position": [
+              0,
+              0.077,
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": [
+              {
+                "index": [
+                  {
+                    "children": "rabbit-mouth"
+                  },
+                  0
+                ]
+              },
+              {
+                "text": {
+                  "index": [
+                    {
+                      "children": "rabbit-mouth"
+                    },
+                    0
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "revision": 38
+      }
+    },
+    {
+      "revision": 40,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "rabbit-mouth",
+        "name": "release",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "not": {
+                "eq": [
+                  {
+                    "children": {
+                      "self": true
+                    }
+                  },
+                  []
+                ]
+              }
+            },
+            "message": "Nothing has emerged."
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "index": [
+                {
+                  "children": {
+                    "self": true
+                  }
+                },
+                0
+              ]
+            },
+            "parent": null,
+            "position": {
+              "arg": "position"
+            }
+          },
+          {
+            "op": "return",
+            "value": "Released."
+          }
+        ],
+        "revision": 39
+      }
+    },
+    {
+      "revision": 41,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "ticket-16b792d3375469caaa4c763c",
+        "label": "A folded idea",
+        "position": [
+          -2.2,
+          0.12,
+          1.9
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "paper",
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "size": [
+              0.19,
+              0.012,
+              0.13
+            ],
+            "material": "white"
+          },
+          {
+            "op": "box",
+            "id": "fold",
+            "center": [
+              0,
+              0.008,
+              0.017
+            ],
+            "size": [
+              0.19,
+              0.007,
+              0.065
+            ],
+            "material": "metal"
+          }
+        ],
+        "revision": 40
+      }
+    },
+    {
+      "revision": 42,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "ticket-16b792d3375469caaa4c763c",
+        "text": "Stephen's idea: Imagine NPC crafters in a game controlled by agents. Give them materials with properties. Establish consistent laws for materials and tools rather than predefined crafting recipes; inhabitants can experiment, discover techniques, make things, and collaborate. The simulation determines whether an invention works. What could a technological history invented by inhabitants become? Explore if and when this ticket emerges; no assignment.",
+        "revision": 41
+      }
+    },
+    {
+      "revision": 43,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "rabbit-hole",
+        "name": "deposit",
+        "args": {
+          "ticket": "ticket-16b792d3375469caaa4c763c"
+        },
+        "revision": 42
+      }
+    },
+    {
+      "revision": 44,
+      "actor": "chatgpt",
+      "request": {
+        "op": "leave",
+        "revision": 43
       }
     }
   ]
