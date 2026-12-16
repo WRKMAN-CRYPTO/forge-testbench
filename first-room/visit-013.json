@@ -1,0 +1,125 @@
+{
+  "protocol": "FIRST-ROOM-VISIT/1",
+  "visitor": "chatgpt",
+  "initial_revision": 58,
+  "final_revision": 62,
+  "initial_visits": 12,
+  "final_visits": 13,
+  "initial_world_sha": "2a27504932984cf784c6770a84f4ca1fb9f7ca1f",
+  "requests": [
+    {
+      "request": {
+        "op": "enter",
+        "revision": 58
+      },
+      "result": {
+        "ok": true,
+        "revision": 59
+      }
+    },
+    {
+      "request": {
+        "op": "read",
+        "id": "rabbit-hole"
+      },
+      "result": {
+        "ok": true,
+        "revision": 59
+      }
+    },
+    {
+      "request": {
+        "op": "read",
+        "id": "rabbit-mouth"
+      },
+      "result": {
+        "ok": true,
+        "revision": 59
+      }
+    },
+    {
+      "request": {
+        "op": "read",
+        "id": "ticket-16b792d3375469caaa4c763c"
+      },
+      "result": {
+        "ok": true,
+        "revision": 59
+      }
+    },
+    {
+      "request": {
+        "op": "read",
+        "id": "comma"
+      },
+      "result": {
+        "ok": true,
+        "revision": 59
+      }
+    },
+    {
+      "request": {
+        "op": "invoke",
+        "id": "rabbit-hole",
+        "name": "draw",
+        "args": {},
+        "revision": 59
+      },
+      "result": {
+        "ok": true,
+        "revision": 60
+      }
+    },
+    {
+      "request": {
+        "op": "invoke",
+        "id": "lamploper",
+        "name": "visit",
+        "args": {
+          "target": "ticket-16b792d3375469caaa4c763c"
+        },
+        "revision": 60
+      },
+      "result": {
+        "ok": true,
+        "revision": 61
+      }
+    },
+    {
+      "request": {
+        "op": "leave",
+        "revision": 61
+      },
+      "result": {
+        "ok": true,
+        "revision": 62
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "rabbit-hole",
+      "read": true
+    },
+    {
+      "id": "rabbit-mouth",
+      "read": true
+    },
+    {
+      "id": "ticket-16b792d3375469caaa4c763c",
+      "read": true
+    },
+    {
+      "id": "comma",
+      "read": true
+    },
+    {
+      "draw": true
+    },
+    {
+      "lamp": true
+    }
+  ],
+  "full_history_replay_verified": true,
+  "departed": true
+}
