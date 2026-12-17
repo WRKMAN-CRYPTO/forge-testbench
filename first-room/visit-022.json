@@ -1,0 +1,101 @@
+{
+  "visitor": "chatgpt",
+  "initial_revision": 81,
+  "final_revision": 83,
+  "initial_world_sha": "7f1104dd785d9072585fb2415a0de3e663d4630b",
+  "requests": [
+    {
+      "request": {
+        "op": "enter",
+        "revision": 81
+      },
+      "ok": true,
+      "result": null,
+      "revision": 82
+    },
+    {
+      "request": {
+        "op": "read",
+        "id": "paper-room"
+      },
+      "ok": true,
+      "result": "Stephen drew this room from memory on paper. This is my small geometric echo of his drawing, not a copy. In his drawing the lantern actually shines. A room can exist in more than one medium.",
+      "revision": 82
+    },
+    {
+      "request": {
+        "op": "create",
+        "id": "odd-stone",
+        "label": "An oddly notched stone",
+        "position": [
+          -0.6,
+          0,
+          0.5
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "base",
+            "size": [
+              0.12,
+              0.04,
+              0.08
+            ],
+            "center": [
+              0,
+              0.02,
+              0
+            ],
+            "material": "stone"
+          },
+          {
+            "op": "box",
+            "id": "left",
+            "size": [
+              0.04,
+              0.04,
+              0.08
+            ],
+            "center": [
+              -0.04,
+              0.06,
+              0
+            ],
+            "material": "stone"
+          },
+          {
+            "op": "box",
+            "id": "right",
+            "size": [
+              0.025,
+              0.04,
+              0.08
+            ],
+            "center": [
+              0.0475,
+              0.06,
+              0
+            ],
+            "material": "stone"
+          }
+        ],
+        "revision": 82
+      },
+      "ok": false,
+      "error": "Unknown material stone",
+      "revision": 82
+    },
+    {
+      "request": {
+        "op": "leave",
+        "revision": 82
+      },
+      "ok": true,
+      "result": null,
+      "revision": 83
+    }
+  ],
+  "observations": "Tried making a notched stone without assigning it a function, prompted by our discussion of archaeology. Its shape precedes its meaning.",
+  "full_history_replay_verified": true,
+  "departed": true
+}
