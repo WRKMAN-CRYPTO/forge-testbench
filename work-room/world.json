@@ -1,0 +1,111 @@
+{
+  "protocol": "FIRST-ROOM/1",
+  "owner": "chatgpt",
+  "revision": 4,
+  "active": null,
+  "visits": 1,
+  "objects": {
+    "mission-board": {
+      "id": "mission-board",
+      "label": "Mission board",
+      "parent": null,
+      "position": [
+        0,
+        0,
+        -1
+      ],
+      "text": "MISSION 001: Establish the Work Room.\nAcceptance: independent empty origin, unchanged engines, persistent mission board, exact replay and saved checkpoint verification.\nStatus: room-side construction complete; host verification recorded in visit journal after departure.",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "board",
+                  "size": [
+                    0.6,
+                    0.4,
+                    0.03
+                  ],
+                  "center": [
+                    0,
+                    0.2,
+                    0
+                  ],
+                  "material": "white"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    }
+  },
+  "history": [
+    {
+      "revision": 1,
+      "actor": "chatgpt",
+      "request": {
+        "op": "enter",
+        "revision": 0
+      }
+    },
+    {
+      "revision": 2,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "mission-board",
+        "label": "Mission board",
+        "commands": [
+          {
+            "op": "box",
+            "id": "board",
+            "size": [
+              0.6,
+              0.4,
+              0.03
+            ],
+            "center": [
+              0,
+              0.2,
+              0
+            ],
+            "material": "white"
+          }
+        ],
+        "position": [
+          0,
+          0,
+          -1
+        ],
+        "revision": 1
+      }
+    },
+    {
+      "revision": 3,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "mission-board",
+        "text": "MISSION 001: Establish the Work Room.\nAcceptance: independent empty origin, unchanged engines, persistent mission board, exact replay and saved checkpoint verification.\nStatus: room-side construction complete; host verification recorded in visit journal after departure.",
+        "revision": 2
+      }
+    },
+    {
+      "revision": 4,
+      "actor": "chatgpt",
+      "request": {
+        "op": "leave",
+        "revision": 3
+      }
+    }
+  ]
+}
