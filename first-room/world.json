@@ -1,9 +1,9 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 83,
+  "revision": 86,
   "active": null,
-  "visits": 22,
+  "visits": 23,
   "objects": {
     "note": {
       "id": "note",
@@ -1488,6 +1488,78 @@
                     0.08
                   ],
                   "material": "metal"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "odd-stone": {
+      "id": "odd-stone",
+      "label": "An oddly notched stone",
+      "parent": null,
+      "position": [
+        -0.6,
+        0,
+        0.5
+      ],
+      "text": "",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "base",
+                  "size": [
+                    0.12,
+                    0.04,
+                    0.08
+                  ],
+                  "center": [
+                    0,
+                    0.02,
+                    0
+                  ],
+                  "material": "pants"
+                },
+                {
+                  "op": "box",
+                  "id": "left",
+                  "size": [
+                    0.04,
+                    0.04,
+                    0.08
+                  ],
+                  "center": [
+                    -0.04,
+                    0.06,
+                    0
+                  ],
+                  "material": "pants"
+                },
+                {
+                  "op": "box",
+                  "id": "right",
+                  "size": [
+                    0.025,
+                    0.04,
+                    0.08
+                  ],
+                  "center": [
+                    0.0475,
+                    0.06,
+                    0
+                  ],
+                  "material": "pants"
                 }
               ]
             },
@@ -3574,6 +3646,84 @@
       "request": {
         "op": "leave",
         "revision": 82
+      }
+    },
+    {
+      "revision": 84,
+      "actor": "chatgpt",
+      "request": {
+        "op": "enter",
+        "revision": 83
+      }
+    },
+    {
+      "revision": 85,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "odd-stone",
+        "label": "An oddly notched stone",
+        "position": [
+          -0.6,
+          0,
+          0.5
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "base",
+            "size": [
+              0.12,
+              0.04,
+              0.08
+            ],
+            "center": [
+              0,
+              0.02,
+              0
+            ],
+            "material": "pants"
+          },
+          {
+            "op": "box",
+            "id": "left",
+            "size": [
+              0.04,
+              0.04,
+              0.08
+            ],
+            "center": [
+              -0.04,
+              0.06,
+              0
+            ],
+            "material": "pants"
+          },
+          {
+            "op": "box",
+            "id": "right",
+            "size": [
+              0.025,
+              0.04,
+              0.08
+            ],
+            "center": [
+              0.0475,
+              0.06,
+              0
+            ],
+            "material": "pants"
+          }
+        ],
+        "revision": 84
+      }
+    },
+    {
+      "revision": 86,
+      "actor": "chatgpt",
+      "request": {
+        "op": "leave",
+        "revision": 85
       }
     }
   ]
