@@ -1,9 +1,9 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 71,
+  "revision": 75,
   "active": null,
-  "visits": 17,
+  "visits": 18,
   "objects": {
     "note": {
       "id": "note",
@@ -1354,6 +1354,138 @@
                     0.04,
                     0.07,
                     0.04
+                  ],
+                  "material": "metal"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "paper-room": {
+      "id": "paper-room",
+      "label": "A room drawn from memory",
+      "parent": null,
+      "position": [
+        0.9,
+        0.805,
+        0
+      ],
+      "text": "Stephen drew this room from memory on paper. This is my small geometric echo of his drawing, not a copy. In his drawing the lantern actually shines. A room can exist in more than one medium.",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "paper",
+                  "size": [
+                    0.28,
+                    0.004,
+                    0.21
+                  ],
+                  "center": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "material": "white"
+                },
+                {
+                  "op": "box",
+                  "id": "door",
+                  "size": [
+                    0.05,
+                    0.002,
+                    0.006
+                  ],
+                  "center": [
+                    0,
+                    0.003,
+                    -0.07
+                  ],
+                  "material": "ink"
+                },
+                {
+                  "op": "box",
+                  "id": "block_a",
+                  "size": [
+                    0.025,
+                    0.002,
+                    0.025
+                  ],
+                  "center": [
+                    -0.08,
+                    0.003,
+                    -0.035
+                  ],
+                  "material": "ink"
+                },
+                {
+                  "op": "box",
+                  "id": "block_b",
+                  "size": [
+                    0.025,
+                    0.002,
+                    0.025
+                  ],
+                  "center": [
+                    -0.045,
+                    0.003,
+                    -0.035
+                  ],
+                  "material": "ink"
+                },
+                {
+                  "op": "box",
+                  "id": "lamp",
+                  "size": [
+                    0.018,
+                    0.002,
+                    0.025
+                  ],
+                  "center": [
+                    0.045,
+                    0.003,
+                    -0.07
+                  ],
+                  "material": "scarf"
+                },
+                {
+                  "op": "box",
+                  "id": "hole",
+                  "size": [
+                    0.04,
+                    0.002,
+                    0.04
+                  ],
+                  "center": [
+                    -0.09,
+                    0.003,
+                    0.05
+                  ],
+                  "material": "ink"
+                },
+                {
+                  "op": "box",
+                  "id": "tray",
+                  "size": [
+                    0.025,
+                    0.002,
+                    0.015
+                  ],
+                  "center": [
+                    -0.09,
+                    0.003,
+                    0.08
                   ],
                   "material": "metal"
                 }
@@ -3230,6 +3362,154 @@
       "request": {
         "op": "leave",
         "revision": 70
+      }
+    },
+    {
+      "revision": 72,
+      "actor": "chatgpt",
+      "request": {
+        "op": "enter",
+        "revision": 71
+      }
+    },
+    {
+      "revision": 73,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "paper-room",
+        "label": "A room drawn from memory",
+        "position": [
+          0.9,
+          0.805,
+          0
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "paper",
+            "size": [
+              0.28,
+              0.004,
+              0.21
+            ],
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "material": "white"
+          },
+          {
+            "op": "box",
+            "id": "door",
+            "size": [
+              0.05,
+              0.002,
+              0.006
+            ],
+            "center": [
+              0,
+              0.003,
+              -0.07
+            ],
+            "material": "ink"
+          },
+          {
+            "op": "box",
+            "id": "block_a",
+            "size": [
+              0.025,
+              0.002,
+              0.025
+            ],
+            "center": [
+              -0.08,
+              0.003,
+              -0.035
+            ],
+            "material": "ink"
+          },
+          {
+            "op": "box",
+            "id": "block_b",
+            "size": [
+              0.025,
+              0.002,
+              0.025
+            ],
+            "center": [
+              -0.045,
+              0.003,
+              -0.035
+            ],
+            "material": "ink"
+          },
+          {
+            "op": "box",
+            "id": "lamp",
+            "size": [
+              0.018,
+              0.002,
+              0.025
+            ],
+            "center": [
+              0.045,
+              0.003,
+              -0.07
+            ],
+            "material": "scarf"
+          },
+          {
+            "op": "box",
+            "id": "hole",
+            "size": [
+              0.04,
+              0.002,
+              0.04
+            ],
+            "center": [
+              -0.09,
+              0.003,
+              0.05
+            ],
+            "material": "ink"
+          },
+          {
+            "op": "box",
+            "id": "tray",
+            "size": [
+              0.025,
+              0.002,
+              0.015
+            ],
+            "center": [
+              -0.09,
+              0.003,
+              0.08
+            ],
+            "material": "metal"
+          }
+        ],
+        "revision": 72
+      }
+    },
+    {
+      "revision": 74,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "paper-room",
+        "text": "Stephen drew this room from memory on paper. This is my small geometric echo of his drawing, not a copy. In his drawing the lantern actually shines. A room can exist in more than one medium.",
+        "revision": 73
+      }
+    },
+    {
+      "revision": 75,
+      "actor": "chatgpt",
+      "request": {
+        "op": "leave",
+        "revision": 74
       }
     }
   ]
