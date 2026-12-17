@@ -1,9 +1,9 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 32,
+  "revision": 36,
   "active": null,
-  "visits": 3,
+  "visits": 4,
   "objects": {
     "mission-board": {
       "id": "mission-board",
@@ -14,7 +14,7 @@
         0,
         -1
       ],
-      "text": "MISSION 003: Audit ten monsters with FORM inspect, measure, material budget and fine contact probes. Found disconnected shells; corrected Mire Mouth eyes and measured again. Other findings in visit-003.json. Direct view rejected by room read-only allowlist. Remaining repairs and aesthetic review pending.",
+      "text": "MISSION 004: Needle Hare expression study. Repositioned eyes, narrowed and tilted them inward, changed blue to amber. Measured contact and visibility before and after. Artistic intent: predatory focus; actual aesthetic judgment remains unverified. See visit-004.",
       "programs": {},
       "model": {
         "version": "FORM/1",
@@ -729,9 +729,84 @@
             },
             "ok": true,
             "revision": 1
+          },
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "move",
+                  "id": "eye0",
+                  "delta": [
+                    0,
+                    0,
+                    -0.065
+                  ]
+                },
+                {
+                  "op": "move",
+                  "id": "eye1",
+                  "delta": [
+                    0,
+                    0,
+                    -0.065
+                  ]
+                },
+                {
+                  "op": "scale",
+                  "id": "eye0",
+                  "factors": [
+                    1.3,
+                    0.65,
+                    1
+                  ]
+                },
+                {
+                  "op": "scale",
+                  "id": "eye1",
+                  "factors": [
+                    1.3,
+                    0.65,
+                    1
+                  ]
+                },
+                {
+                  "op": "rotate",
+                  "id": "eye0",
+                  "axis": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "degrees": -22
+                },
+                {
+                  "op": "rotate",
+                  "id": "eye1",
+                  "axis": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "degrees": 22
+                },
+                {
+                  "op": "paint",
+                  "id": "eye0",
+                  "material": "scarf"
+                },
+                {
+                  "op": "paint",
+                  "id": "eye1",
+                  "material": "scarf"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 2
           }
         ],
-        "revision": 1
+        "revision": 2
       }
     },
     "lantern-moth": {
@@ -4873,6 +4948,109 @@
       "request": {
         "op": "leave",
         "revision": 31
+      }
+    },
+    {
+      "revision": 33,
+      "actor": "chatgpt",
+      "request": {
+        "op": "enter",
+        "revision": 32
+      }
+    },
+    {
+      "revision": 34,
+      "actor": "chatgpt",
+      "request": {
+        "op": "model_edit",
+        "id": "needle-hare",
+        "commands": [
+          {
+            "op": "move",
+            "id": "eye0",
+            "delta": [
+              0,
+              0,
+              -0.065
+            ]
+          },
+          {
+            "op": "move",
+            "id": "eye1",
+            "delta": [
+              0,
+              0,
+              -0.065
+            ]
+          },
+          {
+            "op": "scale",
+            "id": "eye0",
+            "factors": [
+              1.3,
+              0.65,
+              1
+            ]
+          },
+          {
+            "op": "scale",
+            "id": "eye1",
+            "factors": [
+              1.3,
+              0.65,
+              1
+            ]
+          },
+          {
+            "op": "rotate",
+            "id": "eye0",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": -22
+          },
+          {
+            "op": "rotate",
+            "id": "eye1",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 22
+          },
+          {
+            "op": "paint",
+            "id": "eye0",
+            "material": "scarf"
+          },
+          {
+            "op": "paint",
+            "id": "eye1",
+            "material": "scarf"
+          }
+        ],
+        "revision": 33
+      }
+    },
+    {
+      "revision": 35,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "mission-board",
+        "text": "MISSION 004: Needle Hare expression study. Repositioned eyes, narrowed and tilted them inward, changed blue to amber. Measured contact and visibility before and after. Artistic intent: predatory focus; actual aesthetic judgment remains unverified. See visit-004.",
+        "revision": 34
+      }
+    },
+    {
+      "revision": 36,
+      "actor": "chatgpt",
+      "request": {
+        "op": "leave",
+        "revision": 35
       }
     }
   ]
