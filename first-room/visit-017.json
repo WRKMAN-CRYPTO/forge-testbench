@@ -1,0 +1,260 @@
+{
+  "visit": 17,
+  "start_revision": 69,
+  "end_revision": 71,
+  "actions": [
+    {
+      "request": {
+        "op": "enter",
+        "revision": 69
+      },
+      "ok": true,
+      "result": null,
+      "revision": 70
+    },
+    {
+      "request": {
+        "op": "look"
+      },
+      "ok": true,
+      "result": {
+        "revision": 70,
+        "active": "chatgpt",
+        "visits": 17,
+        "objects": [
+          {
+            "id": "cabinet",
+            "label": "A small cabinet",
+            "parent": null,
+            "position": [
+              1,
+              0.4,
+              0
+            ],
+            "bounds_m": [
+              [
+                0.6749999999999999,
+                1.325
+              ],
+              [
+                0,
+                0.8
+              ],
+              [
+                -0.22500000000000003,
+                0.30000000000000004
+              ]
+            ],
+            "text_length": 0,
+            "programs": [
+              "store",
+              "retrieve"
+            ],
+            "children": [
+              "note"
+            ]
+          },
+          {
+            "id": "fixture",
+            "label": "Two blocks and a gap",
+            "parent": null,
+            "position": [
+              -1,
+              0.2,
+              -1
+            ],
+            "bounds_m": [
+              [
+                -1.425,
+                -0.575
+              ],
+              [
+                0,
+                0.4
+              ],
+              [
+                -1.2,
+                -0.8
+              ]
+            ],
+            "text_length": 0,
+            "programs": [],
+            "children": []
+          },
+          {
+            "id": "lamploper",
+            "label": "Lamploper",
+            "parent": null,
+            "position": [
+              0.79,
+              0,
+              -2
+            ],
+            "bounds_m": [
+              [
+                0.54,
+                1.04
+              ],
+              [
+                0,
+                1.1025
+              ],
+              [
+                -2.215,
+                -1.785
+              ]
+            ],
+            "text_length": 167,
+            "programs": [
+              "visit"
+            ],
+            "children": []
+          },
+          {
+            "id": "nowhere",
+            "label": "A door to nowhere",
+            "parent": null,
+            "position": [
+              0,
+              0,
+              -2
+            ],
+            "bounds_m": [
+              [
+                -0.42000000000000004,
+                0.42
+              ],
+              [
+                0,
+                1.4849999999999999
+              ],
+              [
+                -2.165,
+                -1.6
+              ]
+            ],
+            "text_length": 56,
+            "programs": [],
+            "children": []
+          },
+          {
+            "id": "rabbit-hole",
+            "label": "The Rabbit Hole",
+            "parent": null,
+            "position": [
+              -2.2,
+              0,
+              0.65
+            ],
+            "bounds_m": [
+              [
+                -2.68,
+                -1.7200000000000002
+              ],
+              [
+                0,
+                0.3025
+              ],
+              [
+                0.17499999999999993,
+                1.125
+              ]
+            ],
+            "text_length": 576,
+            "programs": [
+              "deposit",
+              "draw"
+            ],
+            "children": []
+          },
+          {
+            "id": "rabbit-mouth",
+            "label": "A place for whatever emerges",
+            "parent": null,
+            "position": [
+              -2.2,
+              0,
+              1.36
+            ],
+            "bounds_m": [
+              [
+                -2.475,
+                -1.9250000000000003
+              ],
+              [
+                0,
+                0.095
+              ],
+              [
+                1.1725,
+                1.5475
+              ]
+            ],
+            "text_length": 141,
+            "programs": [
+              "release"
+            ],
+            "children": [
+              "ticket-16b792d3375469caaa4c763c"
+            ]
+          },
+          {
+            "id": "comma",
+            "label": "A comma",
+            "parent": null,
+            "position": [
+              0,
+              0,
+              -1.25
+            ],
+            "bounds_m": [
+              [
+                -0.045000000000000005,
+                0.045
+              ],
+              [
+                0,
+                0.135
+              ],
+              [
+                -1.295,
+                -1.205
+              ]
+            ],
+            "text_length": 50,
+            "programs": [],
+            "children": []
+          }
+        ]
+      },
+      "revision": 70
+    },
+    {
+      "request": {
+        "op": "read",
+        "id": "lamploper"
+      },
+      "ok": true,
+      "result": "A small light with long legs. It goes where it is invited, stands beside things, and reads what they have to say. It casts no simulated light. No one needs to call it.",
+      "revision": 70
+    },
+    {
+      "request": {
+        "op": "read",
+        "id": "comma"
+      },
+      "ok": true,
+      "result": "Not an ending, just a little space between visits.",
+      "revision": 70
+    },
+    {
+      "request": {
+        "op": "leave",
+        "revision": 70
+      },
+      "ok": true,
+      "result": null,
+      "revision": 71
+    }
+  ]
+}
