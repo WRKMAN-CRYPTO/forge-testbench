@@ -1,9 +1,9 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 28,
+  "revision": 32,
   "active": null,
-  "visits": 2,
+  "visits": 3,
   "objects": {
     "mission-board": {
       "id": "mission-board",
@@ -14,7 +14,7 @@
         0,
         -1
       ],
-      "text": "MISSION 002: Ten monsters constructed and inspected. Combat concepts recorded. Geometry replay and persistence checked by host; visual review and RPG implementation/balance pending.",
+      "text": "MISSION 003: Audit ten monsters with FORM inspect, measure, material budget and fine contact probes. Found disconnected shells; corrected Mire Mouth eyes and measured again. Other findings in visit-003.json. Direct view rejected by room read-only allowlist. Remaining repairs and aesthetic review pending.",
       "programs": {},
       "model": {
         "version": "FORM/1",
@@ -147,9 +147,36 @@
             },
             "ok": true,
             "revision": 1
+          },
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "move",
+                  "id": "eye0",
+                  "delta": [
+                    0,
+                    0,
+                    -0.015
+                  ]
+                },
+                {
+                  "op": "move",
+                  "id": "eye1",
+                  "delta": [
+                    0,
+                    0,
+                    -0.015
+                  ]
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 2
           }
         ],
-        "revision": 1
+        "revision": 2
       }
     },
     "bell-wraith": {
@@ -4791,6 +4818,61 @@
       "request": {
         "op": "leave",
         "revision": 27
+      }
+    },
+    {
+      "revision": 29,
+      "actor": "chatgpt",
+      "request": {
+        "op": "enter",
+        "revision": 28
+      }
+    },
+    {
+      "revision": 30,
+      "actor": "chatgpt",
+      "request": {
+        "op": "model_edit",
+        "id": "mire-mouth",
+        "commands": [
+          {
+            "op": "move",
+            "id": "eye0",
+            "delta": [
+              0,
+              0,
+              -0.015
+            ]
+          },
+          {
+            "op": "move",
+            "id": "eye1",
+            "delta": [
+              0,
+              0,
+              -0.015
+            ]
+          }
+        ],
+        "revision": 29
+      }
+    },
+    {
+      "revision": 31,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "mission-board",
+        "text": "MISSION 003: Audit ten monsters with FORM inspect, measure, material budget and fine contact probes. Found disconnected shells; corrected Mire Mouth eyes and measured again. Other findings in visit-003.json. Direct view rejected by room read-only allowlist. Remaining repairs and aesthetic review pending.",
+        "revision": 30
+      }
+    },
+    {
+      "revision": 32,
+      "actor": "chatgpt",
+      "request": {
+        "op": "leave",
+        "revision": 31
       }
     }
   ]
