@@ -1,0 +1,93 @@
+{
+  "mission": "Establish the Work Room",
+  "requests": [
+    {
+      "request": {
+        "op": "enter",
+        "revision": 0
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "create",
+        "id": "mission-board",
+        "label": "Mission board",
+        "commands": [
+          {
+            "op": "box",
+            "id": "board",
+            "size": [
+              0.6,
+              0.4,
+              0.03
+            ],
+            "center": [
+              0,
+              0.2,
+              0
+            ],
+            "material": "white"
+          }
+        ],
+        "position": [
+          0,
+          0,
+          -1
+        ],
+        "revision": 1
+      },
+      "ok": true,
+      "result": {
+        "id": "mission-board",
+        "label": "Mission board",
+        "parent": null,
+        "position": [
+          0,
+          0,
+          -1
+        ],
+        "bounds_m": [
+          [
+            -0.30000000000000004,
+            0.3
+          ],
+          [
+            0,
+            0.4
+          ],
+          [
+            -1.015,
+            -0.985
+          ]
+        ],
+        "text_length": 0,
+        "programs": [],
+        "children": []
+      }
+    },
+    {
+      "request": {
+        "op": "write",
+        "id": "mission-board",
+        "text": "MISSION 001: Establish the Work Room.\nAcceptance: independent empty origin, unchanged engines, persistent mission board, exact replay and saved checkpoint verification.\nStatus: room-side construction complete; host verification recorded in visit journal after departure.",
+        "revision": 2
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "leave",
+        "revision": 3
+      },
+      "ok": true,
+      "result": null
+    }
+  ],
+  "initial_revision": 0,
+  "final_revision": 4,
+  "replay_verified": true,
+  "departed": true
+}
