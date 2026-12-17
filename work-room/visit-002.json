@@ -1,0 +1,3654 @@
+{
+  "mission": "Ten monsters",
+  "initial_revision": 4,
+  "final_revision": 28,
+  "requests": [
+    {
+      "request": {
+        "op": "enter",
+        "revision": 4
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "write",
+        "id": "mission-board",
+        "text": "MISSION 002: Ten distinct turn-based RPG monsters. Acceptance: ten named FORM models, distinct geometry and combat concepts, successful model inspection and exact replay. Gameplay balance and visual review remain future work.",
+        "revision": 5
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "create",
+        "id": "mire-mouth",
+        "label": "Mire Mouth",
+        "commands": [
+          {
+            "op": "loft",
+            "id": "body",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0.65,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.43,
+                0.43
+              ],
+              [
+                0.5,
+                0.53,
+                0.53
+              ],
+              [
+                1,
+                0.04,
+                0.04
+              ]
+            ],
+            "material": "coatLight"
+          },
+          {
+            "op": "box",
+            "id": "mouth",
+            "center": [
+              0,
+              0.25,
+              0.48
+            ],
+            "size": [
+              0.48,
+              0.14,
+              0.08
+            ],
+            "material": "ink"
+          },
+          {
+            "op": "box",
+            "id": "eye0",
+            "center": [
+              -0.13,
+              0.43,
+              0.43
+            ],
+            "size": [
+              0.08,
+              0.08,
+              0.05
+            ],
+            "material": "eye"
+          },
+          {
+            "op": "box",
+            "id": "eye1",
+            "center": [
+              0.13,
+              0.43,
+              0.43
+            ],
+            "size": [
+              0.08,
+              0.08,
+              0.05
+            ],
+            "material": "eye"
+          }
+        ],
+        "position": [
+          -4,
+          0,
+          2
+        ],
+        "revision": 6
+      },
+      "ok": true,
+      "result": {
+        "id": "mire-mouth",
+        "label": "Mire Mouth",
+        "parent": null,
+        "position": [
+          -4,
+          0,
+          2
+        ],
+        "bounds_m": [
+          [
+            -4.489656152230982,
+            -3.510343847769018
+          ],
+          [
+            0,
+            0.65
+          ],
+          [
+            1.510343847769018,
+            2.52
+          ]
+        ],
+        "text_length": 0,
+        "programs": [],
+        "children": []
+      }
+    },
+    {
+      "request": {
+        "op": "write",
+        "id": "mire-mouth",
+        "text": "Slime ambusher. Splits into two weaker bodies at half HP once; fire prevents split.",
+        "revision": 7
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "model_query",
+        "id": "mire-mouth",
+        "query": {
+          "op": "inspect"
+        }
+      },
+      "ok": true,
+      "result": {
+        "revision": 1,
+        "triangles": 80,
+        "triangle_limit": 1000,
+        "vertices": 48,
+        "parts": 4,
+        "materials": [
+          "coatLight",
+          "ink",
+          "eye"
+        ],
+        "material_limit": 16,
+        "material_count": 3,
+        "materials_remaining": 13,
+        "material_at_limit": false,
+        "edge_errors": 0,
+        "orientation_errors": 0,
+        "degenerate_triangles": 0,
+        "summed_signed_volume_m3": 0.31163226487403417,
+        "mirror_mean_vertex_error_m": 7.588107106685822e-17,
+        "bounds_m": [
+          [
+            -0.4896561522309821,
+            0.489656152230982
+          ],
+          [
+            0,
+            0.65
+          ],
+          [
+            -0.4896561522309819,
+            0.52
+          ]
+        ],
+        "objects": [
+          {
+            "id": "body",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "mouth",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "eye0",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "eye1",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          }
+        ],
+        "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+      }
+    },
+    {
+      "request": {
+        "op": "create",
+        "id": "bell-wraith",
+        "label": "Bell Wraith",
+        "commands": [
+          {
+            "op": "loft",
+            "id": "bell",
+            "from": [
+              0,
+              0.3,
+              0
+            ],
+            "to": [
+              0,
+              1.15,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.55,
+                0.55
+              ],
+              [
+                0.5,
+                0.32,
+                0.32
+              ],
+              [
+                1,
+                0.09,
+                0.09
+              ]
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "clapper",
+            "from": [
+              0,
+              0.15,
+              0
+            ],
+            "to": [
+              0,
+              0.55,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.09,
+                0.09
+              ],
+              [
+                0.5,
+                0.12,
+                0.12
+              ],
+              [
+                1,
+                0.04,
+                0.04
+              ]
+            ],
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "ribbon0",
+            "from": [
+              -0.2,
+              0.7,
+              0
+            ],
+            "to": [
+              -0.65,
+              0.1,
+              0.1
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.09,
+                0.09
+              ],
+              [
+                0.5,
+                0.07,
+                0.07
+              ],
+              [
+                1,
+                0.005,
+                0.005
+              ]
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "loft",
+            "id": "ribbon1",
+            "from": [
+              0.2,
+              0.7,
+              0
+            ],
+            "to": [
+              0.65,
+              0.1,
+              0.1
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.09,
+                0.09
+              ],
+              [
+                0.5,
+                0.07,
+                0.07
+              ],
+              [
+                1,
+                0.005,
+                0.005
+              ]
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "eye0",
+            "center": [
+              -0.13,
+              0.8,
+              0.29
+            ],
+            "size": [
+              0.08,
+              0.08,
+              0.05
+            ],
+            "material": "eye"
+          },
+          {
+            "op": "box",
+            "id": "eye1",
+            "center": [
+              0.13,
+              0.8,
+              0.29
+            ],
+            "size": [
+              0.08,
+              0.08,
+              0.05
+            ],
+            "material": "eye"
+          }
+        ],
+        "position": [
+          -2,
+          0,
+          2
+        ],
+        "revision": 8
+      },
+      "ok": true,
+      "result": {
+        "id": "bell-wraith",
+        "label": "Bell Wraith",
+        "parent": null,
+        "position": [
+          -2,
+          0,
+          2
+        ],
+        "bounds_m": [
+          [
+            -2.653847248728161,
+            -1.346152751271839
+          ],
+          [
+            0.09702605393831183,
+            1.15
+          ],
+          [
+            1.4918662571187924,
+            2.5081337428812076
+          ]
+        ],
+        "text_length": 0,
+        "programs": [],
+        "children": []
+      }
+    },
+    {
+      "request": {
+        "op": "write",
+        "id": "bell-wraith",
+        "text": "Caster. Rings a warning bell; next turn deals party-wide magic. Interrupt or guard.",
+        "revision": 9
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "model_query",
+        "id": "bell-wraith",
+        "query": {
+          "op": "inspect"
+        }
+      },
+      "ok": true,
+      "result": {
+        "revision": 1,
+        "triangles": 200,
+        "triangle_limit": 1000,
+        "vertices": 112,
+        "parts": 6,
+        "materials": [
+          "metal",
+          "scarf",
+          "coatDark",
+          "eye"
+        ],
+        "material_limit": 16,
+        "material_count": 4,
+        "materials_remaining": 12,
+        "material_at_limit": false,
+        "edge_errors": 0,
+        "orientation_errors": 0,
+        "degenerate_triangles": 0,
+        "summed_signed_volume_m3": 0.31695183154883866,
+        "mirror_mean_vertex_error_m": 4.159786527191901e-17,
+        "bounds_m": [
+          [
+            -0.6538472487281609,
+            0.6538472487281609
+          ],
+          [
+            0.09702605393831183,
+            1.15
+          ],
+          [
+            -0.5081337428812077,
+            0.5081337428812077
+          ]
+        ],
+        "objects": [
+          {
+            "id": "bell",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "clapper",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "ribbon0",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "ribbon1",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "eye0",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "eye1",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          }
+        ],
+        "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+      }
+    },
+    {
+      "request": {
+        "op": "create",
+        "id": "cairnback",
+        "label": "Cairnback",
+        "commands": [
+          {
+            "op": "box",
+            "id": "torso",
+            "center": [
+              0,
+              0.65,
+              0
+            ],
+            "size": [
+              0.65,
+              0.65,
+              0.5
+            ],
+            "material": "pants"
+          },
+          {
+            "op": "box",
+            "id": "head",
+            "center": [
+              0,
+              1.12,
+              0.12
+            ],
+            "size": [
+              0.32,
+              0.3,
+              0.32
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "arm0",
+            "center": [
+              -0.48,
+              0.65,
+              0
+            ],
+            "size": [
+              0.3,
+              0.62,
+              0.36
+            ],
+            "material": "pants"
+          },
+          {
+            "op": "box",
+            "id": "leg0",
+            "center": [
+              -0.2,
+              0.19,
+              0
+            ],
+            "size": [
+              0.27,
+              0.38,
+              0.32
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "box",
+            "id": "arm1",
+            "center": [
+              0.48,
+              0.65,
+              0
+            ],
+            "size": [
+              0.3,
+              0.62,
+              0.36
+            ],
+            "material": "pants"
+          },
+          {
+            "op": "box",
+            "id": "leg1",
+            "center": [
+              0.2,
+              0.19,
+              0
+            ],
+            "size": [
+              0.27,
+              0.38,
+              0.32
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "box",
+            "id": "eye0",
+            "center": [
+              -0.08,
+              1.15,
+              0.3
+            ],
+            "size": [
+              0.08,
+              0.08,
+              0.05
+            ],
+            "material": "eye"
+          },
+          {
+            "op": "box",
+            "id": "eye1",
+            "center": [
+              0.08,
+              1.15,
+              0.3
+            ],
+            "size": [
+              0.08,
+              0.08,
+              0.05
+            ],
+            "material": "eye"
+          }
+        ],
+        "position": [
+          0,
+          0,
+          2
+        ],
+        "revision": 10
+      },
+      "ok": true,
+      "result": {
+        "id": "cairnback",
+        "label": "Cairnback",
+        "parent": null,
+        "position": [
+          0,
+          0,
+          2
+        ],
+        "bounds_m": [
+          [
+            -0.63,
+            0.63
+          ],
+          [
+            0,
+            1.27
+          ],
+          [
+            1.75,
+            2.325
+          ]
+        ],
+        "text_length": 0,
+        "programs": [],
+        "children": []
+      }
+    },
+    {
+      "request": {
+        "op": "write",
+        "id": "cairnback",
+        "text": "Armored tank. Guards allies; exposed after a heavy slam.",
+        "revision": 11
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "model_query",
+        "id": "cairnback",
+        "query": {
+          "op": "inspect"
+        }
+      },
+      "ok": true,
+      "result": {
+        "revision": 1,
+        "triangles": 96,
+        "triangle_limit": 1000,
+        "vertices": 64,
+        "parts": 8,
+        "materials": [
+          "pants",
+          "metal",
+          "boot",
+          "eye"
+        ],
+        "material_limit": 16,
+        "material_count": 4,
+        "materials_remaining": 12,
+        "material_at_limit": false,
+        "edge_errors": 0,
+        "orientation_errors": 0,
+        "degenerate_triangles": 0,
+        "summed_signed_volume_m3": 0.44219399999999986,
+        "mirror_mean_vertex_error_m": 7.704351603231817e-17,
+        "bounds_m": [
+          [
+            -0.63,
+            0.63
+          ],
+          [
+            0,
+            1.27
+          ],
+          [
+            -0.25000000000000006,
+            0.325
+          ]
+        ],
+        "objects": [
+          {
+            "id": "torso",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "head",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "arm0",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "leg0",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "arm1",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "leg1",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "eye0",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "eye1",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          }
+        ],
+        "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+      }
+    },
+    {
+      "request": {
+        "op": "create",
+        "id": "needle-hare",
+        "label": "Needle Hare",
+        "commands": [
+          {
+            "op": "loft",
+            "id": "body",
+            "from": [
+              0,
+              0.15,
+              -0.3
+            ],
+            "to": [
+              0,
+              0.55,
+              0.2
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.12,
+                0.12
+              ],
+              [
+                0.5,
+                0.29,
+                0.29
+              ],
+              [
+                1,
+                0.12,
+                0.12
+              ]
+            ],
+            "material": "hairLight"
+          },
+          {
+            "op": "loft",
+            "id": "head",
+            "from": [
+              0,
+              0.42,
+              0.18
+            ],
+            "to": [
+              0,
+              0.76,
+              0.35
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.12,
+                0.12
+              ],
+              [
+                0.5,
+                0.2,
+                0.2
+              ],
+              [
+                1,
+                0.08,
+                0.08
+              ]
+            ],
+            "material": "hair"
+          },
+          {
+            "op": "loft",
+            "id": "ear0",
+            "from": [
+              -0.1,
+              0.68,
+              0.3
+            ],
+            "to": [
+              -0.24,
+              1.35,
+              0.1
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.1,
+                0.1
+              ],
+              [
+                0.5,
+                0.07,
+                0.07
+              ],
+              [
+                1,
+                0.005,
+                0.005
+              ]
+            ],
+            "material": "hairLight"
+          },
+          {
+            "op": "box",
+            "id": "foot0",
+            "center": [
+              -0.2,
+              0.12,
+              0.12
+            ],
+            "size": [
+              0.18,
+              0.2,
+              0.45
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "loft",
+            "id": "ear1",
+            "from": [
+              0.1,
+              0.68,
+              0.3
+            ],
+            "to": [
+              0.24,
+              1.35,
+              0.1
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.1,
+                0.1
+              ],
+              [
+                0.5,
+                0.07,
+                0.07
+              ],
+              [
+                1,
+                0.005,
+                0.005
+              ]
+            ],
+            "material": "hairLight"
+          },
+          {
+            "op": "box",
+            "id": "foot1",
+            "center": [
+              0.2,
+              0.12,
+              0.12
+            ],
+            "size": [
+              0.18,
+              0.2,
+              0.45
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "box",
+            "id": "eye0",
+            "center": [
+              -0.09,
+              0.64,
+              0.5
+            ],
+            "size": [
+              0.08,
+              0.08,
+              0.05
+            ],
+            "material": "eye"
+          },
+          {
+            "op": "box",
+            "id": "eye1",
+            "center": [
+              0.09,
+              0.64,
+              0.5
+            ],
+            "size": [
+              0.08,
+              0.08,
+              0.05
+            ],
+            "material": "eye"
+          }
+        ],
+        "position": [
+          2,
+          0,
+          2
+        ],
+        "revision": 12
+      },
+      "ok": true,
+      "result": {
+        "id": "needle-hare",
+        "label": "Needle Hare",
+        "parent": null,
+        "position": [
+          2,
+          0,
+          2
+        ],
+        "bounds_m": [
+          [
+            1.71,
+            2.29
+          ],
+          [
+            0.01999999999999999,
+            1.3516595720292963
+          ],
+          [
+            1.6307428437803964,
+            2.525
+          ]
+        ],
+        "text_length": 0,
+        "programs": [],
+        "children": []
+      }
+    },
+    {
+      "request": {
+        "op": "write",
+        "id": "needle-hare",
+        "text": "Fast skirmisher. Marks a target then lunges; slow effects disrupt its combo.",
+        "revision": 13
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "model_query",
+        "id": "needle-hare",
+        "query": {
+          "op": "inspect"
+        }
+      },
+      "ok": true,
+      "result": {
+        "revision": 1,
+        "triangles": 224,
+        "triangle_limit": 1000,
+        "vertices": 128,
+        "parts": 8,
+        "materials": [
+          "hairLight",
+          "hair",
+          "boot",
+          "eye"
+        ],
+        "material_limit": 16,
+        "material_count": 4,
+        "materials_remaining": 12,
+        "material_at_limit": false,
+        "edge_errors": 0,
+        "orientation_errors": 0,
+        "degenerate_triangles": 0,
+        "summed_signed_volume_m3": 0.15701295799213175,
+        "mirror_mean_vertex_error_m": 3.777251338354737e-17,
+        "bounds_m": [
+          [
+            -0.29000000000000004,
+            0.29000000000000004
+          ],
+          [
+            0.01999999999999999,
+            1.3516595720292963
+          ],
+          [
+            -0.3692571562196037,
+            0.525
+          ]
+        ],
+        "objects": [
+          {
+            "id": "body",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "head",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "ear0",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "foot0",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "ear1",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "foot1",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "eye0",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "eye1",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          }
+        ],
+        "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+      }
+    },
+    {
+      "request": {
+        "op": "create",
+        "id": "lantern-moth",
+        "label": "Lantern Moth",
+        "commands": [
+          {
+            "op": "loft",
+            "id": "body",
+            "from": [
+              0,
+              0.15,
+              0
+            ],
+            "to": [
+              0,
+              0.9,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.08,
+                0.08
+              ],
+              [
+                0.5,
+                0.18,
+                0.18
+              ],
+              [
+                1,
+                0.09,
+                0.09
+              ]
+            ],
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "wing0",
+            "from": [
+              -0.1,
+              0.5,
+              0
+            ],
+            "to": [
+              -0.85,
+              0.95,
+              0
+            ],
+            "sides": 6,
+            "rings": [
+              [
+                0,
+                0.08,
+                0.08
+              ],
+              [
+                0.5,
+                0.37,
+                0.37
+              ],
+              [
+                1,
+                0.015,
+                0.015
+              ]
+            ],
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "lower0",
+            "from": [
+              -0.1,
+              0.45,
+              0
+            ],
+            "to": [
+              -0.65,
+              0.12,
+              0
+            ],
+            "sides": 6,
+            "rings": [
+              [
+                0,
+                0.08,
+                0.08
+              ],
+              [
+                0.5,
+                0.24,
+                0.24
+              ],
+              [
+                1,
+                0.01,
+                0.01
+              ]
+            ],
+            "material": "coat"
+          },
+          {
+            "op": "loft",
+            "id": "antenna0",
+            "from": [
+              -0.07,
+              0.85,
+              0
+            ],
+            "to": [
+              -0.25,
+              1.18,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.025,
+                0.025
+              ],
+              [
+                0.5,
+                0.025,
+                0.025
+              ],
+              [
+                1,
+                0.005,
+                0.005
+              ]
+            ],
+            "material": "ink"
+          },
+          {
+            "op": "loft",
+            "id": "wing1",
+            "from": [
+              0.1,
+              0.5,
+              0
+            ],
+            "to": [
+              0.85,
+              0.95,
+              0
+            ],
+            "sides": 6,
+            "rings": [
+              [
+                0,
+                0.08,
+                0.08
+              ],
+              [
+                0.5,
+                0.37,
+                0.37
+              ],
+              [
+                1,
+                0.015,
+                0.015
+              ]
+            ],
+            "material": "coatLight"
+          },
+          {
+            "op": "loft",
+            "id": "lower1",
+            "from": [
+              0.1,
+              0.45,
+              0
+            ],
+            "to": [
+              0.65,
+              0.12,
+              0
+            ],
+            "sides": 6,
+            "rings": [
+              [
+                0,
+                0.08,
+                0.08
+              ],
+              [
+                0.5,
+                0.24,
+                0.24
+              ],
+              [
+                1,
+                0.01,
+                0.01
+              ]
+            ],
+            "material": "coat"
+          },
+          {
+            "op": "loft",
+            "id": "antenna1",
+            "from": [
+              0.07,
+              0.85,
+              0
+            ],
+            "to": [
+              0.25,
+              1.18,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.025,
+                0.025
+              ],
+              [
+                0.5,
+                0.025,
+                0.025
+              ],
+              [
+                1,
+                0.005,
+                0.005
+              ]
+            ],
+            "material": "ink"
+          }
+        ],
+        "position": [
+          4,
+          0,
+          2
+        ],
+        "revision": 14
+      },
+      "ok": true,
+      "result": {
+        "id": "lantern-moth",
+        "label": "Lantern Moth",
+        "parent": null,
+        "position": [
+          4,
+          0,
+          2
+        ],
+        "bounds_m": [
+          [
+            3.1433165040849076,
+            4.856683495915092
+          ],
+          [
+            0.1067734422641986,
+            1.182212008413176
+          ],
+          [
+            1.63,
+            2.37
+          ]
+        ],
+        "text_length": 0,
+        "programs": [],
+        "children": []
+      }
+    },
+    {
+      "request": {
+        "op": "write",
+        "id": "lantern-moth",
+        "text": "Support. Shields an ally with dust; wings fold after taking lightning damage.",
+        "revision": 15
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "model_query",
+        "id": "lantern-moth",
+        "query": {
+          "op": "inspect"
+        }
+      },
+      "ok": true,
+      "result": {
+        "revision": 1,
+        "triangles": 260,
+        "triangle_limit": 1000,
+        "vertices": 144,
+        "parts": 7,
+        "materials": [
+          "scarf",
+          "coatLight",
+          "coat",
+          "ink"
+        ],
+        "material_limit": 16,
+        "material_count": 4,
+        "materials_remaining": 12,
+        "material_at_limit": false,
+        "edge_errors": 0,
+        "orientation_errors": 0,
+        "degenerate_triangles": 0,
+        "summed_signed_volume_m3": 0.3584302735099464,
+        "mirror_mean_vertex_error_m": 2.7686389897491808e-17,
+        "bounds_m": [
+          [
+            -0.8566834959150925,
+            0.8566834959150925
+          ],
+          [
+            0.1067734422641986,
+            1.182212008413176
+          ],
+          [
+            -0.37000000000000016,
+            0.37000000000000016
+          ]
+        ],
+        "objects": [
+          {
+            "id": "body",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "wing0",
+            "vertices": 18,
+            "faces": 14,
+            "triangles": 32
+          },
+          {
+            "id": "lower0",
+            "vertices": 18,
+            "faces": 14,
+            "triangles": 32
+          },
+          {
+            "id": "antenna0",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "wing1",
+            "vertices": 18,
+            "faces": 14,
+            "triangles": 32
+          },
+          {
+            "id": "lower1",
+            "vertices": 18,
+            "faces": 14,
+            "triangles": 32
+          },
+          {
+            "id": "antenna1",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          }
+        ],
+        "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+      }
+    },
+    {
+      "request": {
+        "op": "create",
+        "id": "jaw-root",
+        "label": "Jaw Root",
+        "commands": [
+          {
+            "op": "loft",
+            "id": "stem",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0.85,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.3,
+                0.3
+              ],
+              [
+                0.5,
+                0.12,
+                0.12
+              ],
+              [
+                1,
+                0.2,
+                0.2
+              ]
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "loft",
+            "id": "jaw0",
+            "from": [
+              -0.1,
+              0.65,
+              0
+            ],
+            "to": [
+              -0.38,
+              1.12,
+              0.18
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.14,
+                0.14
+              ],
+              [
+                0.5,
+                0.23,
+                0.23
+              ],
+              [
+                1,
+                0.04,
+                0.04
+              ]
+            ],
+            "material": "coat"
+          },
+          {
+            "op": "loft",
+            "id": "root0",
+            "from": [
+              0,
+              0.15,
+              0
+            ],
+            "to": [
+              -0.65,
+              0.03,
+              0.2
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.14,
+                0.14
+              ],
+              [
+                0.5,
+                0.08,
+                0.08
+              ],
+              [
+                1,
+                0.01,
+                0.01
+              ]
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "loft",
+            "id": "fang0",
+            "from": [
+              -0.22,
+              0.94,
+              0.32
+            ],
+            "to": [
+              -0.1,
+              0.75,
+              0.38
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.05,
+                0.05
+              ],
+              [
+                0.5,
+                0.035,
+                0.035
+              ],
+              [
+                1,
+                0.005,
+                0.005
+              ]
+            ],
+            "material": "white"
+          },
+          {
+            "op": "loft",
+            "id": "jaw1",
+            "from": [
+              0.1,
+              0.65,
+              0
+            ],
+            "to": [
+              0.38,
+              1.12,
+              0.18
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.14,
+                0.14
+              ],
+              [
+                0.5,
+                0.23,
+                0.23
+              ],
+              [
+                1,
+                0.04,
+                0.04
+              ]
+            ],
+            "material": "coat"
+          },
+          {
+            "op": "loft",
+            "id": "root1",
+            "from": [
+              0,
+              0.15,
+              0
+            ],
+            "to": [
+              0.65,
+              0.03,
+              0.2
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.14,
+                0.14
+              ],
+              [
+                0.5,
+                0.08,
+                0.08
+              ],
+              [
+                1,
+                0.01,
+                0.01
+              ]
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "loft",
+            "id": "fang1",
+            "from": [
+              0.22,
+              0.94,
+              0.32
+            ],
+            "to": [
+              0.1,
+              0.75,
+              0.38
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.05,
+                0.05
+              ],
+              [
+                0.5,
+                0.035,
+                0.035
+              ],
+              [
+                1,
+                0.005,
+                0.005
+              ]
+            ],
+            "material": "white"
+          }
+        ],
+        "position": [
+          -4,
+          0,
+          4
+        ],
+        "revision": 16
+      },
+      "ok": true,
+      "result": {
+        "id": "jaw-root",
+        "label": "Jaw Root",
+        "parent": null,
+        "position": [
+          -4,
+          0,
+          4
+        ],
+        "bounds_m": [
+          [
+            -4.653325953059873,
+            -3.346674046940127
+          ],
+          [
+            0,
+            1.1430238728993243
+          ],
+          [
+            3.722836140246614,
+            4.384463056725497
+          ]
+        ],
+        "text_length": 0,
+        "programs": [],
+        "children": []
+      }
+    },
+    {
+      "request": {
+        "op": "write",
+        "id": "jaw-root",
+        "text": "Stationary controller. Roots one hero; cutting attacks break the root.",
+        "revision": 17
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "model_query",
+        "id": "jaw-root",
+        "query": {
+          "op": "inspect"
+        }
+      },
+      "ok": true,
+      "result": {
+        "revision": 1,
+        "triangles": 308,
+        "triangle_limit": 1000,
+        "vertices": 168,
+        "parts": 7,
+        "materials": [
+          "boot",
+          "coat",
+          "white"
+        ],
+        "material_limit": 16,
+        "material_count": 3,
+        "materials_remaining": 13,
+        "material_at_limit": false,
+        "edge_errors": 0,
+        "orientation_errors": 0,
+        "degenerate_triangles": 0,
+        "summed_signed_volume_m3": 0.20959868286972555,
+        "mirror_mean_vertex_error_m": 3.7992377357998165e-17,
+        "bounds_m": [
+          [
+            -0.6533259530598731,
+            0.6533259530598731
+          ],
+          [
+            0,
+            1.1430238728993243
+          ],
+          [
+            -0.277163859753386,
+            0.38446305672549763
+          ]
+        ],
+        "objects": [
+          {
+            "id": "stem",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "jaw0",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "root0",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "fang0",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "jaw1",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "root1",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "fang1",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          }
+        ],
+        "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+      }
+    },
+    {
+      "request": {
+        "op": "create",
+        "id": "mirror-crab",
+        "label": "Mirror Crab",
+        "commands": [
+          {
+            "op": "loft",
+            "id": "shell",
+            "from": [
+              0,
+              0.2,
+              0
+            ],
+            "to": [
+              0,
+              0.7,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.46,
+                0.46
+              ],
+              [
+                0.5,
+                0.54,
+                0.54
+              ],
+              [
+                1,
+                0.1,
+                0.1
+              ]
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "claw0",
+            "from": [
+              -0.35,
+              0.35,
+              0.1
+            ],
+            "to": [
+              -0.8,
+              0.55,
+              0.4
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.12,
+                0.12
+              ],
+              [
+                0.5,
+                0.22,
+                0.22
+              ],
+              [
+                1,
+                0.08,
+                0.08
+              ]
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "leg00",
+            "from": [
+              -0.3,
+              0.35,
+              -0.25
+            ],
+            "to": [
+              -0.65,
+              0.03,
+              -0.32
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.06,
+                0.06
+              ],
+              [
+                0.5,
+                0.07,
+                0.07
+              ],
+              [
+                1,
+                0.025,
+                0.025
+              ]
+            ],
+            "material": "pants"
+          },
+          {
+            "op": "loft",
+            "id": "leg01",
+            "from": [
+              -0.3,
+              0.35,
+              0
+            ],
+            "to": [
+              -0.65,
+              0.03,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.06,
+                0.06
+              ],
+              [
+                0.5,
+                0.07,
+                0.07
+              ],
+              [
+                1,
+                0.025,
+                0.025
+              ]
+            ],
+            "material": "pants"
+          },
+          {
+            "op": "loft",
+            "id": "leg02",
+            "from": [
+              -0.3,
+              0.35,
+              0.25
+            ],
+            "to": [
+              -0.65,
+              0.03,
+              0.32
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.06,
+                0.06
+              ],
+              [
+                0.5,
+                0.07,
+                0.07
+              ],
+              [
+                1,
+                0.025,
+                0.025
+              ]
+            ],
+            "material": "pants"
+          },
+          {
+            "op": "loft",
+            "id": "claw1",
+            "from": [
+              0.35,
+              0.35,
+              0.1
+            ],
+            "to": [
+              0.8,
+              0.55,
+              0.4
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.12,
+                0.12
+              ],
+              [
+                0.5,
+                0.22,
+                0.22
+              ],
+              [
+                1,
+                0.08,
+                0.08
+              ]
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "leg10",
+            "from": [
+              0.3,
+              0.35,
+              -0.25
+            ],
+            "to": [
+              0.65,
+              0.03,
+              -0.32
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.06,
+                0.06
+              ],
+              [
+                0.5,
+                0.07,
+                0.07
+              ],
+              [
+                1,
+                0.025,
+                0.025
+              ]
+            ],
+            "material": "pants"
+          },
+          {
+            "op": "loft",
+            "id": "leg11",
+            "from": [
+              0.3,
+              0.35,
+              0
+            ],
+            "to": [
+              0.65,
+              0.03,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.06,
+                0.06
+              ],
+              [
+                0.5,
+                0.07,
+                0.07
+              ],
+              [
+                1,
+                0.025,
+                0.025
+              ]
+            ],
+            "material": "pants"
+          },
+          {
+            "op": "loft",
+            "id": "leg12",
+            "from": [
+              0.3,
+              0.35,
+              0.25
+            ],
+            "to": [
+              0.65,
+              0.03,
+              0.32
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.06,
+                0.06
+              ],
+              [
+                0.5,
+                0.07,
+                0.07
+              ],
+              [
+                1,
+                0.025,
+                0.025
+              ]
+            ],
+            "material": "pants"
+          },
+          {
+            "op": "box",
+            "id": "eye0",
+            "center": [
+              -0.13,
+              0.39,
+              0.45
+            ],
+            "size": [
+              0.08,
+              0.08,
+              0.05
+            ],
+            "material": "eye"
+          },
+          {
+            "op": "box",
+            "id": "eye1",
+            "center": [
+              0.13,
+              0.39,
+              0.45
+            ],
+            "size": [
+              0.08,
+              0.08,
+              0.05
+            ],
+            "material": "eye"
+          }
+        ],
+        "position": [
+          -2,
+          0,
+          4
+        ],
+        "revision": 18
+      },
+      "ok": true,
+      "result": {
+        "id": "mirror-crab",
+        "label": "Mirror Crab",
+        "parent": null,
+        "position": [
+          -2,
+          0,
+          4
+        ],
+        "bounds_m": [
+          [
+            -2.8475726357312485,
+            -1.1524273642687515
+          ],
+          [
+            0.012011090928016235,
+            0.7
+          ],
+          [
+            3.501105052443905,
+            4.498894947556095
+          ]
+        ],
+        "text_length": 0,
+        "programs": [],
+        "children": []
+      }
+    },
+    {
+      "request": {
+        "op": "write",
+        "id": "mirror-crab",
+        "text": "Counterattacker. Reflects first spell each round while shell is raised; physical strikes lower it.",
+        "revision": 19
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "model_query",
+        "id": "mirror-crab",
+        "query": {
+          "op": "inspect"
+        }
+      },
+      "ok": true,
+      "result": {
+        "revision": 1,
+        "triangles": 420,
+        "triangle_limit": 1000,
+        "vertices": 232,
+        "parts": 11,
+        "materials": [
+          "metal",
+          "pants",
+          "eye"
+        ],
+        "material_limit": 16,
+        "material_count": 3,
+        "materials_remaining": 13,
+        "material_at_limit": false,
+        "edge_errors": 0,
+        "orientation_errors": 0,
+        "degenerate_triangles": 0,
+        "summed_signed_volume_m3": 0.376450273637945,
+        "mirror_mean_vertex_error_m": 3.866856376653587e-17,
+        "bounds_m": [
+          [
+            -0.8475726357312485,
+            0.8475726357312485
+          ],
+          [
+            0.012011090928016235,
+            0.7
+          ],
+          [
+            -0.4988949475560948,
+            0.49889494755609487
+          ]
+        ],
+        "objects": [
+          {
+            "id": "shell",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "claw0",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "leg00",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "leg01",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "leg02",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "claw1",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "leg10",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "leg11",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "leg12",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "eye0",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "eye1",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          }
+        ],
+        "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+      }
+    },
+    {
+      "request": {
+        "op": "create",
+        "id": "cinder-coil",
+        "label": "Cinder Coil",
+        "commands": [
+          {
+            "op": "loft",
+            "id": "base",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0.22,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.48,
+                0.48
+              ],
+              [
+                0.5,
+                0.5,
+                0.5
+              ],
+              [
+                1,
+                0.35,
+                0.35
+              ]
+            ],
+            "material": "scarfDark"
+          },
+          {
+            "op": "loft",
+            "id": "coil",
+            "from": [
+              0,
+              0.15,
+              -0.2
+            ],
+            "to": [
+              0.25,
+              0.55,
+              0.1
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.25,
+                0.25
+              ],
+              [
+                0.5,
+                0.23,
+                0.23
+              ],
+              [
+                1,
+                0.17,
+                0.17
+              ]
+            ],
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "neck",
+            "from": [
+              0.25,
+              0.45,
+              0.1
+            ],
+            "to": [
+              0,
+              1.05,
+              0.15
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.18,
+                0.18
+              ],
+              [
+                0.5,
+                0.14,
+                0.14
+              ],
+              [
+                1,
+                0.2,
+                0.2
+              ]
+            ],
+            "material": "scarfDark"
+          },
+          {
+            "op": "loft",
+            "id": "head",
+            "from": [
+              0,
+              1,
+              0.1
+            ],
+            "to": [
+              0,
+              1.15,
+              0.45
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.16,
+                0.16
+              ],
+              [
+                0.5,
+                0.22,
+                0.22
+              ],
+              [
+                1,
+                0.08,
+                0.08
+              ]
+            ],
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "horn0",
+            "from": [
+              -0.13,
+              1.1,
+              0.15
+            ],
+            "to": [
+              -0.25,
+              1.43,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.07,
+                0.07
+              ],
+              [
+                0.5,
+                0.04,
+                0.04
+              ],
+              [
+                1,
+                0.005,
+                0.005
+              ]
+            ],
+            "material": "ink"
+          },
+          {
+            "op": "loft",
+            "id": "horn1",
+            "from": [
+              0.13,
+              1.1,
+              0.15
+            ],
+            "to": [
+              0.25,
+              1.43,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.07,
+                0.07
+              ],
+              [
+                0.5,
+                0.04,
+                0.04
+              ],
+              [
+                1,
+                0.005,
+                0.005
+              ]
+            ],
+            "material": "ink"
+          }
+        ],
+        "position": [
+          0,
+          0,
+          4
+        ],
+        "revision": 20
+      },
+      "ok": true,
+      "result": {
+        "id": "cinder-coil",
+        "label": "Cinder Coil",
+        "parent": null,
+        "position": [
+          0,
+          0,
+          4
+        ],
+        "bounds_m": [
+          [
+            -0.4619397662556434,
+            0.46193976625564337
+          ],
+          [
+            -0.015952036013965082,
+            1.432359312710962
+          ],
+          [
+            3.5380602337443565,
+            4.47911471819348
+          ]
+        ],
+        "text_length": 0,
+        "programs": [],
+        "children": []
+      }
+    },
+    {
+      "request": {
+        "op": "write",
+        "id": "cinder-coil",
+        "text": "Burn specialist. Stores heat each turn; water clears heat and weakens eruption.",
+        "revision": 21
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "model_query",
+        "id": "cinder-coil",
+        "query": {
+          "op": "inspect"
+        }
+      },
+      "ok": true,
+      "result": {
+        "revision": 1,
+        "triangles": 264,
+        "triangle_limit": 1000,
+        "vertices": 144,
+        "parts": 6,
+        "materials": [
+          "scarfDark",
+          "scarf",
+          "ink"
+        ],
+        "material_limit": 16,
+        "material_count": 3,
+        "materials_remaining": 13,
+        "material_at_limit": false,
+        "edge_errors": 0,
+        "orientation_errors": 0,
+        "degenerate_triangles": 0,
+        "summed_signed_volume_m3": 0.29616496078478116,
+        "mirror_mean_vertex_error_m": 0.045960834465944816,
+        "bounds_m": [
+          [
+            -0.4619397662556434,
+            0.46193976625564337
+          ],
+          [
+            -0.015952036013965082,
+            1.432359312710962
+          ],
+          [
+            -0.4619397662556433,
+            0.47911471819347956
+          ]
+        ],
+        "objects": [
+          {
+            "id": "base",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "coil",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "neck",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "head",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "horn0",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "horn1",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          }
+        ],
+        "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+      }
+    },
+    {
+      "request": {
+        "op": "create",
+        "id": "hollow-crown",
+        "label": "Hollow Crown",
+        "commands": [
+          {
+            "op": "loft",
+            "id": "robe",
+            "from": [
+              0,
+              0.02,
+              0
+            ],
+            "to": [
+              0,
+              1.1,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.42,
+                0.42
+              ],
+              [
+                0.5,
+                0.29,
+                0.29
+              ],
+              [
+                1,
+                0.12,
+                0.12
+              ]
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "loft",
+            "id": "mask",
+            "from": [
+              0,
+              0.95,
+              0.08
+            ],
+            "to": [
+              0,
+              1.35,
+              0.08
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.13,
+                0.13
+              ],
+              [
+                0.5,
+                0.22,
+                0.22
+              ],
+              [
+                1,
+                0.14,
+                0.14
+              ]
+            ],
+            "material": "white"
+          },
+          {
+            "op": "box",
+            "id": "eye0",
+            "center": [
+              -0.09,
+              1.16,
+              0.29
+            ],
+            "size": [
+              0.08,
+              0.08,
+              0.05
+            ],
+            "material": "eye"
+          },
+          {
+            "op": "box",
+            "id": "eye1",
+            "center": [
+              0.09,
+              1.16,
+              0.29
+            ],
+            "size": [
+              0.08,
+              0.08,
+              0.05
+            ],
+            "material": "eye"
+          },
+          {
+            "op": "loft",
+            "id": "sleeve0",
+            "from": [
+              -0.2,
+              0.85,
+              0
+            ],
+            "to": [
+              -0.62,
+              0.55,
+              0.1
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.14,
+                0.14
+              ],
+              [
+                0.5,
+                0.16,
+                0.16
+              ],
+              [
+                1,
+                0.09,
+                0.09
+              ]
+            ],
+            "material": "hair"
+          },
+          {
+            "op": "loft",
+            "id": "crown0",
+            "from": [
+              -0.14,
+              1.29,
+              0
+            ],
+            "to": [
+              -0.25,
+              1.65,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.07,
+                0.07
+              ],
+              [
+                0.5,
+                0.05,
+                0.05
+              ],
+              [
+                1,
+                0.005,
+                0.005
+              ]
+            ],
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "sleeve1",
+            "from": [
+              0.2,
+              0.85,
+              0
+            ],
+            "to": [
+              0.62,
+              0.55,
+              0.1
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.14,
+                0.14
+              ],
+              [
+                0.5,
+                0.16,
+                0.16
+              ],
+              [
+                1,
+                0.09,
+                0.09
+              ]
+            ],
+            "material": "hair"
+          },
+          {
+            "op": "loft",
+            "id": "crown1",
+            "from": [
+              0.14,
+              1.29,
+              0
+            ],
+            "to": [
+              0.25,
+              1.65,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.07,
+                0.07
+              ],
+              [
+                0.5,
+                0.05,
+                0.05
+              ],
+              [
+                1,
+                0.005,
+                0.005
+              ]
+            ],
+            "material": "scarf"
+          },
+          {
+            "op": "loft",
+            "id": "spire",
+            "from": [
+              0,
+              1.3,
+              0
+            ],
+            "to": [
+              0,
+              1.72,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.07,
+                0.07
+              ],
+              [
+                0.5,
+                0.05,
+                0.05
+              ],
+              [
+                1,
+                0.005,
+                0.005
+              ]
+            ],
+            "material": "scarf"
+          }
+        ],
+        "position": [
+          2,
+          0,
+          4
+        ],
+        "revision": 22
+      },
+      "ok": true,
+      "result": {
+        "id": "hollow-crown",
+        "label": "Hollow Crown",
+        "parent": null,
+        "position": [
+          2,
+          0,
+          4
+        ],
+        "bounds_m": [
+          [
+            1.3263396975285597,
+            2.6736603024714403
+          ],
+          [
+            0.02,
+            1.72
+          ],
+          [
+            3.6119705963452597,
+            4.38802940365474
+          ]
+        ],
+        "text_length": 0,
+        "programs": [],
+        "children": []
+      }
+    },
+    {
+      "request": {
+        "op": "write",
+        "id": "hollow-crown",
+        "text": "Elite summoner. Raises a minion on alternate turns; loses defense while summoning.",
+        "revision": 23
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "model_query",
+        "id": "hollow-crown",
+        "query": {
+          "op": "inspect"
+        }
+      },
+      "ok": true,
+      "result": {
+        "revision": 1,
+        "triangles": 332,
+        "triangle_limit": 1000,
+        "vertices": 184,
+        "parts": 9,
+        "materials": [
+          "coatDark",
+          "white",
+          "eye",
+          "hair",
+          "scarf"
+        ],
+        "material_limit": 16,
+        "material_count": 5,
+        "materials_remaining": 11,
+        "material_at_limit": false,
+        "edge_errors": 0,
+        "orientation_errors": 0,
+        "degenerate_triangles": 0,
+        "summed_signed_volume_m3": 0.36438635953594856,
+        "mirror_mean_vertex_error_m": 4.5099546658474627e-17,
+        "bounds_m": [
+          [
+            -0.6736603024714402,
+            0.6736603024714402
+          ],
+          [
+            0.02,
+            1.72
+          ],
+          [
+            -0.38802940365474037,
+            0.3880294036547404
+          ]
+        ],
+        "objects": [
+          {
+            "id": "robe",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "mask",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "eye0",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "eye1",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "sleeve0",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "crown0",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "sleeve1",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "crown1",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "spire",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          }
+        ],
+        "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+      }
+    },
+    {
+      "request": {
+        "op": "create",
+        "id": "grief-engine",
+        "label": "Grief Engine",
+        "commands": [
+          {
+            "op": "box",
+            "id": "chassis",
+            "center": [
+              0,
+              0.85,
+              0
+            ],
+            "size": [
+              0.8,
+              0.65,
+              0.55
+            ],
+            "material": "pants"
+          },
+          {
+            "op": "loft",
+            "id": "pillar0",
+            "from": [
+              -0.4,
+              0.2,
+              0
+            ],
+            "to": [
+              -0.4,
+              1.45,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.15,
+                0.15
+              ],
+              [
+                0.5,
+                0.2,
+                0.2
+              ],
+              [
+                1,
+                0.12,
+                0.12
+              ]
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "foot0",
+            "center": [
+              -0.4,
+              0.12,
+              0
+            ],
+            "size": [
+              0.35,
+              0.24,
+              0.55
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "loft",
+            "id": "arm0",
+            "from": [
+              -0.45,
+              1.1,
+              0
+            ],
+            "to": [
+              -0.85,
+              0.6,
+              0.2
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.13,
+                0.13
+              ],
+              [
+                0.5,
+                0.17,
+                0.17
+              ],
+              [
+                1,
+                0.12,
+                0.12
+              ]
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "loft",
+            "id": "pillar1",
+            "from": [
+              0.4,
+              0.2,
+              0
+            ],
+            "to": [
+              0.4,
+              1.45,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.15,
+                0.15
+              ],
+              [
+                0.5,
+                0.2,
+                0.2
+              ],
+              [
+                1,
+                0.12,
+                0.12
+              ]
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "foot1",
+            "center": [
+              0.4,
+              0.12,
+              0
+            ],
+            "size": [
+              0.35,
+              0.24,
+              0.55
+            ],
+            "material": "boot"
+          },
+          {
+            "op": "loft",
+            "id": "arm1",
+            "from": [
+              0.45,
+              1.1,
+              0
+            ],
+            "to": [
+              0.85,
+              0.6,
+              0.2
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.13,
+                0.13
+              ],
+              [
+                0.5,
+                0.17,
+                0.17
+              ],
+              [
+                1,
+                0.12,
+                0.12
+              ]
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "core0",
+            "center": [
+              -0.24,
+              0.88,
+              0.31
+            ],
+            "size": [
+              0.16,
+              0.24,
+              0.12
+            ],
+            "material": "scarf"
+          },
+          {
+            "op": "box",
+            "id": "core1",
+            "center": [
+              0,
+              0.88,
+              0.31
+            ],
+            "size": [
+              0.16,
+              0.24,
+              0.12
+            ],
+            "material": "coatLight"
+          },
+          {
+            "op": "box",
+            "id": "core2",
+            "center": [
+              0.24,
+              0.88,
+              0.31
+            ],
+            "size": [
+              0.16,
+              0.24,
+              0.12
+            ],
+            "material": "eye"
+          },
+          {
+            "op": "loft",
+            "id": "crest",
+            "from": [
+              0,
+              1.15,
+              0
+            ],
+            "to": [
+              0,
+              1.65,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.28,
+                0.28
+              ],
+              [
+                0.5,
+                0.18,
+                0.18
+              ],
+              [
+                1,
+                0.03,
+                0.03
+              ]
+            ],
+            "material": "ink"
+          }
+        ],
+        "position": [
+          4,
+          0,
+          4
+        ],
+        "revision": 24
+      },
+      "ok": true,
+      "result": {
+        "id": "grief-engine",
+        "label": "Grief Engine",
+        "parent": null,
+        "position": [
+          4,
+          0,
+          4
+        ],
+        "bounds_m": [
+          [
+            3.0548756682342035,
+            4.945124331765796
+          ],
+          [
+            0,
+            1.65
+          ],
+          [
+            3.725,
+            4.37
+          ]
+        ],
+        "text_length": 0,
+        "programs": [],
+        "children": []
+      }
+    },
+    {
+      "request": {
+        "op": "write",
+        "id": "grief-engine",
+        "text": "Boss candidate. Three visible cores telegraph attack, repair and shield phases; break cores to remove abilities.",
+        "revision": 25
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "model_query",
+        "id": "grief-engine",
+        "query": {
+          "op": "inspect"
+        }
+      },
+      "ok": true,
+      "result": {
+        "revision": 1,
+        "triangles": 292,
+        "triangle_limit": 1000,
+        "vertices": 168,
+        "parts": 11,
+        "materials": [
+          "pants",
+          "metal",
+          "boot",
+          "scarf",
+          "coatLight",
+          "eye",
+          "ink"
+        ],
+        "material_limit": 16,
+        "material_count": 7,
+        "materials_remaining": 9,
+        "material_at_limit": false,
+        "edge_errors": 0,
+        "orientation_errors": 0,
+        "degenerate_triangles": 0,
+        "summed_signed_volume_m3": 0.7239796113766636,
+        "mirror_mean_vertex_error_m": 6.524426499043335e-17,
+        "bounds_m": [
+          [
+            -0.9451243317657964,
+            0.9451243317657964
+          ],
+          [
+            0,
+            1.65
+          ],
+          [
+            -0.2750000000000001,
+            0.37
+          ]
+        ],
+        "objects": [
+          {
+            "id": "chassis",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "pillar0",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "foot0",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "arm0",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "pillar1",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "foot1",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "arm1",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          },
+          {
+            "id": "core0",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "core1",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "core2",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "crest",
+            "vertices": 24,
+            "faces": 18,
+            "triangles": 44
+          }
+        ],
+        "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+      }
+    },
+    {
+      "request": {
+        "op": "write",
+        "id": "mission-board",
+        "text": "MISSION 002: Ten monsters constructed and inspected. Combat concepts recorded. Geometry replay and persistence checked by host; visual review and RPG implementation/balance pending.",
+        "revision": 26
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "leave",
+        "revision": 27
+      },
+      "ok": true,
+      "result": null
+    }
+  ],
+  "checks": [
+    {
+      "id": "mire-mouth",
+      "label": "Mire Mouth",
+      "description": "Slime ambusher. Splits into two weaker bodies at half HP once; fire prevents split.",
+      "triangles": 80,
+      "parts": null
+    },
+    {
+      "id": "bell-wraith",
+      "label": "Bell Wraith",
+      "description": "Caster. Rings a warning bell; next turn deals party-wide magic. Interrupt or guard.",
+      "triangles": 200,
+      "parts": null
+    },
+    {
+      "id": "cairnback",
+      "label": "Cairnback",
+      "description": "Armored tank. Guards allies; exposed after a heavy slam.",
+      "triangles": 96,
+      "parts": null
+    },
+    {
+      "id": "needle-hare",
+      "label": "Needle Hare",
+      "description": "Fast skirmisher. Marks a target then lunges; slow effects disrupt its combo.",
+      "triangles": 224,
+      "parts": null
+    },
+    {
+      "id": "lantern-moth",
+      "label": "Lantern Moth",
+      "description": "Support. Shields an ally with dust; wings fold after taking lightning damage.",
+      "triangles": 260,
+      "parts": null
+    },
+    {
+      "id": "jaw-root",
+      "label": "Jaw Root",
+      "description": "Stationary controller. Roots one hero; cutting attacks break the root.",
+      "triangles": 308,
+      "parts": null
+    },
+    {
+      "id": "mirror-crab",
+      "label": "Mirror Crab",
+      "description": "Counterattacker. Reflects first spell each round while shell is raised; physical strikes lower it.",
+      "triangles": 420,
+      "parts": null
+    },
+    {
+      "id": "cinder-coil",
+      "label": "Cinder Coil",
+      "description": "Burn specialist. Stores heat each turn; water clears heat and weakens eruption.",
+      "triangles": 264,
+      "parts": null
+    },
+    {
+      "id": "hollow-crown",
+      "label": "Hollow Crown",
+      "description": "Elite summoner. Raises a minion on alternate turns; loses defense while summoning.",
+      "triangles": 332,
+      "parts": null
+    },
+    {
+      "id": "grief-engine",
+      "label": "Grief Engine",
+      "description": "Boss candidate. Three visible cores telegraph attack, repair and shield phases; break cores to remove abilities.",
+      "triangles": 292,
+      "parts": null
+    }
+  ],
+  "replay_verified": true,
+  "departed": true
+}
