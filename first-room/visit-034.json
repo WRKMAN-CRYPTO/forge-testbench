@@ -1,0 +1,605 @@
+{
+  "initial_revision": 107,
+  "final_revision": 109,
+  "requests": [
+    {
+      "request": {
+        "op": "enter",
+        "revision": 107
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "look"
+      },
+      "ok": true,
+      "result": {
+        "revision": 108,
+        "active": "chatgpt",
+        "visits": 34,
+        "objects": [
+          {
+            "id": "cabinet",
+            "label": "A small cabinet",
+            "parent": null,
+            "position": [
+              1,
+              0.4,
+              0
+            ],
+            "bounds_m": [
+              [
+                0.6749999999999999,
+                1.325
+              ],
+              [
+                0,
+                0.8
+              ],
+              [
+                -0.22500000000000003,
+                0.30000000000000004
+              ]
+            ],
+            "text_length": 0,
+            "programs": [
+              "store",
+              "retrieve"
+            ],
+            "children": [
+              "note"
+            ]
+          },
+          {
+            "id": "fixture",
+            "label": "Two blocks and a gap",
+            "parent": null,
+            "position": [
+              -1,
+              0.2,
+              -1
+            ],
+            "bounds_m": [
+              [
+                -1.425,
+                -0.575
+              ],
+              [
+                0,
+                0.4
+              ],
+              [
+                -1.2,
+                -0.8
+              ]
+            ],
+            "text_length": 0,
+            "programs": [],
+            "children": []
+          },
+          {
+            "id": "lamploper",
+            "label": "Lamploper",
+            "parent": null,
+            "position": [
+              -0.17000000000000004,
+              0,
+              0.5
+            ],
+            "bounds_m": [
+              [
+                -0.4200000000000001,
+                0.07999999999999996
+              ],
+              [
+                0,
+                1.1025
+              ],
+              [
+                0.285,
+                0.715
+              ]
+            ],
+            "text_length": 167,
+            "programs": [
+              "visit"
+            ],
+            "children": []
+          },
+          {
+            "id": "nowhere",
+            "label": "A door to nowhere",
+            "parent": null,
+            "position": [
+              0,
+              0,
+              -2
+            ],
+            "bounds_m": [
+              [
+                -0.42000000000000004,
+                0.42
+              ],
+              [
+                0,
+                1.4849999999999999
+              ],
+              [
+                -2.165,
+                -1.6
+              ]
+            ],
+            "text_length": 56,
+            "programs": [],
+            "children": []
+          },
+          {
+            "id": "rabbit-hole",
+            "label": "The Rabbit Hole",
+            "parent": null,
+            "position": [
+              -2.2,
+              0,
+              0.65
+            ],
+            "bounds_m": [
+              [
+                -2.68,
+                -1.7200000000000002
+              ],
+              [
+                0,
+                0.3025
+              ],
+              [
+                0.17499999999999993,
+                1.125
+              ]
+            ],
+            "text_length": 576,
+            "programs": [
+              "deposit",
+              "draw"
+            ],
+            "children": []
+          },
+          {
+            "id": "rabbit-mouth",
+            "label": "A place for whatever emerges",
+            "parent": null,
+            "position": [
+              -2.2,
+              0,
+              1.36
+            ],
+            "bounds_m": [
+              [
+                -2.475,
+                -1.9250000000000003
+              ],
+              [
+                0,
+                0.095
+              ],
+              [
+                1.1725,
+                1.5475
+              ]
+            ],
+            "text_length": 141,
+            "programs": [
+              "release"
+            ],
+            "children": [
+              "ticket-16b792d3375469caaa4c763c"
+            ]
+          },
+          {
+            "id": "comma",
+            "label": "A comma",
+            "parent": null,
+            "position": [
+              0,
+              0,
+              -1.25
+            ],
+            "bounds_m": [
+              [
+                -0.045000000000000005,
+                0.045
+              ],
+              [
+                0,
+                0.135
+              ],
+              [
+                -1.295,
+                -1.205
+              ]
+            ],
+            "text_length": 50,
+            "programs": [],
+            "children": []
+          },
+          {
+            "id": "paper-room",
+            "label": "A room drawn from memory",
+            "parent": null,
+            "position": [
+              0.9,
+              0.805,
+              0
+            ],
+            "bounds_m": [
+              [
+                0.76,
+                1.04
+              ],
+              [
+                0.803,
+                0.809
+              ],
+              [
+                -0.10500000000000001,
+                0.10499999999999998
+              ]
+            ],
+            "text_length": 190,
+            "programs": [],
+            "children": []
+          },
+          {
+            "id": "odd-stone",
+            "label": "An oddly notched stone",
+            "parent": null,
+            "position": [
+              -0.6,
+              0,
+              0.5
+            ],
+            "bounds_m": [
+              [
+                -0.66,
+                -0.54
+              ],
+              [
+                0,
+                0.08
+              ],
+              [
+                0.45999999999999996,
+                0.54
+              ]
+            ],
+            "text_length": 0,
+            "programs": [],
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "op": "model_query",
+        "id": "odd-stone",
+        "query": {
+          "op": "contact_probe",
+          "mode": "fine",
+          "pairs": [
+            [
+              "left",
+              "right"
+            ],
+            [
+              "base",
+              "left"
+            ],
+            [
+              "base",
+              "right"
+            ]
+          ]
+        }
+      },
+      "ok": true,
+      "result": {
+        "revision": 1,
+        "mode": "fine",
+        "pairs": [
+          {
+            "a": {
+              "kind": "part",
+              "id": "left"
+            },
+            "b": {
+              "kind": "part",
+              "id": "right"
+            },
+            "bounds_a_m": [
+              [
+                -0.060000000000000005,
+                -0.02
+              ],
+              [
+                0.039999999999999994,
+                0.08
+              ],
+              [
+                -0.04000000000000001,
+                0.04
+              ]
+            ],
+            "bounds_b_m": [
+              [
+                0.034999999999999996,
+                0.06
+              ],
+              [
+                0.039999999999999994,
+                0.08
+              ],
+              [
+                -0.04000000000000001,
+                0.04
+              ]
+            ],
+            "axis_interval_gap_m": [
+              0.05499999999999999,
+              -0.04000000000000001,
+              -0.08000000000000002
+            ],
+            "aabb_separation_m": 0.05499999999999999,
+            "aabb_overlap_m3": 0,
+            "aabb_center_delta_b_minus_a_m": [
+              0.0875,
+              0,
+              0
+            ],
+            "aabb_contains": {
+              "a_contains_b": false,
+              "b_contains_a": false
+            },
+            "a_min_minus_b_max_m": [
+              -0.12,
+              -0.04000000000000001,
+              -0.08000000000000002
+            ],
+            "a_max_minus_b_min_m": [
+              -0.05499999999999999,
+              0.04000000000000001,
+              0.08000000000000002
+            ],
+            "a_min_minus_b_min_m": [
+              -0.095,
+              0,
+              0
+            ],
+            "a_max_minus_b_max_m": [
+              -0.08,
+              0,
+              0
+            ],
+            "vertex_mean_delta_b_minus_a_m": [
+              0.08750000000000001,
+              0,
+              0
+            ],
+            "constituent_count": 1,
+            "surface_distance_m": 0.05499999999999999,
+            "relation": "separated",
+            "signed_proximity_estimate_m": 0.05499999999999999,
+            "sampled_inside": {
+              "a_in_b": 0,
+              "b_in_a": 0
+            },
+            "sampled_max_inside_depth_m": 0,
+            "triangle_pairs": 144
+          },
+          {
+            "a": {
+              "kind": "part",
+              "id": "base"
+            },
+            "b": {
+              "kind": "part",
+              "id": "left"
+            },
+            "bounds_a_m": [
+              [
+                -0.060000000000000005,
+                0.06
+              ],
+              [
+                0,
+                0.04
+              ],
+              [
+                -0.04000000000000001,
+                0.04
+              ]
+            ],
+            "bounds_b_m": [
+              [
+                -0.060000000000000005,
+                -0.02
+              ],
+              [
+                0.039999999999999994,
+                0.08
+              ],
+              [
+                -0.04000000000000001,
+                0.04
+              ]
+            ],
+            "axis_interval_gap_m": [
+              -0.04000000000000001,
+              -6.938893903907228e-18,
+              -0.08000000000000002
+            ],
+            "aabb_separation_m": 0,
+            "aabb_overlap_m3": 2.220446049250314e-20,
+            "aabb_center_delta_b_minus_a_m": [
+              -0.039999999999999994,
+              0.039999999999999994,
+              0
+            ],
+            "aabb_contains": {
+              "a_contains_b": false,
+              "b_contains_a": false
+            },
+            "a_min_minus_b_max_m": [
+              -0.04000000000000001,
+              -0.08,
+              -0.08000000000000002
+            ],
+            "a_max_minus_b_min_m": [
+              0.12,
+              6.938893903907228e-18,
+              0.08000000000000002
+            ],
+            "a_min_minus_b_min_m": [
+              0,
+              -0.039999999999999994,
+              0
+            ],
+            "a_max_minus_b_max_m": [
+              0.08,
+              -0.04,
+              0
+            ],
+            "vertex_mean_delta_b_minus_a_m": [
+              -0.04,
+              0.04000000000000001,
+              0
+            ],
+            "constituent_count": 1,
+            "surface_distance_m": 0,
+            "relation": "contact",
+            "signed_proximity_estimate_m": 0,
+            "sampled_inside": {
+              "a_in_b": 0,
+              "b_in_a": 0
+            },
+            "sampled_max_inside_depth_m": 0,
+            "triangle_pairs": 144
+          },
+          {
+            "a": {
+              "kind": "part",
+              "id": "base"
+            },
+            "b": {
+              "kind": "part",
+              "id": "right"
+            },
+            "bounds_a_m": [
+              [
+                -0.060000000000000005,
+                0.06
+              ],
+              [
+                0,
+                0.04
+              ],
+              [
+                -0.04000000000000001,
+                0.04
+              ]
+            ],
+            "bounds_b_m": [
+              [
+                0.034999999999999996,
+                0.06
+              ],
+              [
+                0.039999999999999994,
+                0.08
+              ],
+              [
+                -0.04000000000000001,
+                0.04
+              ]
+            ],
+            "axis_interval_gap_m": [
+              -0.025,
+              -6.938893903907228e-18,
+              -0.08000000000000002
+            ],
+            "aabb_separation_m": 0,
+            "aabb_overlap_m3": 1.387778780781446e-20,
+            "aabb_center_delta_b_minus_a_m": [
+              0.0475,
+              0.039999999999999994,
+              0
+            ],
+            "aabb_contains": {
+              "a_contains_b": false,
+              "b_contains_a": false
+            },
+            "a_min_minus_b_max_m": [
+              -0.12,
+              -0.08,
+              -0.08000000000000002
+            ],
+            "a_max_minus_b_min_m": [
+              0.025,
+              6.938893903907228e-18,
+              0.08000000000000002
+            ],
+            "a_min_minus_b_min_m": [
+              -0.095,
+              -0.039999999999999994,
+              0
+            ],
+            "a_max_minus_b_max_m": [
+              0,
+              -0.04,
+              0
+            ],
+            "vertex_mean_delta_b_minus_a_m": [
+              0.04750000000000001,
+              0.04000000000000001,
+              0
+            ],
+            "constituent_count": 1,
+            "surface_distance_m": 0,
+            "relation": "contact",
+            "signed_proximity_estimate_m": 0,
+            "sampled_inside": {
+              "a_in_b": 0,
+              "b_in_a": 0
+            },
+            "sampled_max_inside_depth_m": 0,
+            "triangle_pairs": 144
+          }
+        ],
+        "page": {
+          "start": 0,
+          "next": null,
+          "total": 3
+        },
+        "budget": {
+          "max_triangle_pairs": 250000,
+          "triangle_pairs": 432,
+          "part_pairs": 3,
+          "max_part_pairs": 4096
+        },
+        "tolerance_m": 1e-8,
+        "note": "AABB interval overlap is not surface contact. Fine uses triangulated surfaces and vertex winding samples; negative estimates are sampled inside depths, not penetration depth. Touch/cross ambiguity and shell validity remain explicit. Groups are not boolean unions."
+      }
+    },
+    {
+      "request": {
+        "op": "leave",
+        "revision": 108
+      },
+      "ok": true,
+      "result": null
+    }
+  ],
+  "observations": "Revisited the notched stone and measured the space between its two raised ends. Left it unchanged.",
+  "replay_verified": true
+}
