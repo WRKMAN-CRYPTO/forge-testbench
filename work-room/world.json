@@ -1,7 +1,7 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 83,
+  "revision": 87,
   "active": "chatgpt",
   "visits": 7,
   "objects": {
@@ -12258,6 +12258,121 @@
                     0.17094444444444445
                   ],
                   "material": "metal"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "mission-gauge": {
+      "id": "mission-gauge",
+      "label": "Mission Gauge",
+      "parent": null,
+      "position": [
+        1,
+        0,
+        -1
+      ],
+      "text": "Checks explicit built, tested and recorded boolean declarations. Does not independently verify evidence. Invoke check with all three arguments. Never substitute declarations for actual tests.",
+      "programs": {
+        "check": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "arg": "built"
+                },
+                true
+              ]
+            },
+            "message": "built evidence not declared"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "arg": "tested"
+                },
+                true
+              ]
+            },
+            "message": "tested evidence not declared"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "arg": "recorded"
+                },
+                true
+              ]
+            },
+            "message": "recorded evidence not declared"
+          },
+          {
+            "op": "return",
+            "value": "PASS: all three evidence declarations present"
+          }
+        ]
+      },
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "base",
+                  "size": [
+                    0.36,
+                    0.08,
+                    0.22
+                  ],
+                  "center": [
+                    0,
+                    0.04,
+                    0
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "dial",
+                  "size": [
+                    0.3,
+                    0.24,
+                    0.08
+                  ],
+                  "center": [
+                    0,
+                    0.2,
+                    0
+                  ],
+                  "material": "white"
+                },
+                {
+                  "op": "box",
+                  "id": "needle",
+                  "size": [
+                    0.018,
+                    0.12,
+                    0.025
+                  ],
+                  "center": [
+                    0,
+                    0.21,
+                    0.05
+                  ],
+                  "material": "ink"
                 }
               ]
             },
@@ -24699,6 +24814,145 @@
       "request": {
         "op": "enter",
         "revision": 82
+      }
+    },
+    {
+      "revision": 84,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "mission-gauge",
+        "label": "Mission Gauge",
+        "commands": [
+          {
+            "op": "box",
+            "id": "base",
+            "size": [
+              0.36,
+              0.08,
+              0.22
+            ],
+            "center": [
+              0,
+              0.04,
+              0
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "dial",
+            "size": [
+              0.3,
+              0.24,
+              0.08
+            ],
+            "center": [
+              0,
+              0.2,
+              0
+            ],
+            "material": "white"
+          },
+          {
+            "op": "box",
+            "id": "needle",
+            "size": [
+              0.018,
+              0.12,
+              0.025
+            ],
+            "center": [
+              0,
+              0.21,
+              0.05
+            ],
+            "material": "ink"
+          }
+        ],
+        "position": [
+          1,
+          0,
+          -1
+        ],
+        "revision": 83
+      }
+    },
+    {
+      "revision": 85,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "mission-gauge",
+        "text": "Checks explicit built, tested and recorded boolean declarations. Does not independently verify evidence. Invoke check with all three arguments. Never substitute declarations for actual tests.",
+        "revision": 84
+      }
+    },
+    {
+      "revision": 86,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "mission-gauge",
+        "name": "check",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "arg": "built"
+                },
+                true
+              ]
+            },
+            "message": "built evidence not declared"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "arg": "tested"
+                },
+                true
+              ]
+            },
+            "message": "tested evidence not declared"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "arg": "recorded"
+                },
+                true
+              ]
+            },
+            "message": "recorded evidence not declared"
+          },
+          {
+            "op": "return",
+            "value": "PASS: all three evidence declarations present"
+          }
+        ],
+        "revision": 85
+      }
+    },
+    {
+      "revision": 87,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "mission-gauge",
+        "name": "check",
+        "args": {
+          "built": true,
+          "tested": true,
+          "recorded": true
+        },
+        "revision": 86
       }
     }
   ]
