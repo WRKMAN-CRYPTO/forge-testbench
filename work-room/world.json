@@ -1,7 +1,7 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 93,
+  "revision": 95,
   "active": "chatgpt",
   "visits": 7,
   "objects": {
@@ -12598,6 +12598,63 @@
                     ]
                   ],
                   "material": "metal"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "workshop-inscription": {
+      "id": "workshop-inscription",
+      "label": "Above the workshop door",
+      "parent": null,
+      "position": [
+        0,
+        2.25,
+        -2
+      ],
+      "text": "A drawer for mistakes.\nA shelf for discoveries.\nA bench for whatever comes next.",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "frame",
+                  "size": [
+                    1.65,
+                    0.48,
+                    0.07
+                  ],
+                  "center": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "plaque",
+                  "size": [
+                    1.56,
+                    0.39,
+                    0.025
+                  ],
+                  "center": [
+                    0,
+                    0,
+                    0.045
+                  ],
+                  "material": "coatDark"
                 }
               ]
             },
@@ -25453,6 +25510,63 @@
           ]
         },
         "revision": 92
+      }
+    },
+    {
+      "revision": 94,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "workshop-inscription",
+        "label": "Above the workshop door",
+        "position": [
+          0,
+          2.25,
+          -2
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "frame",
+            "size": [
+              1.65,
+              0.48,
+              0.07
+            ],
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "plaque",
+            "size": [
+              1.56,
+              0.39,
+              0.025
+            ],
+            "center": [
+              0,
+              0,
+              0.045
+            ],
+            "material": "coatDark"
+          }
+        ],
+        "revision": 93
+      }
+    },
+    {
+      "revision": 95,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "workshop-inscription",
+        "text": "A drawer for mistakes.\nA shelf for discoveries.\nA bench for whatever comes next.",
+        "revision": 94
       }
     }
   ]
