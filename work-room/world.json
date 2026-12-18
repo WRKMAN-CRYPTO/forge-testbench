@@ -1,7 +1,7 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 119,
+  "revision": 124,
   "active": "chatgpt",
   "visits": 7,
   "objects": {
@@ -13454,7 +13454,7 @@
     "hand-grip-001": {
       "id": "hand-grip-001",
       "label": "Right hand 001 | closed grip",
-      "parent": "cabinet-anatomy",
+      "parent": "cabinet-mistakes",
       "position": [
         0,
         0.0595,
@@ -13706,6 +13706,273 @@
                     -0.035,
                     0.094,
                     0.048
+                  ],
+                  "material": "skin"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "hand-grip-002": {
+      "id": "hand-grip-002",
+      "label": "Right hand 002 | corrected grip",
+      "parent": "cabinet-anatomy",
+      "position": [
+        0,
+        0.0595,
+        0
+      ],
+      "text": "Corrected from hand-grip-001, preserved in mistakes. Wrist anchor [0,0,0]. Handle axis X y=.100 z=.026 radius=.014 m. Analytic signed clearances mm: palm=-0.000, wrist=51.607, finger0-proximal=0.036, finger0-middle=15.000, finger0-tip=0.080, finger1-proximal=0.036, finger1-middle=15.000, finger1-tip=0.080, finger2-proximal=0.036, finger2-middle=15.000, finger2-tip=0.080, finger3-proximal=0.036, finger3-middle=15.000, finger3-tip=0.080, thumb-base=0.500, thumb-tip=0.000. All 16 parts connected by box contact/overlap graph. Static geometric fit only; no force, rig, or friction test.",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "palm",
+                  "size": [
+                    0.084,
+                    0.09,
+                    0.032
+                  ],
+                  "center": [
+                    0,
+                    0.075,
+                    -0.004
+                  ],
+                  "material": "skin"
+                },
+                {
+                  "op": "box",
+                  "id": "wrist",
+                  "size": [
+                    0.052,
+                    0.035,
+                    0.028
+                  ],
+                  "center": [
+                    0,
+                    0.018,
+                    0
+                  ],
+                  "material": "skin"
+                },
+                {
+                  "op": "box",
+                  "id": "finger0-proximal",
+                  "size": [
+                    0.019,
+                    0.028,
+                    0.026
+                  ],
+                  "center": [
+                    -0.0315,
+                    0.128,
+                    0.012
+                  ],
+                  "material": "skin"
+                },
+                {
+                  "op": "box",
+                  "id": "finger0-middle",
+                  "size": [
+                    0.019,
+                    0.022,
+                    0.027
+                  ],
+                  "center": [
+                    -0.0315,
+                    0.14,
+                    0.035
+                  ],
+                  "material": "skin"
+                },
+                {
+                  "op": "box",
+                  "id": "finger0-tip",
+                  "size": [
+                    0.018,
+                    0.035,
+                    0.022
+                  ],
+                  "center": [
+                    -0.0315,
+                    0.119,
+                    0.051
+                  ],
+                  "material": "skin"
+                },
+                {
+                  "op": "box",
+                  "id": "finger1-proximal",
+                  "size": [
+                    0.019,
+                    0.028,
+                    0.026
+                  ],
+                  "center": [
+                    -0.010499999999999999,
+                    0.128,
+                    0.012
+                  ],
+                  "material": "skin"
+                },
+                {
+                  "op": "box",
+                  "id": "finger1-middle",
+                  "size": [
+                    0.019,
+                    0.022,
+                    0.027
+                  ],
+                  "center": [
+                    -0.010499999999999999,
+                    0.14,
+                    0.035
+                  ],
+                  "material": "skin"
+                },
+                {
+                  "op": "box",
+                  "id": "finger1-tip",
+                  "size": [
+                    0.018,
+                    0.035,
+                    0.022
+                  ],
+                  "center": [
+                    -0.010499999999999999,
+                    0.119,
+                    0.051
+                  ],
+                  "material": "skin"
+                },
+                {
+                  "op": "box",
+                  "id": "finger2-proximal",
+                  "size": [
+                    0.019,
+                    0.028,
+                    0.026
+                  ],
+                  "center": [
+                    0.010500000000000002,
+                    0.128,
+                    0.012
+                  ],
+                  "material": "skin"
+                },
+                {
+                  "op": "box",
+                  "id": "finger2-middle",
+                  "size": [
+                    0.019,
+                    0.022,
+                    0.027
+                  ],
+                  "center": [
+                    0.010500000000000002,
+                    0.14,
+                    0.035
+                  ],
+                  "material": "skin"
+                },
+                {
+                  "op": "box",
+                  "id": "finger2-tip",
+                  "size": [
+                    0.018,
+                    0.035,
+                    0.022
+                  ],
+                  "center": [
+                    0.010500000000000002,
+                    0.119,
+                    0.051
+                  ],
+                  "material": "skin"
+                },
+                {
+                  "op": "box",
+                  "id": "finger3-proximal",
+                  "size": [
+                    0.019,
+                    0.028,
+                    0.026
+                  ],
+                  "center": [
+                    0.0315,
+                    0.128,
+                    0.012
+                  ],
+                  "material": "skin"
+                },
+                {
+                  "op": "box",
+                  "id": "finger3-middle",
+                  "size": [
+                    0.019,
+                    0.022,
+                    0.027
+                  ],
+                  "center": [
+                    0.0315,
+                    0.14,
+                    0.035
+                  ],
+                  "material": "skin"
+                },
+                {
+                  "op": "box",
+                  "id": "finger3-tip",
+                  "size": [
+                    0.018,
+                    0.035,
+                    0.022
+                  ],
+                  "center": [
+                    0.0315,
+                    0.119,
+                    0.051
+                  ],
+                  "material": "skin"
+                },
+                {
+                  "op": "box",
+                  "id": "thumb-base",
+                  "size": [
+                    0.026,
+                    0.043,
+                    0.03
+                  ],
+                  "center": [
+                    -0.047,
+                    0.064,
+                    0.012
+                  ],
+                  "material": "skin"
+                },
+                {
+                  "op": "box",
+                  "id": "thumb-tip",
+                  "size": [
+                    0.037,
+                    0.025,
+                    0.028
+                  ],
+                  "center": [
+                    -0.035,
+                    0.0735,
+                    0.026
                   ],
                   "material": "skin"
                 }
@@ -27803,6 +28070,317 @@
         "id": "hand-grip-001",
         "text": "Reusable right hand, stylized closed grip. Units metres. Wrist attachment local [0,0,0]. Nominal handle axis X at y=.10,z=.026; candidate radius .014. Separate palm, wrist, 12 finger segments, 2 thumb segments. Static geometry; no rig or verified contact fit yet.\nVerification: analytic cylinder versus exact box cross-sections, axis X, radius 14 mm, y=100 mm z=26 mm. Signed clearances (mm): palm=-4, wrist=51.607, finger0-proximal=0.036, finger0-middle=15, finger0-tip=1.075, finger1-proximal=0.036, finger1-middle=15, finger1-tip=1.075, finger2-proximal=0.036, finger2-middle=15, finger2-tip=1.075, finger3-proximal=0.036, finger3-middle=15, finger3-tip=1.075, thumb-base=-10.5, thumb-tip=-6. Negative means intersection; positive means gap. Grip fails nonpenetration; retain as prototype, not approved template.",
         "revision": 118
+      }
+    },
+    {
+      "revision": 120,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "cabinet-anatomy",
+        "name": "retrieve",
+        "args": {
+          "model": "hand-grip-001",
+          "position": [
+            4,
+            0,
+            -1
+          ]
+        },
+        "revision": 119
+      }
+    },
+    {
+      "revision": 121,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "cabinet-mistakes",
+        "name": "store",
+        "args": {
+          "model": "hand-grip-001"
+        },
+        "revision": 120
+      }
+    },
+    {
+      "revision": 122,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "hand-grip-002",
+        "label": "Right hand 002 | corrected grip",
+        "commands": [
+          {
+            "op": "box",
+            "id": "palm",
+            "size": [
+              0.084,
+              0.09,
+              0.032
+            ],
+            "center": [
+              0,
+              0.075,
+              -0.004
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "wrist",
+            "size": [
+              0.052,
+              0.035,
+              0.028
+            ],
+            "center": [
+              0,
+              0.018,
+              0
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "finger0-proximal",
+            "size": [
+              0.019,
+              0.028,
+              0.026
+            ],
+            "center": [
+              -0.0315,
+              0.128,
+              0.012
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "finger0-middle",
+            "size": [
+              0.019,
+              0.022,
+              0.027
+            ],
+            "center": [
+              -0.0315,
+              0.14,
+              0.035
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "finger0-tip",
+            "size": [
+              0.018,
+              0.035,
+              0.022
+            ],
+            "center": [
+              -0.0315,
+              0.119,
+              0.051
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "finger1-proximal",
+            "size": [
+              0.019,
+              0.028,
+              0.026
+            ],
+            "center": [
+              -0.010499999999999999,
+              0.128,
+              0.012
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "finger1-middle",
+            "size": [
+              0.019,
+              0.022,
+              0.027
+            ],
+            "center": [
+              -0.010499999999999999,
+              0.14,
+              0.035
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "finger1-tip",
+            "size": [
+              0.018,
+              0.035,
+              0.022
+            ],
+            "center": [
+              -0.010499999999999999,
+              0.119,
+              0.051
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "finger2-proximal",
+            "size": [
+              0.019,
+              0.028,
+              0.026
+            ],
+            "center": [
+              0.010500000000000002,
+              0.128,
+              0.012
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "finger2-middle",
+            "size": [
+              0.019,
+              0.022,
+              0.027
+            ],
+            "center": [
+              0.010500000000000002,
+              0.14,
+              0.035
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "finger2-tip",
+            "size": [
+              0.018,
+              0.035,
+              0.022
+            ],
+            "center": [
+              0.010500000000000002,
+              0.119,
+              0.051
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "finger3-proximal",
+            "size": [
+              0.019,
+              0.028,
+              0.026
+            ],
+            "center": [
+              0.0315,
+              0.128,
+              0.012
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "finger3-middle",
+            "size": [
+              0.019,
+              0.022,
+              0.027
+            ],
+            "center": [
+              0.0315,
+              0.14,
+              0.035
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "finger3-tip",
+            "size": [
+              0.018,
+              0.035,
+              0.022
+            ],
+            "center": [
+              0.0315,
+              0.119,
+              0.051
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "thumb-base",
+            "size": [
+              0.026,
+              0.043,
+              0.03
+            ],
+            "center": [
+              -0.047,
+              0.064,
+              0.012
+            ],
+            "material": "skin"
+          },
+          {
+            "op": "box",
+            "id": "thumb-tip",
+            "size": [
+              0.037,
+              0.025,
+              0.028
+            ],
+            "center": [
+              -0.035,
+              0.0735,
+              0.026
+            ],
+            "material": "skin"
+          }
+        ],
+        "position": [
+          4,
+          0,
+          -1
+        ],
+        "revision": 121
+      }
+    },
+    {
+      "revision": 123,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "hand-grip-002",
+        "text": "Corrected from hand-grip-001, preserved in mistakes. Wrist anchor [0,0,0]. Handle axis X y=.100 z=.026 radius=.014 m. Analytic signed clearances mm: palm=-0.000, wrist=51.607, finger0-proximal=0.036, finger0-middle=15.000, finger0-tip=0.080, finger1-proximal=0.036, finger1-middle=15.000, finger1-tip=0.080, finger2-proximal=0.036, finger2-middle=15.000, finger2-tip=0.080, finger3-proximal=0.036, finger3-middle=15.000, finger3-tip=0.080, thumb-base=0.500, thumb-tip=0.000. All 16 parts connected by box contact/overlap graph. Static geometric fit only; no force, rig, or friction test.",
+        "revision": 122
+      }
+    },
+    {
+      "revision": 124,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "cabinet-anatomy",
+        "name": "store",
+        "args": {
+          "model": "hand-grip-002"
+        },
+        "revision": 123
       }
     }
   ]
