@@ -1,7 +1,7 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 95,
+  "revision": 115,
   "active": "chatgpt",
   "visits": 7,
   "objects": {
@@ -12655,6 +12655,792 @@
                     0.045
                   ],
                   "material": "coatDark"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "parts-cabinet": {
+      "id": "parts-cabinet",
+      "label": "Parts Cabinet",
+      "parent": null,
+      "position": [
+        -3,
+        0,
+        -2
+      ],
+      "text": "Reusable solutions, not just objects. Four compartments: anatomy, equipment, mechanisms, mistakes. Stored originals are moved, not copied. Keep component notes with each object. One object per compartment in this first version; no automatic fit checking.",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "back",
+                  "size": [
+                    1.8,
+                    2,
+                    0.08
+                  ],
+                  "center": [
+                    0,
+                    1,
+                    -0.36
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "left",
+                  "size": [
+                    0.08,
+                    2,
+                    0.8
+                  ],
+                  "center": [
+                    -0.86,
+                    1,
+                    0
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "right",
+                  "size": [
+                    0.08,
+                    2,
+                    0.8
+                  ],
+                  "center": [
+                    0.86,
+                    1,
+                    0
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "top",
+                  "size": [
+                    1.8,
+                    0.08,
+                    0.8
+                  ],
+                  "center": [
+                    0,
+                    1.96,
+                    0
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "bottom",
+                  "size": [
+                    1.8,
+                    0.08,
+                    0.8
+                  ],
+                  "center": [
+                    0,
+                    0.04,
+                    0
+                  ],
+                  "material": "metal"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "cabinet-mistakes": {
+      "id": "cabinet-mistakes",
+      "label": "mistakes",
+      "parent": null,
+      "position": [
+        -3,
+        0.08,
+        -2
+      ],
+      "text": "Store one component with its design notes. Retrieve to explicit world position. No copying or automatic size checking.",
+      "programs": {
+        "store": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "children": {
+                    "self": true
+                  }
+                },
+                []
+              ]
+            },
+            "message": "Compartment occupied"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "model"
+                  }
+                },
+                null
+              ]
+            },
+            "message": "Component must be free standing"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "model"
+            },
+            "parent": {
+              "self": true
+            },
+            "position": [
+              0,
+              {
+                "add": [
+                  0.06,
+                  {
+                    "sub": [
+                      {
+                        "index": [
+                          {
+                            "position": {
+                              "arg": "model"
+                            }
+                          },
+                          1
+                        ]
+                      },
+                      {
+                        "index": [
+                          {
+                            "index": [
+                              {
+                                "bounds": {
+                                  "arg": "model"
+                                }
+                              },
+                              1
+                            ]
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": "Stored"
+          }
+        ],
+        "retrieve": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "model"
+                  }
+                },
+                {
+                  "self": true
+                }
+              ]
+            },
+            "message": "Not in compartment"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "model"
+            },
+            "parent": null,
+            "position": {
+              "arg": "position"
+            }
+          },
+          {
+            "op": "return",
+            "value": "Retrieved"
+          }
+        ]
+      },
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "shelf",
+                  "size": [
+                    1.62,
+                    0.06,
+                    0.72
+                  ],
+                  "center": [
+                    0,
+                    0.03,
+                    0
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "label",
+                  "size": [
+                    0.4,
+                    0.09,
+                    0.035
+                  ],
+                  "center": [
+                    0,
+                    0.045,
+                    0.38
+                  ],
+                  "material": "white"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "cabinet-mechanisms": {
+      "id": "cabinet-mechanisms",
+      "label": "mechanisms",
+      "parent": null,
+      "position": [
+        -3,
+        0.54,
+        -2
+      ],
+      "text": "Store one component with its design notes. Retrieve to explicit world position. No copying or automatic size checking.",
+      "programs": {
+        "store": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "children": {
+                    "self": true
+                  }
+                },
+                []
+              ]
+            },
+            "message": "Compartment occupied"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "model"
+                  }
+                },
+                null
+              ]
+            },
+            "message": "Component must be free standing"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "model"
+            },
+            "parent": {
+              "self": true
+            },
+            "position": [
+              0,
+              {
+                "add": [
+                  0.06,
+                  {
+                    "sub": [
+                      {
+                        "index": [
+                          {
+                            "position": {
+                              "arg": "model"
+                            }
+                          },
+                          1
+                        ]
+                      },
+                      {
+                        "index": [
+                          {
+                            "index": [
+                              {
+                                "bounds": {
+                                  "arg": "model"
+                                }
+                              },
+                              1
+                            ]
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": "Stored"
+          }
+        ],
+        "retrieve": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "model"
+                  }
+                },
+                {
+                  "self": true
+                }
+              ]
+            },
+            "message": "Not in compartment"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "model"
+            },
+            "parent": null,
+            "position": {
+              "arg": "position"
+            }
+          },
+          {
+            "op": "return",
+            "value": "Retrieved"
+          }
+        ]
+      },
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "shelf",
+                  "size": [
+                    1.62,
+                    0.06,
+                    0.72
+                  ],
+                  "center": [
+                    0,
+                    0.03,
+                    0
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "label",
+                  "size": [
+                    0.4,
+                    0.09,
+                    0.035
+                  ],
+                  "center": [
+                    0,
+                    0.045,
+                    0.38
+                  ],
+                  "material": "white"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "cabinet-equipment": {
+      "id": "cabinet-equipment",
+      "label": "equipment",
+      "parent": null,
+      "position": [
+        -3,
+        1,
+        -2
+      ],
+      "text": "Store one component with its design notes. Retrieve to explicit world position. No copying or automatic size checking.",
+      "programs": {
+        "store": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "children": {
+                    "self": true
+                  }
+                },
+                []
+              ]
+            },
+            "message": "Compartment occupied"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "model"
+                  }
+                },
+                null
+              ]
+            },
+            "message": "Component must be free standing"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "model"
+            },
+            "parent": {
+              "self": true
+            },
+            "position": [
+              0,
+              {
+                "add": [
+                  0.06,
+                  {
+                    "sub": [
+                      {
+                        "index": [
+                          {
+                            "position": {
+                              "arg": "model"
+                            }
+                          },
+                          1
+                        ]
+                      },
+                      {
+                        "index": [
+                          {
+                            "index": [
+                              {
+                                "bounds": {
+                                  "arg": "model"
+                                }
+                              },
+                              1
+                            ]
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": "Stored"
+          }
+        ],
+        "retrieve": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "model"
+                  }
+                },
+                {
+                  "self": true
+                }
+              ]
+            },
+            "message": "Not in compartment"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "model"
+            },
+            "parent": null,
+            "position": {
+              "arg": "position"
+            }
+          },
+          {
+            "op": "return",
+            "value": "Retrieved"
+          }
+        ]
+      },
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "shelf",
+                  "size": [
+                    1.62,
+                    0.06,
+                    0.72
+                  ],
+                  "center": [
+                    0,
+                    0.03,
+                    0
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "label",
+                  "size": [
+                    0.4,
+                    0.09,
+                    0.035
+                  ],
+                  "center": [
+                    0,
+                    0.045,
+                    0.38
+                  ],
+                  "material": "white"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "cabinet-anatomy": {
+      "id": "cabinet-anatomy",
+      "label": "anatomy",
+      "parent": null,
+      "position": [
+        -3,
+        1.4600000000000002,
+        -2
+      ],
+      "text": "Store one component with its design notes. Retrieve to explicit world position. No copying or automatic size checking.",
+      "programs": {
+        "store": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "children": {
+                    "self": true
+                  }
+                },
+                []
+              ]
+            },
+            "message": "Compartment occupied"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "model"
+                  }
+                },
+                null
+              ]
+            },
+            "message": "Component must be free standing"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "model"
+            },
+            "parent": {
+              "self": true
+            },
+            "position": [
+              0,
+              {
+                "add": [
+                  0.06,
+                  {
+                    "sub": [
+                      {
+                        "index": [
+                          {
+                            "position": {
+                              "arg": "model"
+                            }
+                          },
+                          1
+                        ]
+                      },
+                      {
+                        "index": [
+                          {
+                            "index": [
+                              {
+                                "bounds": {
+                                  "arg": "model"
+                                }
+                              },
+                              1
+                            ]
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": "Stored"
+          }
+        ],
+        "retrieve": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "model"
+                  }
+                },
+                {
+                  "self": true
+                }
+              ]
+            },
+            "message": "Not in compartment"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "model"
+            },
+            "parent": null,
+            "position": {
+              "arg": "position"
+            }
+          },
+          {
+            "op": "return",
+            "value": "Retrieved"
+          }
+        ]
+      },
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "shelf",
+                  "size": [
+                    1.62,
+                    0.06,
+                    0.72
+                  ],
+                  "center": [
+                    0,
+                    0.03,
+                    0
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "label",
+                  "size": [
+                    0.4,
+                    0.09,
+                    0.035
+                  ],
+                  "center": [
+                    0,
+                    0.045,
+                    0.38
+                  ],
+                  "material": "white"
                 }
               ]
             },
@@ -25567,6 +26353,899 @@
         "id": "workshop-inscription",
         "text": "A drawer for mistakes.\nA shelf for discoveries.\nA bench for whatever comes next.",
         "revision": 94
+      }
+    },
+    {
+      "revision": 96,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "parts-cabinet",
+        "label": "Parts Cabinet",
+        "position": [
+          -3,
+          0,
+          -2
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "back",
+            "size": [
+              1.8,
+              2,
+              0.08
+            ],
+            "center": [
+              0,
+              1,
+              -0.36
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "left",
+            "size": [
+              0.08,
+              2,
+              0.8
+            ],
+            "center": [
+              -0.86,
+              1,
+              0
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "right",
+            "size": [
+              0.08,
+              2,
+              0.8
+            ],
+            "center": [
+              0.86,
+              1,
+              0
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "top",
+            "size": [
+              1.8,
+              0.08,
+              0.8
+            ],
+            "center": [
+              0,
+              1.96,
+              0
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "bottom",
+            "size": [
+              1.8,
+              0.08,
+              0.8
+            ],
+            "center": [
+              0,
+              0.04,
+              0
+            ],
+            "material": "metal"
+          }
+        ],
+        "revision": 95
+      }
+    },
+    {
+      "revision": 97,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "parts-cabinet",
+        "text": "Reusable solutions, not just objects. Four compartments: anatomy, equipment, mechanisms, mistakes. Stored originals are moved, not copied. Keep component notes with each object. One object per compartment in this first version; no automatic fit checking.",
+        "revision": 96
+      }
+    },
+    {
+      "revision": 98,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "cabinet-mistakes",
+        "label": "mistakes",
+        "position": [
+          -3,
+          0.08,
+          -2
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "shelf",
+            "size": [
+              1.62,
+              0.06,
+              0.72
+            ],
+            "center": [
+              0,
+              0.03,
+              0
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "label",
+            "size": [
+              0.4,
+              0.09,
+              0.035
+            ],
+            "center": [
+              0,
+              0.045,
+              0.38
+            ],
+            "material": "white"
+          }
+        ],
+        "revision": 97
+      }
+    },
+    {
+      "revision": 99,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "cabinet-mistakes",
+        "text": "Store one component with its design notes. Retrieve to explicit world position. No copying or automatic size checking.",
+        "revision": 98
+      }
+    },
+    {
+      "revision": 100,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "cabinet-mistakes",
+        "name": "store",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "children": {
+                    "self": true
+                  }
+                },
+                []
+              ]
+            },
+            "message": "Compartment occupied"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "model"
+                  }
+                },
+                null
+              ]
+            },
+            "message": "Component must be free standing"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "model"
+            },
+            "parent": {
+              "self": true
+            },
+            "position": [
+              0,
+              {
+                "add": [
+                  0.06,
+                  {
+                    "sub": [
+                      {
+                        "index": [
+                          {
+                            "position": {
+                              "arg": "model"
+                            }
+                          },
+                          1
+                        ]
+                      },
+                      {
+                        "index": [
+                          {
+                            "index": [
+                              {
+                                "bounds": {
+                                  "arg": "model"
+                                }
+                              },
+                              1
+                            ]
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": "Stored"
+          }
+        ],
+        "revision": 99
+      }
+    },
+    {
+      "revision": 101,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "cabinet-mistakes",
+        "name": "retrieve",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "model"
+                  }
+                },
+                {
+                  "self": true
+                }
+              ]
+            },
+            "message": "Not in compartment"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "model"
+            },
+            "parent": null,
+            "position": {
+              "arg": "position"
+            }
+          },
+          {
+            "op": "return",
+            "value": "Retrieved"
+          }
+        ],
+        "revision": 100
+      }
+    },
+    {
+      "revision": 102,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "cabinet-mechanisms",
+        "label": "mechanisms",
+        "position": [
+          -3,
+          0.54,
+          -2
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "shelf",
+            "size": [
+              1.62,
+              0.06,
+              0.72
+            ],
+            "center": [
+              0,
+              0.03,
+              0
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "label",
+            "size": [
+              0.4,
+              0.09,
+              0.035
+            ],
+            "center": [
+              0,
+              0.045,
+              0.38
+            ],
+            "material": "white"
+          }
+        ],
+        "revision": 101
+      }
+    },
+    {
+      "revision": 103,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "cabinet-mechanisms",
+        "text": "Store one component with its design notes. Retrieve to explicit world position. No copying or automatic size checking.",
+        "revision": 102
+      }
+    },
+    {
+      "revision": 104,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "cabinet-mechanisms",
+        "name": "store",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "children": {
+                    "self": true
+                  }
+                },
+                []
+              ]
+            },
+            "message": "Compartment occupied"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "model"
+                  }
+                },
+                null
+              ]
+            },
+            "message": "Component must be free standing"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "model"
+            },
+            "parent": {
+              "self": true
+            },
+            "position": [
+              0,
+              {
+                "add": [
+                  0.06,
+                  {
+                    "sub": [
+                      {
+                        "index": [
+                          {
+                            "position": {
+                              "arg": "model"
+                            }
+                          },
+                          1
+                        ]
+                      },
+                      {
+                        "index": [
+                          {
+                            "index": [
+                              {
+                                "bounds": {
+                                  "arg": "model"
+                                }
+                              },
+                              1
+                            ]
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": "Stored"
+          }
+        ],
+        "revision": 103
+      }
+    },
+    {
+      "revision": 105,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "cabinet-mechanisms",
+        "name": "retrieve",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "model"
+                  }
+                },
+                {
+                  "self": true
+                }
+              ]
+            },
+            "message": "Not in compartment"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "model"
+            },
+            "parent": null,
+            "position": {
+              "arg": "position"
+            }
+          },
+          {
+            "op": "return",
+            "value": "Retrieved"
+          }
+        ],
+        "revision": 104
+      }
+    },
+    {
+      "revision": 106,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "cabinet-equipment",
+        "label": "equipment",
+        "position": [
+          -3,
+          1,
+          -2
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "shelf",
+            "size": [
+              1.62,
+              0.06,
+              0.72
+            ],
+            "center": [
+              0,
+              0.03,
+              0
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "label",
+            "size": [
+              0.4,
+              0.09,
+              0.035
+            ],
+            "center": [
+              0,
+              0.045,
+              0.38
+            ],
+            "material": "white"
+          }
+        ],
+        "revision": 105
+      }
+    },
+    {
+      "revision": 107,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "cabinet-equipment",
+        "text": "Store one component with its design notes. Retrieve to explicit world position. No copying or automatic size checking.",
+        "revision": 106
+      }
+    },
+    {
+      "revision": 108,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "cabinet-equipment",
+        "name": "store",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "children": {
+                    "self": true
+                  }
+                },
+                []
+              ]
+            },
+            "message": "Compartment occupied"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "model"
+                  }
+                },
+                null
+              ]
+            },
+            "message": "Component must be free standing"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "model"
+            },
+            "parent": {
+              "self": true
+            },
+            "position": [
+              0,
+              {
+                "add": [
+                  0.06,
+                  {
+                    "sub": [
+                      {
+                        "index": [
+                          {
+                            "position": {
+                              "arg": "model"
+                            }
+                          },
+                          1
+                        ]
+                      },
+                      {
+                        "index": [
+                          {
+                            "index": [
+                              {
+                                "bounds": {
+                                  "arg": "model"
+                                }
+                              },
+                              1
+                            ]
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": "Stored"
+          }
+        ],
+        "revision": 107
+      }
+    },
+    {
+      "revision": 109,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "cabinet-equipment",
+        "name": "retrieve",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "model"
+                  }
+                },
+                {
+                  "self": true
+                }
+              ]
+            },
+            "message": "Not in compartment"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "model"
+            },
+            "parent": null,
+            "position": {
+              "arg": "position"
+            }
+          },
+          {
+            "op": "return",
+            "value": "Retrieved"
+          }
+        ],
+        "revision": 108
+      }
+    },
+    {
+      "revision": 110,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "cabinet-anatomy",
+        "label": "anatomy",
+        "position": [
+          -3,
+          1.4600000000000002,
+          -2
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "shelf",
+            "size": [
+              1.62,
+              0.06,
+              0.72
+            ],
+            "center": [
+              0,
+              0.03,
+              0
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "label",
+            "size": [
+              0.4,
+              0.09,
+              0.035
+            ],
+            "center": [
+              0,
+              0.045,
+              0.38
+            ],
+            "material": "white"
+          }
+        ],
+        "revision": 109
+      }
+    },
+    {
+      "revision": 111,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "cabinet-anatomy",
+        "text": "Store one component with its design notes. Retrieve to explicit world position. No copying or automatic size checking.",
+        "revision": 110
+      }
+    },
+    {
+      "revision": 112,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "cabinet-anatomy",
+        "name": "store",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "children": {
+                    "self": true
+                  }
+                },
+                []
+              ]
+            },
+            "message": "Compartment occupied"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "model"
+                  }
+                },
+                null
+              ]
+            },
+            "message": "Component must be free standing"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "model"
+            },
+            "parent": {
+              "self": true
+            },
+            "position": [
+              0,
+              {
+                "add": [
+                  0.06,
+                  {
+                    "sub": [
+                      {
+                        "index": [
+                          {
+                            "position": {
+                              "arg": "model"
+                            }
+                          },
+                          1
+                        ]
+                      },
+                      {
+                        "index": [
+                          {
+                            "index": [
+                              {
+                                "bounds": {
+                                  "arg": "model"
+                                }
+                              },
+                              1
+                            ]
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": "Stored"
+          }
+        ],
+        "revision": 111
+      }
+    },
+    {
+      "revision": 113,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "cabinet-anatomy",
+        "name": "retrieve",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "parent": {
+                    "arg": "model"
+                  }
+                },
+                {
+                  "self": true
+                }
+              ]
+            },
+            "message": "Not in compartment"
+          },
+          {
+            "op": "reparent",
+            "id": {
+              "arg": "model"
+            },
+            "parent": null,
+            "position": {
+              "arg": "position"
+            }
+          },
+          {
+            "op": "return",
+            "value": "Retrieved"
+          }
+        ],
+        "revision": 112
+      }
+    },
+    {
+      "revision": 114,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "cabinet-equipment",
+        "name": "store",
+        "args": {
+          "model": "mission-gauge"
+        },
+        "revision": 113
+      }
+    },
+    {
+      "revision": 115,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "cabinet-equipment",
+        "name": "retrieve",
+        "args": {
+          "model": "mission-gauge",
+          "position": [
+            1,
+            0,
+            -1
+          ]
+        },
+        "revision": 114
       }
     }
   ]
