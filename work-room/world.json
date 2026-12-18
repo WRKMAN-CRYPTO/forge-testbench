@@ -1,7 +1,7 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 126,
+  "revision": 148,
   "active": "chatgpt",
   "visits": 7,
   "objects": {
@@ -14648,6 +14648,702 @@
                     0.156
                   ],
                   "material": "metal"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "fencing-chamber": {
+      "id": "fencing-chamber",
+      "label": "Gray Room 001 | fencing chamber",
+      "parent": null,
+      "position": [
+        0,
+        0,
+        5
+      ],
+      "text": "won",
+      "programs": {
+        "start": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "text": "fencing-chamber"
+                },
+                "ready"
+              ]
+            },
+            "message": "Wrong phase"
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-player",
+            "parent": null,
+            "position": [
+              -2,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-opponent",
+            "parent": null,
+            "position": [
+              2,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "set_text",
+            "id": "fencing-chamber",
+            "text": "approach"
+          },
+          {
+            "op": "return",
+            "value": "Duel begins"
+          }
+        ],
+        "advance": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "text": "fencing-chamber"
+                },
+                "approach"
+              ]
+            },
+            "message": "Wrong phase"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "sub": [
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-opponent"
+                        },
+                        0
+                      ]
+                    },
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-player"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                },
+                4
+              ]
+            },
+            "message": "Wrong distance"
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-player",
+            "parent": null,
+            "position": [
+              -1,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-opponent",
+            "parent": null,
+            "position": [
+              1,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "set_text",
+            "id": "fencing-chamber",
+            "text": "measure"
+          },
+          {
+            "op": "return",
+            "value": "Both advance; gap 2"
+          }
+        ],
+        "lunge": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "text": "fencing-chamber"
+                },
+                "measure"
+              ]
+            },
+            "message": "Wrong phase"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "sub": [
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-opponent"
+                        },
+                        0
+                      ]
+                    },
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-player"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                },
+                2
+              ]
+            },
+            "message": "Wrong distance"
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-player",
+            "parent": null,
+            "position": [
+              0,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "set_text",
+            "id": "fencing-chamber",
+            "text": "lost"
+          },
+          {
+            "op": "return",
+            "value": "Short thrust misses; opponent counter hits"
+          }
+        ],
+        "parry": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "text": "fencing-chamber"
+                },
+                "measure"
+              ]
+            },
+            "message": "Wrong phase"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "sub": [
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-opponent"
+                        },
+                        0
+                      ]
+                    },
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-player"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                },
+                2
+              ]
+            },
+            "message": "Wrong distance"
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-opponent",
+            "parent": null,
+            "position": [
+              0,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "set_text",
+            "id": "fencing-chamber",
+            "text": "riposte"
+          },
+          {
+            "op": "return",
+            "value": "Opponent advances; parry opens riposte"
+          }
+        ],
+        "riposte": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "text": "fencing-chamber"
+                },
+                "riposte"
+              ]
+            },
+            "message": "Wrong phase"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "sub": [
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-opponent"
+                        },
+                        0
+                      ]
+                    },
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-player"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                },
+                1
+              ]
+            },
+            "message": "Wrong distance"
+          },
+          {
+            "op": "set_text",
+            "id": "fencing-chamber",
+            "text": "won"
+          },
+          {
+            "op": "return",
+            "value": "Hit at one metre; victory"
+          }
+        ],
+        "retreat": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "text": "fencing-chamber"
+                },
+                "measure"
+              ]
+            },
+            "message": "Wrong phase"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "sub": [
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-opponent"
+                        },
+                        0
+                      ]
+                    },
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-player"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                },
+                2
+              ]
+            },
+            "message": "Wrong distance"
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-player",
+            "parent": null,
+            "position": [
+              -2,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-opponent",
+            "parent": null,
+            "position": [
+              2,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "set_text",
+            "id": "fencing-chamber",
+            "text": "approach"
+          },
+          {
+            "op": "return",
+            "value": "Reset distance"
+          }
+        ],
+        "reset-win": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "text": "fencing-chamber"
+                },
+                "won"
+              ]
+            },
+            "message": "Wrong phase"
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-player",
+            "parent": null,
+            "position": [
+              -2,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-opponent",
+            "parent": null,
+            "position": [
+              2,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "set_text",
+            "id": "fencing-chamber",
+            "text": "ready"
+          },
+          {
+            "op": "return",
+            "value": "Reset"
+          }
+        ],
+        "reset-loss": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "text": "fencing-chamber"
+                },
+                "lost"
+              ]
+            },
+            "message": "Wrong phase"
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-player",
+            "parent": null,
+            "position": [
+              -2,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-opponent",
+            "parent": null,
+            "position": [
+              2,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "set_text",
+            "id": "fencing-chamber",
+            "text": "ready"
+          },
+          {
+            "op": "return",
+            "value": "Reset"
+          }
+        ]
+      },
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "tile0",
+                  "size": [
+                    1,
+                    0.1,
+                    1
+                  ],
+                  "center": [
+                    -2,
+                    -0.05,
+                    0
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "tile1",
+                  "size": [
+                    1,
+                    0.1,
+                    1
+                  ],
+                  "center": [
+                    -1,
+                    -0.05,
+                    0
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "tile2",
+                  "size": [
+                    1,
+                    0.1,
+                    1
+                  ],
+                  "center": [
+                    0,
+                    -0.05,
+                    0
+                  ],
+                  "material": "metal"
+                },
+                {
+                  "op": "box",
+                  "id": "tile3",
+                  "size": [
+                    1,
+                    0.1,
+                    1
+                  ],
+                  "center": [
+                    1,
+                    -0.05,
+                    0
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "tile4",
+                  "size": [
+                    1,
+                    0.1,
+                    1
+                  ],
+                  "center": [
+                    2,
+                    -0.05,
+                    0
+                  ],
+                  "material": "metal"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "fencing-player": {
+      "id": "fencing-player",
+      "label": "fencing-player",
+      "parent": null,
+      "position": [
+        -1,
+        0,
+        5
+      ],
+      "text": "",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "body",
+                  "size": [
+                    0.3,
+                    0.8,
+                    0.25
+                  ],
+                  "center": [
+                    0,
+                    0.65,
+                    0
+                  ],
+                  "material": "coat"
+                },
+                {
+                  "op": "box",
+                  "id": "head",
+                  "size": [
+                    0.2,
+                    0.2,
+                    0.2
+                  ],
+                  "center": [
+                    0,
+                    1.15,
+                    0
+                  ],
+                  "material": "coat"
+                },
+                {
+                  "op": "box",
+                  "id": "foot",
+                  "size": [
+                    0.3,
+                    0.25,
+                    0.25
+                  ],
+                  "center": [
+                    0,
+                    0.125,
+                    0
+                  ],
+                  "material": "coat"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "fencing-opponent": {
+      "id": "fencing-opponent",
+      "label": "fencing-opponent",
+      "parent": null,
+      "position": [
+        0,
+        0,
+        5
+      ],
+      "text": "",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "body",
+                  "size": [
+                    0.3,
+                    0.8,
+                    0.25
+                  ],
+                  "center": [
+                    0,
+                    0.65,
+                    0
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "head",
+                  "size": [
+                    0.2,
+                    0.2,
+                    0.2
+                  ],
+                  "center": [
+                    0,
+                    1.15,
+                    0
+                  ],
+                  "material": "coatDark"
+                },
+                {
+                  "op": "box",
+                  "id": "foot",
+                  "size": [
+                    0.3,
+                    0.25,
+                    0.25
+                  ],
+                  "center": [
+                    0,
+                    0.125,
+                    0
+                  ],
+                  "material": "coatDark"
                 }
               ]
             },
@@ -29727,6 +30423,861 @@
         "id": "hero-frontier-001",
         "text": "Aren Vale, frontier adventurer. Right hand is exact translated copy of hand-grip-002 box commands, unscaled. Wrist anchor [0.36,1.02,0.13]. Sword grip octagonal circumradius 14 mm, axis X, y=1.12 z=0.156. Fits within verified cylindrical envelope; no physical grip test. Wrist/forearm overlap metres [0.052000000000000046,0.03500000000000014,0.02800000000000001]. Static pose, no rig. Source template unchanged.",
         "revision": 125
+      }
+    },
+    {
+      "revision": 127,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "fencing-chamber",
+        "label": "Gray Room 001 | fencing chamber",
+        "position": [
+          0,
+          0,
+          5
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "tile0",
+            "size": [
+              1,
+              0.1,
+              1
+            ],
+            "center": [
+              -2,
+              -0.05,
+              0
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "tile1",
+            "size": [
+              1,
+              0.1,
+              1
+            ],
+            "center": [
+              -1,
+              -0.05,
+              0
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "tile2",
+            "size": [
+              1,
+              0.1,
+              1
+            ],
+            "center": [
+              0,
+              -0.05,
+              0
+            ],
+            "material": "metal"
+          },
+          {
+            "op": "box",
+            "id": "tile3",
+            "size": [
+              1,
+              0.1,
+              1
+            ],
+            "center": [
+              1,
+              -0.05,
+              0
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "tile4",
+            "size": [
+              1,
+              0.1,
+              1
+            ],
+            "center": [
+              2,
+              -0.05,
+              0
+            ],
+            "material": "metal"
+          }
+        ],
+        "revision": 126
+      }
+    },
+    {
+      "revision": 128,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "fencing-player",
+        "label": "fencing-player",
+        "position": [
+          -2,
+          0,
+          5
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "body",
+            "size": [
+              0.3,
+              0.8,
+              0.25
+            ],
+            "center": [
+              0,
+              0.65,
+              0
+            ],
+            "material": "coat"
+          },
+          {
+            "op": "box",
+            "id": "head",
+            "size": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "center": [
+              0,
+              1.15,
+              0
+            ],
+            "material": "coat"
+          },
+          {
+            "op": "box",
+            "id": "foot",
+            "size": [
+              0.3,
+              0.25,
+              0.25
+            ],
+            "center": [
+              0,
+              0.125,
+              0
+            ],
+            "material": "coat"
+          }
+        ],
+        "revision": 127
+      }
+    },
+    {
+      "revision": 129,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "fencing-opponent",
+        "label": "fencing-opponent",
+        "position": [
+          2,
+          0,
+          5
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "body",
+            "size": [
+              0.3,
+              0.8,
+              0.25
+            ],
+            "center": [
+              0,
+              0.65,
+              0
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "head",
+            "size": [
+              0.2,
+              0.2,
+              0.2
+            ],
+            "center": [
+              0,
+              1.15,
+              0
+            ],
+            "material": "coatDark"
+          },
+          {
+            "op": "box",
+            "id": "foot",
+            "size": [
+              0.3,
+              0.25,
+              0.25
+            ],
+            "center": [
+              0,
+              0.125,
+              0
+            ],
+            "material": "coatDark"
+          }
+        ],
+        "revision": 128
+      }
+    },
+    {
+      "revision": 130,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "fencing-chamber",
+        "text": "ready",
+        "revision": 129
+      }
+    },
+    {
+      "revision": 131,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "fencing-chamber",
+        "name": "start",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "text": "fencing-chamber"
+                },
+                "ready"
+              ]
+            },
+            "message": "Wrong phase"
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-player",
+            "parent": null,
+            "position": [
+              -2,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-opponent",
+            "parent": null,
+            "position": [
+              2,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "set_text",
+            "id": "fencing-chamber",
+            "text": "approach"
+          },
+          {
+            "op": "return",
+            "value": "Duel begins"
+          }
+        ],
+        "revision": 130
+      }
+    },
+    {
+      "revision": 132,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "fencing-chamber",
+        "name": "advance",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "text": "fencing-chamber"
+                },
+                "approach"
+              ]
+            },
+            "message": "Wrong phase"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "sub": [
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-opponent"
+                        },
+                        0
+                      ]
+                    },
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-player"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                },
+                4
+              ]
+            },
+            "message": "Wrong distance"
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-player",
+            "parent": null,
+            "position": [
+              -1,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-opponent",
+            "parent": null,
+            "position": [
+              1,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "set_text",
+            "id": "fencing-chamber",
+            "text": "measure"
+          },
+          {
+            "op": "return",
+            "value": "Both advance; gap 2"
+          }
+        ],
+        "revision": 131
+      }
+    },
+    {
+      "revision": 133,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "fencing-chamber",
+        "name": "lunge",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "text": "fencing-chamber"
+                },
+                "measure"
+              ]
+            },
+            "message": "Wrong phase"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "sub": [
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-opponent"
+                        },
+                        0
+                      ]
+                    },
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-player"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                },
+                2
+              ]
+            },
+            "message": "Wrong distance"
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-player",
+            "parent": null,
+            "position": [
+              0,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "set_text",
+            "id": "fencing-chamber",
+            "text": "lost"
+          },
+          {
+            "op": "return",
+            "value": "Short thrust misses; opponent counter hits"
+          }
+        ],
+        "revision": 132
+      }
+    },
+    {
+      "revision": 134,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "fencing-chamber",
+        "name": "parry",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "text": "fencing-chamber"
+                },
+                "measure"
+              ]
+            },
+            "message": "Wrong phase"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "sub": [
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-opponent"
+                        },
+                        0
+                      ]
+                    },
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-player"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                },
+                2
+              ]
+            },
+            "message": "Wrong distance"
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-opponent",
+            "parent": null,
+            "position": [
+              0,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "set_text",
+            "id": "fencing-chamber",
+            "text": "riposte"
+          },
+          {
+            "op": "return",
+            "value": "Opponent advances; parry opens riposte"
+          }
+        ],
+        "revision": 133
+      }
+    },
+    {
+      "revision": 135,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "fencing-chamber",
+        "name": "riposte",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "text": "fencing-chamber"
+                },
+                "riposte"
+              ]
+            },
+            "message": "Wrong phase"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "sub": [
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-opponent"
+                        },
+                        0
+                      ]
+                    },
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-player"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                },
+                1
+              ]
+            },
+            "message": "Wrong distance"
+          },
+          {
+            "op": "set_text",
+            "id": "fencing-chamber",
+            "text": "won"
+          },
+          {
+            "op": "return",
+            "value": "Hit at one metre; victory"
+          }
+        ],
+        "revision": 134
+      }
+    },
+    {
+      "revision": 136,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "fencing-chamber",
+        "name": "retreat",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "text": "fencing-chamber"
+                },
+                "measure"
+              ]
+            },
+            "message": "Wrong phase"
+          },
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "sub": [
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-opponent"
+                        },
+                        0
+                      ]
+                    },
+                    {
+                      "index": [
+                        {
+                          "position": "fencing-player"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                },
+                2
+              ]
+            },
+            "message": "Wrong distance"
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-player",
+            "parent": null,
+            "position": [
+              -2,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-opponent",
+            "parent": null,
+            "position": [
+              2,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "set_text",
+            "id": "fencing-chamber",
+            "text": "approach"
+          },
+          {
+            "op": "return",
+            "value": "Reset distance"
+          }
+        ],
+        "revision": 135
+      }
+    },
+    {
+      "revision": 137,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "fencing-chamber",
+        "name": "reset-win",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "text": "fencing-chamber"
+                },
+                "won"
+              ]
+            },
+            "message": "Wrong phase"
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-player",
+            "parent": null,
+            "position": [
+              -2,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-opponent",
+            "parent": null,
+            "position": [
+              2,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "set_text",
+            "id": "fencing-chamber",
+            "text": "ready"
+          },
+          {
+            "op": "return",
+            "value": "Reset"
+          }
+        ],
+        "revision": 136
+      }
+    },
+    {
+      "revision": 138,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "fencing-chamber",
+        "name": "reset-loss",
+        "steps": [
+          {
+            "op": "require",
+            "condition": {
+              "eq": [
+                {
+                  "text": "fencing-chamber"
+                },
+                "lost"
+              ]
+            },
+            "message": "Wrong phase"
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-player",
+            "parent": null,
+            "position": [
+              -2,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "fencing-opponent",
+            "parent": null,
+            "position": [
+              2,
+              0,
+              5
+            ]
+          },
+          {
+            "op": "set_text",
+            "id": "fencing-chamber",
+            "text": "ready"
+          },
+          {
+            "op": "return",
+            "value": "Reset"
+          }
+        ],
+        "revision": 137
+      }
+    },
+    {
+      "revision": 139,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "fencing-chamber",
+        "name": "start",
+        "revision": 138
+      }
+    },
+    {
+      "revision": 140,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "fencing-chamber",
+        "name": "advance",
+        "revision": 139
+      }
+    },
+    {
+      "revision": 141,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "fencing-chamber",
+        "name": "lunge",
+        "revision": 140
+      }
+    },
+    {
+      "revision": 142,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "fencing-chamber",
+        "name": "reset-loss",
+        "revision": 141
+      }
+    },
+    {
+      "revision": 143,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "fencing-chamber",
+        "name": "start",
+        "revision": 142
+      }
+    },
+    {
+      "revision": 144,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "fencing-chamber",
+        "name": "advance",
+        "revision": 143
+      }
+    },
+    {
+      "revision": 145,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "fencing-chamber",
+        "name": "retreat",
+        "revision": 144
+      }
+    },
+    {
+      "revision": 146,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "fencing-chamber",
+        "name": "advance",
+        "revision": 145
+      }
+    },
+    {
+      "revision": 147,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "fencing-chamber",
+        "name": "parry",
+        "revision": 146
+      }
+    },
+    {
+      "revision": 148,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "fencing-chamber",
+        "name": "riposte",
+        "revision": 147
       }
     }
   ]
