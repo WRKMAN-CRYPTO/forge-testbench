@@ -1,0 +1,96 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Iona Fen | FORM 012</title><style>body{background:#17232a;color:#eee;font:16px system-ui;max-width:680px;margin:auto;padding:12px}canvas{width:100%;background:#263a42}input{width:100%}</style><h1>Iona Fen</h1><p>Traveling apothecary · FORM 012 assembly experiment</p><canvas id="c" width="640" height="480"></canvas><button id="play">Pause</button><label>Camera <input id="yaw" type="range" min="-180" max="180" value="25"></label><p id="status"></p><script>
+"use strict";
+function instantiate(a,{prefix,scale=1,mirror=false,target=[0,0,0],parent=null}){
+ if(!/^[A-Za-z][\w-]*$/.test(prefix)||!Number.isFinite(scale)||scale<=0||!Array.isArray(target)||target.length!==3||!target.every(Number.isFinite))throw Error("Invalid transform");
+ const copy=x=>JSON.parse(JSON.stringify(x)), name=x=>prefix+"_"+x, origin=a.anchor;
+ if(!Array.isArray(origin)||origin.length!==3||!origin.every(Number.isFinite))throw Error("Invalid anchor");
+ const point=v=>v.map((x,i)=>target[i]+(x-origin[i])*scale*(mirror&&i===0?-1:1));
+ const weights=w=>w.map(([id,n])=>[name(id),n]);
+ const binding=b=>Array.isArray(b)?weights(b):{default:weights(b.default),vertices:Object.fromEntries(Object.entries(b.vertices||{}).map(([i,w])=>[i,weights(w)]))};
+ return {mesh:a.mesh.map(p=>({...copy(p),id:name(p.id),v:p.v.map(point),f:p.f.map(f=>({...copy(f),i:mirror?[...f.i].reverse():[...f.i]}))})),joints:Object.fromEntries(Object.entries(a.joints).map(([id,j])=>[name(id),{...copy(j),p:point(j.p),parent:j.parent==null?parent:name(j.parent)}])),bindings:Object.fromEntries(Object.entries(a.bindings).map(([id,b])=>[name(id),binding(b)])),anchor:[...target]};
+}
+
+// Generalized FORM 005 forward kinematics, skinning and animation.
+"use strict";
+const copy=x=>JSON.parse(JSON.stringify(x)),zero=()=>[0,0,0];
+const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+const vec=(v,max=100)=>Array.isArray(v)&&v.length===3&&v.every(x=>Number.isFinite(x)&&Math.abs(x)<=max);
+const fail=m=>{throw Error(m)};
+function rotate([x,y,z],a){
+ const [rx,ry,rz]=a.map(x=>x*Math.PI/180),cx=Math.cos(rx),sx=Math.sin(rx),cy=Math.cos(ry),sy=Math.sin(ry),cz=Math.cos(rz),sz=Math.sin(rz);
+ [y,z]=[y*cx-z*sx,y*sx+z*cx];[x,z]=[x*cy+z*sy,-x*sy+z*cy];return [x*cz-y*sz,x*sz+y*cz,z];
+}
+function rig(mesh,joints,bindings){
+ if(!Array.isArray(mesh)||!mesh.length||!obj(joints)||!obj(bindings))fail("Invalid rig");
+ const ids=Object.keys(joints),order=[],done=new Set(),active=new Set();
+ if(!ids.length||ids.length>128)fail("Expected 1–128 joints");
+ function visit(id){
+  if(done.has(id))return;
+  if(active.has(id)||!Object.hasOwn(joints,id))fail("Invalid hierarchy: "+id);
+  const j=joints[id];if(!obj(j)||!vec(j.p))fail("Invalid anchor: "+id);
+  active.add(id);if(j.parent!=null){if(typeof j.parent!=="string")fail("Invalid parent");visit(j.parent)}
+  active.delete(id);done.add(id);order.push(id);
+ }
+ ids.forEach(visit);
+ function weights(b){
+  if(!Array.isArray(b)||!b.length||b.some(x=>!Array.isArray(x)||x.length!==2||!done.has(x[0])||!Number.isFinite(x[1])||x[1]<0)||new Set(b.map(x=>x[0])).size!==b.length||Math.abs(b.reduce((s,x)=>s+x[1],0)-1)>1e-8)fail("Invalid skin weights");
+  return copy(b);
+ }
+ const seen=new Set(),skin=mesh.map(p=>{
+  if(!p||typeof p.id!=="string"||seen.has(p.id)||!Array.isArray(p.f)||!Array.isArray(p.v)||!p.v.length||!p.v.every(v=>vec(v)))fail("Invalid mesh part");
+  seen.add(p.id);if(!Object.hasOwn(bindings,p.id))fail("Missing binding: "+p.id);
+  const b=bindings[p.id],perVertex=obj(b)?b.vertices??{}:{},def=weights(obj(b)?b.default:b);
+  if(!obj(perVertex)||Object.keys(perVertex).some(k=>!/^(0|[1-9]\d*)$/.test(k)||Number(k)>=p.v.length))fail("Invalid vertex index: "+p.id);
+  return p.v.map((_,i)=>Object.hasOwn(perVertex,i)?weights(perVertex[i]):def);
+ });
+ if(Object.keys(bindings).some(id=>!seen.has(id)))fail("Binding for missing part");
+ mesh=copy(mesh);joints=copy(joints);
+ function validatePose(p){
+  if(!obj(p)||p.offset!==undefined&&!vec(p.offset,3)||p.joints!==undefined&&!obj(p.joints))fail("Invalid pose");
+  for(const [id,r] of Object.entries(p.joints??{}))if(!done.has(id)||!vec(r,3600))fail("Invalid joint rotation: "+id);
+ }
+ function frame(pose={},ground=false){
+  validatePose(pose);if(typeof ground!=="boolean")fail("Invalid grounding");
+  const T=new Map(),offset=pose.offset??zero();
+  for(const id of order){const j=joints[id],parent=T.get(j.parent),r=Object.hasOwn(pose.joints??{},id)?pose.joints[id]:zero();T.set(id,v=>{const q=add(j.p,rotate(sub(v,j.p),r));return parent?parent(q):add(q,offset)})}
+  let out=mesh.map((p,i)=>({...copy(p),v:p.v.map((v,k)=>skin[i][k].reduce((a,[id,w])=>add(a,T.get(id)(v).map(x=>x*w)),zero()))}));
+  let anchors=Object.fromEntries(order.map(id=>[id,T.get(id)(joints[id].p)]));
+  if(ground){let min=Infinity;for(const p of out)for(const v of p.v)min=Math.min(min,v[1]);const dy=Math.max(0,offset[1])-min;
+   for(const p of out)for(const v of p.v)v[1]+=dy;for(const v of Object.values(anchors))v[1]+=dy}
+  return {mesh:out,joints:anchors};
+ }
+ function validate(clip){
+  if(!obj(clip)||typeof clip.name!=="string"||!Number.isFinite(clip.duration)||clip.duration<.2||clip.duration>30||!Array.isArray(clip.keys)||clip.keys.length<2||clip.keys.length>120||!["linear","smooth","step"].includes(clip.interpolation??"linear"))fail("Invalid clip");
+  let prev=-1;for(const k of clip.keys){validatePose(k);if(!Number.isFinite(k.t)||k.t<=prev||k.t<0||k.t>clip.duration)fail("Keys must be ordered");prev=k.t}
+  if(clip.keys[0].t!==0||prev!==clip.duration)fail("Need keys at zero and duration");return copy(clip);
+ }
+ function sample(clip,t,loop=true){
+  clip=validate(clip);if(!Number.isFinite(t)||typeof loop!=="boolean")fail("Invalid sample time");
+  t=loop?((t%clip.duration)+clip.duration)%clip.duration:Math.max(0,Math.min(t,clip.duration));
+  let i=1;while(i<clip.keys.length-1&&clip.keys[i].t<t)i++;
+  const a=clip.keys[i-1],b=clip.keys[i];let u=(t-a.t)/(b.t-a.t);
+  if(clip.interpolation==="smooth")u=u*u*(3-2*u);if(clip.interpolation==="step")u=u===1?1:0;
+  return {offset:mix(a.offset??zero(),b.offset??zero(),u),joints:Object.fromEntries(ids.map(id=>[id,mix(Object.hasOwn(a.joints??{},id)?a.joints[id]:zero(),Object.hasOwn(b.joints??{},id)?b.joints[id]:zero(),u)]))};
+ }
+ function layer(a,b,w=1,mask=ids){
+  validatePose(a);validatePose(b);
+  if(!Number.isFinite(w)||w<0||w>1||!Array.isArray(mask)||new Set(mask).size!==mask.length||mask.some(id=>!done.has(id)))fail("Invalid layer");
+  const p=copy(a);p.joints=p.joints??{};
+  for(const id of mask)Object.defineProperty(p.joints,id,{value:add(Object.hasOwn(p.joints,id)?p.joints[id]:zero(),(Object.hasOwn(b.joints??{},id)?b.joints[id]:zero()).map(x=>x*w)),enumerable:true,writable:true,configurable:true});
+  validatePose(p);return p;
+ }
+ return {joints:copy(joints),frame,validate,sample,layer};
+}
+
+function box(id,c,d,m){const v=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(p=>p.map((x,i)=>c[i]+x*d[i]/2));return{id,v,f:[[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[0,4,7,3],[1,2,6,5]].map(i=>({i,m}))}}
+function template(parts,joints){return{anchor:[0,0,0],mesh:parts.map(p=>box(...p.slice(0,4))),joints,bindings:Object.fromEntries(parts.map(p=>[p[0],[[p[4],1]]]))}}
+const arm=template([['sleeve',[.04,-.13,0],[.16,.28,.18],'teal','shoulder'],['forearm',[.04,-.38,0],[.12,.23,.13],'linen','elbow'],['hand',[.04,-.54,0],[.11,.13,.1],'skin','wrist']],{shoulder:{p:[0,0,0]},elbow:{p:[.04,-.27,0],parent:'shoulder'},wrist:{p:[.04,-.49,0],parent:'elbow'}});
+const leg=template([['thigh',[0,-.19,0],[.18,.38,.19],'brown','hip'],['shin',[0,-.53,0],[.15,.31,.16],'brown','knee'],['boot',[0,-.72,.05],[.18,.15,.27],'leather','ankle']],{hip:{p:[0,0,0]},knee:{p:[0,-.38,0],parent:'hip'},ankle:{p:[0,-.69,0],parent:'knee'}});
+const base=template([['coat',[0,1.15,0],[.44,.57,.25],'teal','root'],['head',[0,1.65,0],[.23,.27,.22],'skin','neck'],['hat',[0,1.82,0],[.38,.09,.34],'brown','neck'],['crown',[0,1.9,0],[.24,.14,.23],'brown','neck'],['satchel',[.24,1.03,.02],[.16,.24,.23],'leather','root'],['bottle',[-.13,1.12,.16],[.09,.17,.08],'green','root'],['belt',[0,.96,0],[.46,.08,.27],'leather','root']],{root:{p:[0,.9,0]},neck:{p:[0,1.46,0],parent:'root'}});
+const parts=[base,...[false,true].flatMap(m=>[instantiate(arm,{prefix:m?'Larm':'Rarm',mirror:m,target:[m?-.25:.25,1.38,0],parent:'root'}),instantiate(leg,{prefix:m?'Lleg':'Rleg',mirror:m,target:[m?-.12:.12,.8,0],parent:'root'})])];
+const model={mesh:parts.flatMap(p=>p.mesh),joints:Object.assign({},...parts.map(p=>p.joints)),bindings:Object.assign({},...parts.map(p=>p.bindings))};
+const r=rig(model.mesh,model.joints,model.bindings);const clip={name:'Greeting',duration:2,keys:[{t:0},{t:1,joints:{Rarm_shoulder:[0,0,35],Rarm_elbow:[-75,0,0]}},{t:2}]};const rest=r.frame({}),peak=r.frame(r.sample(clip,1,false));if(JSON.stringify(rest.mesh)===JSON.stringify(peak.mesh))throw Error('No motion');const result={model,arm,leg,clip,metrics:{parts:model.mesh.length,reused:12,unique:13,joints:Object.keys(model.joints).length},name:'Iona Fen',role:'Traveling apothecary',quest:'Find moonwort before the next frost.'};
+const variants=[{name:'Brann • Gatekeeper',width:1.45,height:1.05,arm:1.12,leg:1.05,coat:'#566d88',hat:'#626b77'},{name:'Pip • Courier',width:.72,height:.87,arm:.82,leg:.94,coat:'#c18b43',hat:'#855533'},{name:'Sable • Wanderer',width:.91,height:1.19,arm:1.18,leg:1.24,coat:'#795b89',hat:'#453c60'}];const select=document.createElement('select');variants.forEach((v,i)=>select.add(new Option(v.name,i)));document.querySelector('h1').after(select);document.querySelector('h1').textContent='FORM 012 • Three silhouettes';const rigs=variants.map(v=>{const p=JSON.parse(JSON.stringify(base));const hip=.8*v.leg;const shoulder=hip+.58*v.height;const transform=([x,y,z])=>[x*v.width,hip+(y-.8)*v.height,z*v.width];p.mesh.forEach(m=>m.v=m.v.map(transform));Object.values(p.joints).forEach(j=>j.p=transform(j.p));const all=[p,...[false,true].flatMap(m=>[instantiate(arm,{prefix:m?'Larm':'Rarm',mirror:m,scale:v.arm,target:[(m?-.25:.25)*v.width,shoulder,0],parent:'root'}),instantiate(leg,{prefix:m?'Lleg':'Rleg',mirror:m,scale:v.leg,target:[(m?-.12:.12)*v.width,hip,0],parent:'root'})])];const mesh=all.flatMap(x=>x.mesh),joints=Object.assign({},...all.map(x=>x.joints)),bindings=Object.assign({},...all.map(x=>x.bindings));const rr=rig(mesh,joints,bindings);const f=rr.frame(rr.sample(clip,1,false));if(f.mesh.length!==19||JSON.stringify(f.mesh)===JSON.stringify(rr.frame({}).mesh))throw Error('Variant failed');return rr});const c=document.getElementById('c'),g=c.getContext('2d'),colors={teal:'#428d89',linen:'#c8c2a5',skin:'#d9a77e',brown:'#72543d',leather:'#936c43',green:'#8fd06d'};let playing=true,t=0,last=performance.now();document.getElementById('play').onclick=e=>{playing=!playing;e.target.textContent=playing?'Pause':'Play'};
+function render(now){if(playing)t+=(now-last)/1000;last=now;const k=Number(select.value),rr=rigs[k],variant=variants[k];colors.teal=variant.coat;colors.brown=variant.hat;const frame=rr.frame(rr.sample(clip,t),true);const a=Number(document.getElementById('yaw').value)*Math.PI/180;const project=([x,y,z])=>[320+155*(x*Math.cos(a)+z*Math.sin(a)),420-155*y+25*(-x*Math.sin(a)+z*Math.cos(a)),-x*Math.sin(a)+z*Math.cos(a)];let faces=[];for(const p of frame.mesh)for(const f of p.f){const v=f.i.map(i=>project(p.v[i]));faces.push({v,m:f.m,z:v.reduce((s,p)=>s+p[2],0)/v.length})}g.clearRect(0,0,640,480);faces.sort((a,b)=>a.z-b.z);for(const f of faces){g.beginPath();f.v.forEach((p,i)=>i?g.lineTo(...p.slice(0,2)):g.moveTo(...p.slice(0,2)));g.closePath();g.fillStyle=colors[f.m]||'#aaa';g.fill();g.strokeStyle='#17232a';g.stroke()}document.getElementById('status').textContent=variant.name+' · 19 parts · 14 joints · animation assertion passed';requestAnimationFrame(render)}requestAnimationFrame(render);
+</script>
