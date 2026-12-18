@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>FORM 011 · Articulation Bench</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111720;color:#f2eee7;font:16px system-ui,sans-serif}main{max-width:640px;margin:auto;padding:20px 16px 36px}h1{font-size:25px;margin:0 0 8px}p{color:#adb9c7;margin:5px 0 16px}canvas{display:block;width:100%;max-width:480px;aspect-ratio:1;margin:12px auto;background:#10151e;border:1px solid #384453;border-radius:12px;image-rendering:pixelated}label{display:block;font-size:13px;color:#c5d1db;margin:12px 0 5px}button,select{font:inherit;padding:11px 12px;border:1px solid #4c6376;border-radius:8px;background:#202d3a;color:#f2eee7;min-height:44px}button:disabled,select:disabled{opacity:.45}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #9fcfc7;outline-offset:2px}select{width:100%}input[type=range]{width:100%;min-height:40px;accent-color:#9fcfc7;touch-action:pan-y}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row button{flex:1}.status{font-size:14px;color:#9fcfc7;min-height:24px}.error{color:#ffc29b}output{font-variant-numeric:tabular-nums}a{color:#9fcfc7}small{color:#a9b7c5}h2{font-size:15px;margin:19px 0 8px}
+</style></head>
+<body><main>
+<h1>FORM 011 · Articulation Bench</h1>
+<p>Pose the existing Work Room models without changing their geometry journals.</p>
+<label for="model">Model</label><select id="model" disabled><option value="mara-smith">Mara · blacksmith</option><option value="mirror-crab">Mirror Crab</option></select>
+<div id="status" class="status" role="status" aria-live="polite">Loading checkpoint and rig…</div>
+<canvas id="canvas" width="320" height="320" aria-label="Rendered articulated FORM model"></canvas>
+<div class="row"><button id="play" disabled>Play</button><button id="rest" disabled>Rest pose</button><button id="peak" disabled>Action pose</button></div>
+<label for="time">Timeline · <output id="seconds">0.00 s</output></label><input id="time" type="range" min="0" max="2.4" step=".01" value="0" disabled>
+<label for="yaw">Camera yaw · <output id="angle">25°</output></label><input id="yaw" type="range" min="-180" max="180" step="5" value="25" disabled>
+<h2>Live FORM measurements</h2>
+<div>Visible silhouette: <output id="pixels">—</output> px</div>
+<div>Rest silhouette at same camera: <output id="restPixels">—</output> px</div>
+<div>Moved joint anchors: <output id="joints">—</output></div>
+<p><small>Object-local preview. Stationary clips, not physical locomotion. No inverse kinematics or automatic collision correction.</small></p>
+<a href="https://github.com/WRKMAN-CRYPTO/forge-testbench/tree/main/work-room">Work Room repository</a>
+</main><script src="../form-011/form.js"></script><script src="../form-011/rig.js"></script><script src="articulation.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),canvas=$("canvas"),ctx=canvas.getContext("2d",{alpha:false});
+const controls=["model","play","rest","peak","time","yaw"].map($);
+let world,actorRig,clip,time=0,playing=false,last=0,drawTime=0,token=0,restPose,restCount=null;
+const cameras={"mara-smith":{center:[0,.95,0],pixels_per_meter:145},"mirror-crab":{center:[0,.42,0],pixels_per_meter:170}};
+const peaks={"mara-smith":.8,"mirror-crab":.4};
+function settings(){return {op:"view",width:320,height:320,yaw:+$("yaw").value,pitch:12,...cameras[$("model").value]}}
+function render(){
+ if(!actorRig)return;
+ const p=actorRig.sample(clip,time,false),f=actorRig.frame(p),camera=settings(),image=actorRig.query(p,camera);
+ ctx.putImageData(new ImageData(image.pixels,image.width,image.height),0,0);
+ if(restCount===null)restCount=actorRig.rest(camera).info.visible_pixels;
+ $("pixels").value=image.info.visible_pixels;$("restPixels").value=restCount;
+ $("joints").value=Object.keys(f.joints).filter(id=>Math.hypot(...f.joints[id].map((x,i)=>x-restPose.joints[id][i]))>1e-5).length;
+ $("seconds").value=time.toFixed(2)+" s";$("time").value=time;
+ $("angle").value=$("yaw").value+"°";
+}
+function setPlaying(v){playing=v;$("play").textContent=v?"Pause":"Play";last=0}
+function reportError(e){setPlaying(false);$("status").textContent=String(e.message||e);$("status").classList.add("error");for(const c of controls)c.disabled=c.id!=="model"}
+async function select(){
+ const n=++token;setPlaying(false);actorRig=null;for(const c of controls)c.disabled=true;
+ $("status").classList.remove("error");$("status").textContent="Loading rig…";
+ try{
+  const id=$("model").value,res=await fetch("rigs/"+id+".json");
+  if(!res.ok)throw Error("Rig load failed: "+res.status);
+  const a=await RoomArticulation.open(world,world.owner,await res.json());
+  if(n!==token)return;
+  actorRig=a;clip=Object.values(a.clips)[0];restPose=a.frame();restCount=null;time=0;$("time").max=clip.duration;
+  $("status").textContent=clip.name+" · checkpoint "+world.revision;
+  for(const c of controls)c.disabled=false;render();
+ }catch(e){if(n===token)reportError(e)}
+}
+$("model").onchange=select;
+$("play").onclick=()=>{if(!actorRig)return;setPlaying(!playing);if(playing&&time>=clip.duration)time=0;render()};
+$("rest").onclick=()=>{setPlaying(false);time=0;render()};
+$("peak").onclick=()=>{setPlaying(false);time=peaks[$("model").value];render()};
+$("time").oninput=()=>{setPlaying(false);time=+$("time").value;render()};
+$("yaw").oninput=()=>{restCount=null;render()};
+function tick(now){if(playing&&actorRig){if(last)time=(time+(now-last)/1000)%clip.duration;last=now;if(now-drawTime>40){try{render();drawTime=now}catch(e){reportError(e)}}}requestAnimationFrame(tick)}
+(async()=>{try{const res=await fetch("world.json");if(!res.ok)throw Error("Checkpoint load failed: "+res.status);world=await res.json();await select()}catch(e){reportError(e)}})();
+requestAnimationFrame(tick);
+</script></body></html>

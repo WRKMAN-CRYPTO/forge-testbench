@@ -1,0 +1,283 @@
+{
+  "version": "FORM-RIG/1",
+  "object": "mara-smith",
+  "model_sha256": "b6cf6260a09d234b006c7a6e28e4bdb93d079fe24d6ebd3302650bfac214635b",
+  "joints": {
+    "root": {
+      "p": [
+        0,
+        0.86,
+        0
+      ]
+    },
+    "shoulder": {
+      "parent": "root",
+      "p": [
+        0.22684444444444443,
+        1.2906666666666666,
+        0
+      ]
+    },
+    "elbow": {
+      "parent": "shoulder",
+      "p": [
+        0.3289244444444444,
+        1.0951111111111111,
+        0
+      ]
+    },
+    "wrist": {
+      "parent": "elbow",
+      "p": [
+        0.40831999999999996,
+        1.1244444444444444,
+        0.15644444444444444
+      ]
+    }
+  },
+  "bindings": {
+    "leg_l": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "boot_l": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "leg_r": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "boot_r": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "hips": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "torso": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "belt": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "buckle": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "neck": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "head": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "ear_l": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "eye_l": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "ear_r": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "eye_r": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "nose": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "mouth": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "haircap": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "sleeve_l": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "forearm_l": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "hand_l": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "sleeve_r": [
+      [
+        "shoulder",
+        1
+      ]
+    ],
+    "forearm_r": [
+      [
+        "elbow",
+        1
+      ]
+    ],
+    "hand_r": [
+      [
+        "wrist",
+        1
+      ]
+    ],
+    "apron": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "strap": [
+      [
+        "root",
+        1
+      ]
+    ],
+    "hammer_handle": [
+      [
+        "wrist",
+        1
+      ]
+    ],
+    "hammer_head": [
+      [
+        "wrist",
+        1
+      ]
+    ],
+    "headband": [
+      [
+        "root",
+        1
+      ]
+    ]
+  },
+  "clips": {
+    "hammer": {
+      "name": "Raise and lower hammer",
+      "duration": 2.4,
+      "interpolation": "smooth",
+      "keys": [
+        {
+          "t": 0
+        },
+        {
+          "t": 0.8,
+          "joints": {
+            "shoulder": [
+              -12,
+              0,
+              30
+            ],
+            "elbow": [
+              -65,
+              0,
+              4
+            ],
+            "wrist": [
+              20,
+              0,
+              -4
+            ]
+          }
+        },
+        {
+          "t": 1.1,
+          "joints": {
+            "shoulder": [
+              -12,
+              0,
+              30
+            ],
+            "elbow": [
+              -65,
+              0,
+              4
+            ],
+            "wrist": [
+              20,
+              0,
+              -4
+            ]
+          }
+        },
+        {
+          "t": 1.55,
+          "joints": {
+            "shoulder": [
+              8,
+              0,
+              -8
+            ],
+            "elbow": [
+              15,
+              0,
+              0
+            ],
+            "wrist": [
+              -8,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "t": 2.4
+        }
+      ]
+    }
+  }
+}

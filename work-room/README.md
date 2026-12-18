@@ -25,3 +25,7 @@ JSON instruction lists; no arbitrary code, network, files, loops or nested progr
 ## Checkpoints
 
 empty.json is the independent revision-zero origin. world.json is the Work Room checkpoint. Visit journals record actual actions.
+
+## Optional articulation companion (FORM 011)
+
+[Articulation Bench](articulation.html) previews poses of Mara and Mirror Crab. [Companion manual](ARTICULATION.md) describes agent access, persistent rig records, and the read-only posed metrology API. The room engine, checkpoint and journal protocol are unchanged.
