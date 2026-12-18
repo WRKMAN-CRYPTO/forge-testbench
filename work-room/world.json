@@ -1,7 +1,7 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 118,
+  "revision": 119,
   "active": "chatgpt",
   "visits": 7,
   "objects": {
@@ -13460,7 +13460,7 @@
         0.0595,
         0
       ],
-      "text": "Reusable right hand, stylized closed grip. Units metres. Wrist attachment local [0,0,0]. Nominal handle axis X at y=.10,z=.026; candidate radius .014. Separate palm, wrist, 12 finger segments, 2 thumb segments. Static geometry; no rig or verified contact fit yet.",
+      "text": "Reusable right hand, stylized closed grip. Units metres. Wrist attachment local [0,0,0]. Nominal handle axis X at y=.10,z=.026; candidate radius .014. Separate palm, wrist, 12 finger segments, 2 thumb segments. Static geometry; no rig or verified contact fit yet.\nVerification: analytic cylinder versus exact box cross-sections, axis X, radius 14 mm, y=100 mm z=26 mm. Signed clearances (mm): palm=-4, wrist=51.607, finger0-proximal=0.036, finger0-middle=15, finger0-tip=1.075, finger1-proximal=0.036, finger1-middle=15, finger1-tip=1.075, finger2-proximal=0.036, finger2-middle=15, finger2-tip=1.075, finger3-proximal=0.036, finger3-middle=15, finger3-tip=1.075, thumb-base=-10.5, thumb-tip=-6. Negative means intersection; positive means gap. Grip fails nonpenetration; retain as prototype, not approved template.",
       "programs": {},
       "model": {
         "version": "FORM/1",
@@ -27793,6 +27793,16 @@
           "model": "hand-grip-001"
         },
         "revision": 117
+      }
+    },
+    {
+      "revision": 119,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "hand-grip-001",
+        "text": "Reusable right hand, stylized closed grip. Units metres. Wrist attachment local [0,0,0]. Nominal handle axis X at y=.10,z=.026; candidate radius .014. Separate palm, wrist, 12 finger segments, 2 thumb segments. Static geometry; no rig or verified contact fit yet.\nVerification: analytic cylinder versus exact box cross-sections, axis X, radius 14 mm, y=100 mm z=26 mm. Signed clearances (mm): palm=-4, wrist=51.607, finger0-proximal=0.036, finger0-middle=15, finger0-tip=1.075, finger1-proximal=0.036, finger1-middle=15, finger1-tip=1.075, finger2-proximal=0.036, finger2-middle=15, finger2-tip=1.075, finger3-proximal=0.036, finger3-middle=15, finger3-tip=1.075, thumb-base=-10.5, thumb-tip=-6. Negative means intersection; positive means gap. Grip fails nonpenetration; retain as prototype, not approved template.",
+        "revision": 118
       }
     }
   ]
