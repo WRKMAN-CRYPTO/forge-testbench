@@ -1,0 +1,674 @@
+{
+  "visitor": "chatgpt",
+  "initial_revision": 127,
+  "final_revision": 129,
+  "origin_blob_sha": "953c57387210feeda0cb5b4fbd195f6502e4691d",
+  "requests_and_results": [
+    {
+      "request": {
+        "op": "enter",
+        "revision": 127
+      },
+      "ok": true,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "read",
+        "id": "paper-room"
+      },
+      "ok": true,
+      "result": "Stephen drew this room from memory on paper. This is my small geometric echo of his drawing, not a copy. In his drawing the lantern actually shines. A room can exist in more than one medium."
+    },
+    {
+      "request": {
+        "op": "read",
+        "id": "lamploper"
+      },
+      "ok": true,
+      "result": "A small light with long legs. It goes where it is invited, stands beside things, and reads what they have to say. It casts no simulated light. No one needs to call it."
+    },
+    {
+      "request": {
+        "op": "read",
+        "id": "nowhere"
+      },
+      "ok": true,
+      "result": "A doorway without a wall. You are already on both sides."
+    },
+    {
+      "request": {
+        "op": "model_query",
+        "id": "paper-room",
+        "query": {
+          "op": "measure",
+          "width": 96,
+          "height": 96,
+          "views": [
+            {
+              "yaw": 0
+            },
+            {
+              "yaw": 45
+            },
+            {
+              "yaw": 90
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "result": {
+        "revision": 1,
+        "views": [
+          {
+            "yaw": 0,
+            "pitch": 0,
+            "zoom": 1,
+            "mode": "color",
+            "center": [
+              0,
+              0.001,
+              -1.3877787807814457e-17
+            ],
+            "background": [
+              16,
+              21,
+              30
+            ],
+            "visible_pixels": 101,
+            "visible_by_part": {
+              "hole": 4,
+              "tray": 6,
+              "block_a": 1,
+              "block_b": 6,
+              "door": 12,
+              "lamp": 4,
+              "paper": 68
+            },
+            "revision": 1,
+            "width": 96,
+            "height": 96,
+            "pixels_per_meter": 241.33596956453434,
+            "silhouette": {
+              "area_px": 101,
+              "area_m2": 0.0017341124759670571,
+              "bounds_px": [
+                14,
+                47,
+                81,
+                48
+              ],
+              "extent_px": [
+                68,
+                2
+              ],
+              "extent_m": [
+                0.28176487791148136,
+                0.008287202291514157
+              ],
+              "perimeter_grid_edges": 146,
+              "perimeter_grid_m": 0.6049657672805335,
+              "coverage_fraction": 0.010959201388888888,
+              "touches_frame_edge": false
+            },
+            "parts": [
+              {
+                "id": "paper",
+                "projected_pixels": 68,
+                "visible_pixels": 68,
+                "occlusion_fraction": 0,
+                "visible_extent_px": [
+                  68,
+                  1
+                ],
+                "visible_bounds_px": [
+                  14,
+                  48,
+                  81,
+                  48
+                ]
+              },
+              {
+                "id": "door",
+                "projected_pixels": 12,
+                "visible_pixels": 12,
+                "occlusion_fraction": 0,
+                "visible_extent_px": [
+                  12,
+                  1
+                ],
+                "visible_bounds_px": [
+                  42,
+                  47,
+                  53,
+                  47
+                ]
+              },
+              {
+                "id": "block_a",
+                "projected_pixels": 6,
+                "visible_pixels": 1,
+                "occlusion_fraction": 0.8333333333333334,
+                "visible_extent_px": [
+                  1,
+                  1
+                ],
+                "visible_bounds_px": [
+                  31,
+                  47,
+                  31,
+                  47
+                ]
+              },
+              {
+                "id": "block_b",
+                "projected_pixels": 6,
+                "visible_pixels": 6,
+                "occlusion_fraction": 0,
+                "visible_extent_px": [
+                  6,
+                  1
+                ],
+                "visible_bounds_px": [
+                  34,
+                  47,
+                  39,
+                  47
+                ]
+              },
+              {
+                "id": "lamp",
+                "projected_pixels": 4,
+                "visible_pixels": 4,
+                "occlusion_fraction": 0,
+                "visible_extent_px": [
+                  4,
+                  1
+                ],
+                "visible_bounds_px": [
+                  57,
+                  47,
+                  60,
+                  47
+                ]
+              },
+              {
+                "id": "hole",
+                "projected_pixels": 10,
+                "visible_pixels": 4,
+                "occlusion_fraction": 0.6,
+                "visible_extent_px": [
+                  10,
+                  1
+                ],
+                "visible_bounds_px": [
+                  21,
+                  47,
+                  30,
+                  47
+                ]
+              },
+              {
+                "id": "tray",
+                "projected_pixels": 6,
+                "visible_pixels": 6,
+                "occlusion_fraction": 0,
+                "visible_extent_px": [
+                  6,
+                  1
+                ],
+                "visible_bounds_px": [
+                  23,
+                  47,
+                  28,
+                  47
+                ]
+              }
+            ]
+          },
+          {
+            "yaw": 45,
+            "pitch": 0,
+            "zoom": 1,
+            "mode": "color",
+            "center": [
+              0,
+              0.001,
+              -1.3877787807814457e-17
+            ],
+            "background": [
+              16,
+              21,
+              30
+            ],
+            "visible_pixels": 110,
+            "visible_by_part": {
+              "block_a": 9,
+              "block_b": 1,
+              "hole": 9,
+              "tray": 7,
+              "paper": 84
+            },
+            "revision": 1,
+            "width": 96,
+            "height": 96,
+            "pixels_per_meter": 241.33596956453434,
+            "silhouette": {
+              "area_px": 110,
+              "area_m2": 0.0018886373500631313,
+              "bounds_px": [
+                6,
+                47,
+                89,
+                48
+              ],
+              "extent_px": [
+                84,
+                2
+              ],
+              "extent_m": [
+                0.34806249624359464,
+                0.008287202291514157
+              ],
+              "perimeter_grid_edges": 172,
+              "perimeter_grid_m": 0.7126993970702176,
+              "coverage_fraction": 0.011935763888888888,
+              "touches_frame_edge": false
+            },
+            "parts": [
+              {
+                "id": "paper",
+                "projected_pixels": 84,
+                "visible_pixels": 84,
+                "occlusion_fraction": 0,
+                "visible_extent_px": [
+                  84,
+                  1
+                ],
+                "visible_bounds_px": [
+                  6,
+                  48,
+                  89,
+                  48
+                ]
+              },
+              {
+                "id": "door",
+                "projected_pixels": 10,
+                "visible_pixels": 0,
+                "occlusion_fraction": 1,
+                "visible_extent_px": [
+                  0,
+                  0
+                ],
+                "visible_bounds_px": null
+              },
+              {
+                "id": "block_a",
+                "projected_pixels": 9,
+                "visible_pixels": 9,
+                "occlusion_fraction": 0,
+                "visible_extent_px": [
+                  9,
+                  1
+                ],
+                "visible_bounds_px": [
+                  24,
+                  47,
+                  32,
+                  47
+                ]
+              },
+              {
+                "id": "block_b",
+                "projected_pixels": 9,
+                "visible_pixels": 1,
+                "occlusion_fraction": 0.8888888888888888,
+                "visible_extent_px": [
+                  1,
+                  1
+                ],
+                "visible_bounds_px": [
+                  33,
+                  47,
+                  33,
+                  47
+                ]
+              },
+              {
+                "id": "lamp",
+                "projected_pixels": 7,
+                "visible_pixels": 0,
+                "occlusion_fraction": 1,
+                "visible_extent_px": [
+                  0,
+                  0
+                ],
+                "visible_bounds_px": null
+              },
+              {
+                "id": "hole",
+                "projected_pixels": 14,
+                "visible_pixels": 9,
+                "occlusion_fraction": 0.3571428571428571,
+                "visible_extent_px": [
+                  9,
+                  1
+                ],
+                "visible_bounds_px": [
+                  34,
+                  47,
+                  42,
+                  47
+                ]
+              },
+              {
+                "id": "tray",
+                "projected_pixels": 7,
+                "visible_pixels": 7,
+                "occlusion_fraction": 0,
+                "visible_extent_px": [
+                  7,
+                  1
+                ],
+                "visible_bounds_px": [
+                  43,
+                  47,
+                  49,
+                  47
+                ]
+              }
+            ]
+          },
+          {
+            "yaw": 90,
+            "pitch": 0,
+            "zoom": 1,
+            "mode": "color",
+            "center": [
+              0,
+              0.001,
+              -1.3877787807814457e-17
+            ],
+            "background": [
+              16,
+              21,
+              30
+            ],
+            "visible_pixels": 76,
+            "visible_by_part": {
+              "lamp": 4,
+              "door": 2,
+              "block_a": 6,
+              "hole": 10,
+              "tray": 4,
+              "paper": 50
+            },
+            "revision": 1,
+            "width": 96,
+            "height": 96,
+            "pixels_per_meter": 241.33596956453434,
+            "silhouette": {
+              "area_px": 76,
+              "area_m2": 0.0013048767145890725,
+              "bounds_px": [
+                23,
+                47,
+                72,
+                48
+              ],
+              "extent_px": [
+                50,
+                2
+              ],
+              "extent_m": [
+                0.20718005728785394,
+                0.008287202291514157
+              ],
+              "perimeter_grid_edges": 108,
+              "perimeter_grid_m": 0.44750892374176454,
+              "coverage_fraction": 0.008246527777777778,
+              "touches_frame_edge": false
+            },
+            "parts": [
+              {
+                "id": "paper",
+                "projected_pixels": 50,
+                "visible_pixels": 50,
+                "occlusion_fraction": 0,
+                "visible_extent_px": [
+                  50,
+                  1
+                ],
+                "visible_bounds_px": [
+                  23,
+                  48,
+                  72,
+                  48
+                ]
+              },
+              {
+                "id": "door",
+                "projected_pixels": 2,
+                "visible_pixels": 2,
+                "occlusion_fraction": 0,
+                "visible_extent_px": [
+                  2,
+                  1
+                ],
+                "visible_bounds_px": [
+                  30,
+                  47,
+                  31,
+                  47
+                ]
+              },
+              {
+                "id": "block_a",
+                "projected_pixels": 6,
+                "visible_pixels": 6,
+                "occlusion_fraction": 0,
+                "visible_extent_px": [
+                  6,
+                  1
+                ],
+                "visible_bounds_px": [
+                  37,
+                  47,
+                  42,
+                  47
+                ]
+              },
+              {
+                "id": "block_b",
+                "projected_pixels": 6,
+                "visible_pixels": 0,
+                "occlusion_fraction": 1,
+                "visible_extent_px": [
+                  0,
+                  0
+                ],
+                "visible_bounds_px": null
+              },
+              {
+                "id": "lamp",
+                "projected_pixels": 6,
+                "visible_pixels": 4,
+                "occlusion_fraction": 0.33333333333333337,
+                "visible_extent_px": [
+                  6,
+                  1
+                ],
+                "visible_bounds_px": [
+                  28,
+                  47,
+                  33,
+                  47
+                ]
+              },
+              {
+                "id": "hole",
+                "projected_pixels": 10,
+                "visible_pixels": 10,
+                "occlusion_fraction": 0,
+                "visible_extent_px": [
+                  10,
+                  1
+                ],
+                "visible_bounds_px": [
+                  55,
+                  47,
+                  64,
+                  47
+                ]
+              },
+              {
+                "id": "tray",
+                "projected_pixels": 4,
+                "visible_pixels": 4,
+                "occlusion_fraction": 0,
+                "visible_extent_px": [
+                  4,
+                  1
+                ],
+                "visible_bounds_px": [
+                  65,
+                  47,
+                  68,
+                  47
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "op": "inspect",
+        "id": "paper-room"
+      },
+      "ok": true,
+      "result": {
+        "id": "paper-room",
+        "label": "A room drawn from memory",
+        "parent": null,
+        "position": [
+          0.9,
+          0.805,
+          0
+        ],
+        "bounds_m": [
+          [
+            0.76,
+            1.04
+          ],
+          [
+            0.803,
+            0.809
+          ],
+          [
+            -0.10500000000000001,
+            0.10499999999999998
+          ]
+        ],
+        "text_length": 190,
+        "programs": [],
+        "children": [],
+        "model": {
+          "revision": 1,
+          "triangles": 84,
+          "triangle_limit": 1000,
+          "vertices": 56,
+          "parts": 7,
+          "materials": [
+            "white",
+            "ink",
+            "scarf",
+            "metal"
+          ],
+          "material_limit": 16,
+          "material_count": 4,
+          "materials_remaining": 12,
+          "material_at_limit": false,
+          "edge_errors": 0,
+          "orientation_errors": 0,
+          "degenerate_triangles": 0,
+          "summed_signed_volume_m3": 0.00024314999999999997,
+          "mirror_mean_vertex_error_m": 0.029445194313972807,
+          "bounds_m": [
+            [
+              -0.14,
+              0.14
+            ],
+            [
+              -0.002,
+              0.004
+            ],
+            [
+              -0.10500000000000001,
+              0.10499999999999998
+            ]
+          ],
+          "objects": [
+            {
+              "id": "paper",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "door",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "block_a",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "block_b",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "lamp",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "hole",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            },
+            {
+              "id": "tray",
+              "vertices": 8,
+              "faces": 6,
+              "triangles": 12
+            }
+          ],
+          "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+        }
+      }
+    },
+    {
+      "request": {
+        "op": "leave",
+        "revision": 128
+      },
+      "ok": true,
+      "result": null
+    }
+  ],
+  "observations": "I revisited the paper-room, the Lamploper and the doorway without a wall. I measured the paper-room from three angles. I thought about how an echo of a place survives by leaving out most of that place; the few remaining features are an invitation to complete it in imagination. I left the objects untouched.",
+  "full_replay_verified": true,
+  "departed": true
+}
