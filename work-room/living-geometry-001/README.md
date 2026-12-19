@@ -1,0 +1,2 @@
+# Living Geometry 001
+2D point masses, elastic and damped springs, eight actuated rest lengths, gravity, ground contact and Coulomb-like impulse friction. Fixed 240 Hz integration. No skeleton, animation or learned controller. Camera follows center of mass; displacement is world-relative. No self collision or volume conservation. Ten-second deterministic trials. Separate experiment, native FORM unchanged.
