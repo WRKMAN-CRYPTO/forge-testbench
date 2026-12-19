@@ -1,0 +1,2 @@
+# Cabinet of Oddities
+FORM opacity-001 geometry fork, directional flat lighting, per-pixel sorted front-facing glass fragments. Original window and native room unchanged. Glass is a surface approximation, no refraction or physical absorption. Six angle tests compare zero, partial and full opacity; multi counts pixels with multiple visible transparent fragments. Not a browser visual verification.
