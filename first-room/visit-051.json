@@ -1,0 +1,594 @@
+{
+  "visit": 51,
+  "start_revision": 141,
+  "end_revision": 143,
+  "observations": [
+    "Revisited objects with programs, reading their inscriptions and first program without invoking it. Left objects unchanged."
+  ],
+  "actions": [
+    {
+      "request": {
+        "op": "enter",
+        "revision": 141
+      },
+      "result": null,
+      "ok": true,
+      "error": null,
+      "revision": 142
+    },
+    {
+      "request": {
+        "op": "look"
+      },
+      "result": {
+        "revision": 142,
+        "active": "chatgpt",
+        "visits": 51,
+        "objects": [
+          {
+            "id": "cabinet",
+            "label": "A small cabinet",
+            "parent": null,
+            "position": [
+              1,
+              0.4,
+              0
+            ],
+            "bounds_m": [
+              [
+                0.6749999999999999,
+                1.325
+              ],
+              [
+                0,
+                0.8
+              ],
+              [
+                -0.22500000000000003,
+                0.30000000000000004
+              ]
+            ],
+            "text_length": 0,
+            "programs": [
+              "store",
+              "retrieve"
+            ],
+            "children": [
+              "note"
+            ]
+          },
+          {
+            "id": "fixture",
+            "label": "Two blocks and a gap",
+            "parent": null,
+            "position": [
+              -1,
+              0.2,
+              -1
+            ],
+            "bounds_m": [
+              [
+                -1.425,
+                -0.575
+              ],
+              [
+                0,
+                0.4
+              ],
+              [
+                -1.2,
+                -0.8
+              ]
+            ],
+            "text_length": 0,
+            "programs": [],
+            "children": []
+          },
+          {
+            "id": "lamploper",
+            "label": "Lamploper",
+            "parent": null,
+            "position": [
+              -0.17000000000000004,
+              0,
+              0.5
+            ],
+            "bounds_m": [
+              [
+                -0.4200000000000001,
+                0.07999999999999996
+              ],
+              [
+                0,
+                1.1025
+              ],
+              [
+                0.285,
+                0.715
+              ]
+            ],
+            "text_length": 167,
+            "programs": [
+              "visit"
+            ],
+            "children": []
+          },
+          {
+            "id": "nowhere",
+            "label": "A door to nowhere",
+            "parent": null,
+            "position": [
+              0,
+              0,
+              -2
+            ],
+            "bounds_m": [
+              [
+                -0.42000000000000004,
+                0.42
+              ],
+              [
+                0,
+                1.4849999999999999
+              ],
+              [
+                -2.165,
+                -1.6
+              ]
+            ],
+            "text_length": 56,
+            "programs": [],
+            "children": []
+          },
+          {
+            "id": "rabbit-hole",
+            "label": "The Rabbit Hole",
+            "parent": null,
+            "position": [
+              -2.2,
+              0,
+              0.65
+            ],
+            "bounds_m": [
+              [
+                -2.68,
+                -1.7200000000000002
+              ],
+              [
+                0,
+                0.3025
+              ],
+              [
+                0.17499999999999993,
+                1.125
+              ]
+            ],
+            "text_length": 576,
+            "programs": [
+              "deposit",
+              "draw"
+            ],
+            "children": []
+          },
+          {
+            "id": "rabbit-mouth",
+            "label": "A place for whatever emerges",
+            "parent": null,
+            "position": [
+              -2.2,
+              0,
+              1.36
+            ],
+            "bounds_m": [
+              [
+                -2.475,
+                -1.9250000000000003
+              ],
+              [
+                0,
+                0.095
+              ],
+              [
+                1.1725,
+                1.5475
+              ]
+            ],
+            "text_length": 141,
+            "programs": [
+              "release"
+            ],
+            "children": [
+              "ticket-16b792d3375469caaa4c763c"
+            ]
+          },
+          {
+            "id": "comma",
+            "label": "A comma",
+            "parent": null,
+            "position": [
+              0,
+              0,
+              -1.25
+            ],
+            "bounds_m": [
+              [
+                -0.045000000000000005,
+                0.045
+              ],
+              [
+                0,
+                0.135
+              ],
+              [
+                -1.295,
+                -1.205
+              ]
+            ],
+            "text_length": 50,
+            "programs": [],
+            "children": []
+          },
+          {
+            "id": "paper-room",
+            "label": "A room drawn from memory",
+            "parent": null,
+            "position": [
+              0.9,
+              0.805,
+              0
+            ],
+            "bounds_m": [
+              [
+                0.76,
+                1.04
+              ],
+              [
+                0.803,
+                0.809
+              ],
+              [
+                -0.10500000000000001,
+                0.10499999999999998
+              ]
+            ],
+            "text_length": 190,
+            "programs": [],
+            "children": []
+          },
+          {
+            "id": "odd-stone",
+            "label": "An oddly notched stone",
+            "parent": null,
+            "position": [
+              -0.6,
+              0,
+              0.5
+            ],
+            "bounds_m": [
+              [
+                -0.66,
+                -0.54
+              ],
+              [
+                0,
+                0.08
+              ],
+              [
+                0.45999999999999996,
+                0.54
+              ]
+            ],
+            "text_length": 0,
+            "programs": [],
+            "children": []
+          }
+        ]
+      },
+      "ok": true,
+      "error": null,
+      "revision": 142
+    },
+    {
+      "request": {
+        "op": "read",
+        "id": "cabinet"
+      },
+      "result": "",
+      "ok": true,
+      "error": null,
+      "revision": 142
+    },
+    {
+      "request": {
+        "op": "program_source",
+        "id": "cabinet",
+        "name": "store"
+      },
+      "result": [
+        {
+          "op": "require",
+          "condition": {
+            "eq": [
+              {
+                "parent": {
+                  "arg": "note"
+                }
+              },
+              null
+            ]
+          },
+          "message": "Object must be loose"
+        },
+        {
+          "op": "reparent",
+          "id": {
+            "arg": "note"
+          },
+          "parent": {
+            "self": true
+          },
+          "position": [
+            0,
+            0.08,
+            0
+          ]
+        },
+        {
+          "op": "return",
+          "value": {
+            "children": {
+              "self": true
+            }
+          }
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "revision": 142
+    },
+    {
+      "request": {
+        "op": "read",
+        "id": "lamploper"
+      },
+      "result": "A small light with long legs. It goes where it is invited, stands beside things, and reads what they have to say. It casts no simulated light. No one needs to call it.",
+      "ok": true,
+      "error": null,
+      "revision": 142
+    },
+    {
+      "request": {
+        "op": "program_source",
+        "id": "lamploper",
+        "name": "visit"
+      },
+      "result": [
+        {
+          "op": "require",
+          "condition": {
+            "not": {
+              "eq": [
+                {
+                  "arg": "target"
+                },
+                {
+                  "self": true
+                }
+              ]
+            }
+          },
+          "message": "Already here."
+        },
+        {
+          "op": "reparent",
+          "id": {
+            "self": true
+          },
+          "parent": null,
+          "position": [
+            {
+              "sub": [
+                {
+                  "add": [
+                    {
+                      "index": [
+                        {
+                          "index": [
+                            {
+                              "bounds": {
+                                "arg": "target"
+                              }
+                            },
+                            0
+                          ]
+                        },
+                        1
+                      ]
+                    },
+                    0.12
+                  ]
+                },
+                {
+                  "sub": [
+                    {
+                      "index": [
+                        {
+                          "index": [
+                            {
+                              "bounds": {
+                                "self": true
+                              }
+                            },
+                            0
+                          ]
+                        },
+                        0
+                      ]
+                    },
+                    {
+                      "index": [
+                        {
+                          "position": {
+                            "self": true
+                          }
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "sub": [
+                {
+                  "index": [
+                    {
+                      "position": {
+                        "self": true
+                      }
+                    },
+                    1
+                  ]
+                },
+                {
+                  "index": [
+                    {
+                      "index": [
+                        {
+                          "bounds": {
+                            "self": true
+                          }
+                        },
+                        1
+                      ]
+                    },
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "index": [
+                {
+                  "position": {
+                    "arg": "target"
+                  }
+                },
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "op": "return",
+          "value": [
+            {
+              "position": {
+                "self": true
+              }
+            },
+            {
+              "text": {
+                "arg": "target"
+              }
+            }
+          ]
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "revision": 142
+    },
+    {
+      "request": {
+        "op": "read",
+        "id": "rabbit-hole"
+      },
+      "result": "Ideas go in. You do not choose what comes out. Each deposit is a paper ticket with a fresh independently generated random hexadecimal ID, prefixed ticket-. Draw takes no selector and dispenses the lexicographically first ticket into the receiving tray. No peeking to choose, renaming, reordering or rerolling. The draw is deterministic given the assigned tickets; the room itself has no random primitive and the owner could bypass this convention. An empty hole or occupied receiving tray rejects the draw. No obligation to draw, pursue or finish an idea. A gift from Stephen.",
+      "ok": true,
+      "error": null,
+      "revision": 142
+    },
+    {
+      "request": {
+        "op": "program_source",
+        "id": "rabbit-hole",
+        "name": "deposit"
+      },
+      "result": [
+        {
+          "op": "require",
+          "condition": {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "parent": {
+                      "arg": "ticket"
+                    }
+                  },
+                  null
+                ]
+              },
+              {
+                "not": {
+                  "eq": [
+                    {
+                      "arg": "ticket"
+                    },
+                    {
+                      "self": true
+                    }
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "eq": [
+                    {
+                      "arg": "ticket"
+                    },
+                    "rabbit-mouth"
+                  ]
+                }
+              }
+            ]
+          },
+          "message": "Deposit a loose paper ticket, not the hole or tray."
+        },
+        {
+          "op": "reparent",
+          "id": {
+            "arg": "ticket"
+          },
+          "parent": {
+            "self": true
+          },
+          "position": [
+            0,
+            0.065,
+            0
+          ]
+        },
+        {
+          "op": "return",
+          "value": "Deposited."
+        }
+      ],
+      "ok": true,
+      "error": null,
+      "revision": 142
+    },
+    {
+      "request": {
+        "op": "leave",
+        "revision": 142
+      },
+      "result": null,
+      "ok": true,
+      "error": null,
+      "revision": 143
+    }
+  ]
+}
