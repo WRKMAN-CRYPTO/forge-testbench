@@ -1,0 +1,6 @@
+"use strict";
+function define(p,n,h){if(!/^[A-Za-z][A-Za-z0-9_-]{0,47}$/.test(n)||["constructor","prototype","__proto__"].includes(n)||Object.hasOwn(p,n)||!/^#[0-9a-fA-F]{6}$/.test(h))throw Error("Invalid or duplicate color");return {...p,[n]:h.toLowerCase()}}
+function blend(p,n,a,b,t){if(!Object.hasOwn(p,a)||!Object.hasOwn(p,b)||!Number.isFinite(t)||t<0||t>1)throw Error("Invalid blend");return define(p,n,"#"+[1,3,5].map(i=>Math.round(parseInt(p[a].slice(i,i+2),16)*(1-t)+parseInt(p[b].slice(i,i+2),16)*t).toString(16).padStart(2,"0")).join(""))}
+function create(F,p){let colors={};for(const [n,h] of Object.entries(p))colors=define(colors,n,h);const s=F.studio(colors);return {dispatch:r=>s.dispatch(r),view:r=>s.view(r),record:()=>({version:"PALETTE/1",palette:{...colors},model:s.dispatch({op:"journal"})})}}
+function restore(F,r){if(r.version!=="PALETTE/1")throw Error("Invalid record");const s=create(F,r.palette);for(const e of r.model.journal){let ok=true;try{s.dispatch(e.request)}catch{ok=false}if(ok!==e.ok)throw Error("Replay mismatch")}if(JSON.stringify(s.record().model)!==JSON.stringify(r.model))throw Error("Journal mismatch");return s}
+module.exports={define,blend,create,restore};
