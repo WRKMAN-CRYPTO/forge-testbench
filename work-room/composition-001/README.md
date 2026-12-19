@@ -1,0 +1,2 @@
+# Composition Bench 001
+Independent scene compositor using exact Work Room OBJ exports. Browser controls and Node compose/measure functions. Orthographic camera, directional shading, fog, per-instance transforms, JSON export. Visibility is approximate triangle-average-depth rasterization, not exact per-pixel interpolated depth. No cast shadows, perspective or visual contrast metric yet. No original model or game changes. Browser UI not live-tested.
