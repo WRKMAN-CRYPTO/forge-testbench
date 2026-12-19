@@ -1,0 +1,100 @@
+{
+  "intention": "A lone defender stands between a smaller traveling companion and an approaching enormous creature at the ruined gate. The defender chooses to hold the line rather than flee. The warm fading sky suggests a last chance to reach safety.",
+  "scene": {
+    "width": 600,
+    "height": 300,
+    "sky": [
+      110,
+      82,
+      70
+    ],
+    "fog": 0.075,
+    "camera": {
+      "yaw": 0,
+      "pitch": 5,
+      "zoom": 55
+    },
+    "light": {
+      "direction": [
+        -0.7,
+        0.45,
+        -0.6
+      ],
+      "ambient": 0.43,
+      "intensity": 0.57
+    },
+    "objects": [
+      {
+        "id": "gate",
+        "asset": "ashen-gate",
+        "position": [
+          0,
+          0,
+          3
+        ],
+        "yaw": 0,
+        "scale": 1,
+        "colors": {
+          "#a9bec7": "#657780",
+          "#493638": "#66564b"
+        }
+      },
+      {
+        "id": "aren",
+        "asset": "hero-frontier-001",
+        "position": [
+          -1.45,
+          0,
+          -1.4
+        ],
+        "yaw": 0,
+        "scale": 1
+      },
+      {
+        "id": "grief",
+        "asset": "grief-engine",
+        "position": [
+          3.1,
+          0,
+          0.1
+        ],
+        "yaw": 180,
+        "scale": 1.55
+      },
+      {
+        "id": "companion",
+        "asset": "hero-frontier-001",
+        "position": [
+          -2.6,
+          0,
+          -0.65
+        ],
+        "yaw": 0,
+        "scale": 0.72
+      }
+    ]
+  },
+  "metrics": {
+    "gate": {
+      "projected": 78254,
+      "visible": 64607,
+      "occluded": 13647
+    },
+    "grief": {
+      "projected": 12048,
+      "visible": 12048,
+      "occluded": 0
+    },
+    "companion": {
+      "projected": 1168,
+      "visible": 1168,
+      "occluded": 0
+    },
+    "aren": {
+      "projected": 2300,
+      "visible": 2300,
+      "occluded": 0
+    }
+  },
+  "limitations": "Companion is a scaled duplicate of armed Aren, not a distinct child or civilian; static poses; no visual inspection."
+}
