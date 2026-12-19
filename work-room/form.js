@@ -1,5 +1,6 @@
-function workshop(){
+function workshop(custom={},opacity={}){
  const palette={skin:"#d5a17b",skinShadow:"#a56d55",hair:"#302d3b",hairLight:"#63516a",coat:"#275b65",coatLight:"#40858a",coatDark:"#193944",scarf:"#e29a42",scarfDark:"#ae592e",pants:"#424960",boot:"#493638",sole:"#24252f",metal:"#a9bec7",white:"#e9dfce",eye:"#376d91",ink:"#171d28"};
+ for(const [k,v] of Object.entries(custom)){if(!/^[a-zA-Z][a-zA-Z0-9_-]{0,31}$/.test(k)||Object.hasOwn(palette,k)||!/^#[0-9a-fA-F]{6}$/.test(v))throw Error("Invalid custom material "+k);palette[k]=v}for(const [k,v] of Object.entries(opacity))if(!Object.hasOwn(palette,k)||!Number.isFinite(v)||v<0||v>1)throw Error("Invalid opacity "+k);
  const copy=x=>JSON.parse(JSON.stringify(x)),add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,k)=>a.map(v=>v*k),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.hypot(...a),unit=a=>mul(a,1/(len(a)||1)),avg=a=>mul(a.reduce(add,[0,0,0]),1/a.length);
  const num=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b,vec=v=>Array.isArray(v)&&v.length===3&&v.every(x=>num(x,-10,10)),fail=m=>{throw Error(m)},color=c=>{if(!Object.hasOwn(palette,c))fail("Unknown material "+c);return c};
  let parts=[],history=[],log=[],groups=[];
@@ -28,22 +29,23 @@ function workshop(){
  function batch(cs,preview=null){if(!Array.isArray(cs)||cs.length>400)fail("Expected array of up to 400 commands");const old=copy(parts),l=copy(log),g=copy(groups);let command_index=-1;try{for(const c of cs){command_index++;mutate(c);if(count()>1000)fail("1,000 triangle budget exceeded");if(parts.some(p=>p.v.some(v=>!vec(v))))fail("Coordinates out of bounds")}const s=inspect();if(s.edge_errors||s.orientation_errors||s.degenerate_triangles)fail("Invalid topology or degenerate triangle");if(preview)return preview(s,copy(parts),copy(groups));history.push({parts:old,log:l,groups:g});if(history.length>40)history.shift();log.push(...copy(cs));return s}catch(e){e.command_index=command_index;e.attempted_triangles=count();parts=old;log=l;groups=g;throw e}finally{if(preview){parts=old;log=l;groups=g}}}
  function undo(){if(history.length){const h=history.pop();parts=h.parts;log=h.log;groups=h.groups}return inspect()}
  function obj(){let s="# FORM 004, meters\nmtllib form-004.mtl\n",offset=1;for(const p of parts){s+="o "+p.id+"\n";for(const v of p.v)s+="v "+v.join(" ")+"\n";for(const f of p.f){s+="usemtl "+f.m+"\n";for(let j=1;j<f.i.length-1;j++)s+="f "+[f.i[0],f.i[j],f.i[j+1]].map(i=>i+offset).join(" ")+"\n"}offset+=p.v.length}return s}
- function mtl(){return Object.entries(palette).map(([k,v])=>"newmtl "+k+"\nKd "+[1,3,5].map(i=>(parseInt(v.slice(i,i+2),16)/255).toFixed(5)).join(" ")+"\n").join("\n")}
+ function mtl(){return Object.entries(palette).map(([k,v])=>"newmtl "+k+"\nKd "+[1,3,5].map(i=>(parseInt(v.slice(i,i+2),16)/255).toFixed(5)).join(" ")+(Object.hasOwn(opacity,k)?"\nd "+opacity[k]:"")+"\n").join("\n")}
  return {palette,execute:c=>batch([c]),batch,undo,inspect,mesh:()=>copy(parts),groups:()=>copy(groups),recipe:()=>copy(log),obj,mtl,add,sub,mul,dot,cross,unit,avg};
 }
 function raster(W,H,faces,project,painter=false,numeric=false,advanced=null){
  const pixels=numeric?null:new Uint8ClampedArray(W*H*4),depth=new Float32Array(W*H),owner=new Int32Array(W*H);depth.fill(-Infinity);owner.fill(-1);
  const stamps=numeric?new Int32Array(W*H):null,projected=Object.create(null);let partStamp=0,lastPart=null;const groupMask=advanced?new Uint32Array(W*H):null,regionProjected=advanced?.regionTest?new Uint8Array(W*H):null,regionVisible=advanced?.regionTest?new Uint8Array(W*H):null;
- const bg=advanced?.background??[16,21,30];if(pixels)for(let i=0;i<pixels.length;i+=4){pixels[i]=bg[0];pixels[i+1]=bg[1];pixels[i+2]=bg[2];pixels[i+3]=255}
- for(let k=0;k<faces.length;k++){const f=faces[k];if(numeric&&f.id!==lastPart){partStamp++;lastPart=f.id;projected[f.id]=0}const p=f.v.map(project),[a,b,c]=p;const den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(den)<1e-9)continue;
+ const bg=advanced?.background??(project.background??[16,21,30]);if(pixels)for(let i=0;i<pixels.length;i+=4){pixels[i]=bg[0];pixels[i+1]=bg[1];pixels[i+2]=bg[2];pixels[i+3]=255}
+ const layers=new Map();for(let k=0;k<faces.length;k++){const f=faces[k];if(f.alpha===0)continue;if(numeric&&f.id!==lastPart){partStamp++;lastPart=f.id;projected[f.id]=0}const p=f.v.map(project),[a,b,c]=p;const den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(den)<1e-9)continue;
  const xmin=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),xmax=Math.min(W-1,Math.ceil(Math.max(a[0],b[0],c[0]))),ymin=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),ymax=Math.min(H-1,Math.ceil(Math.max(a[1],b[1],c[1])));
  if(advanced){advanced.budget.candidate_samples+=Math.max(0,xmax-xmin+1)*Math.max(0,ymax-ymin+1);if(advanced.budget.candidate_samples>advanced.budget.max_candidate_samples)throw Error("Candidate-sample budget exceeded; split the request or lower resolution")}
- for(let y=ymin;y<=ymax;y++)for(let x=xmin;x<=xmax;x++){const px=x+.5,py=y+.5,u=((b[1]-c[1])*(px-c[0])+(c[0]-b[0])*(py-c[1]))/den,v=((c[1]-a[1])*(px-c[0])+(a[0]-c[0])*(py-c[1]))/den,w=1-u-v;if(u< -1e-7||v< -1e-7||w< -1e-7)continue;const z=u*f.v[0][2]+v*f.v[1][2]+w*f.v[2][2],i=y*W+x;if(numeric&&stamps[i]!==partStamp){stamps[i]=partStamp;projected[f.id]++}let inside=false;if(advanced){groupMask[i]|=f.groupMask??0;if(regionProjected){inside=advanced.regionTest(px,py,z);if(inside)regionProjected[i]=1}}if(!painter&&z<=depth[i]+1e-7)continue;depth[i]=z;owner[i]=k;if(regionVisible)regionVisible[i]=inside?1:0;if(pixels){const j=i*4;pixels[j]=f.rgb[0];pixels[j+1]=f.rgb[1];pixels[j+2]=f.rgb[2]}}
- }return {pixels,depth,owner,projected,groupMask,regionProjected,regionVisible};
+ for(let y=ymin;y<=ymax;y++)for(let x=xmin;x<=xmax;x++){const px=x+.5,py=y+.5,u=((b[1]-c[1])*(px-c[0])+(c[0]-b[0])*(py-c[1]))/den,v=((c[1]-a[1])*(px-c[0])+(a[0]-c[0])*(py-c[1]))/den,w=1-u-v;if(u< -1e-7||v< -1e-7||w< -1e-7)continue;const z=u*f.v[0][2]+v*f.v[1][2]+w*f.v[2][2],i=y*W+x;if(numeric&&stamps[i]!==partStamp){stamps[i]=partStamp;projected[f.id]++}let inside=false;if(advanced){groupMask[i]|=f.groupMask??0;if(regionProjected){inside=advanced.regionTest(px,py,z);if(inside)regionProjected[i]=1}}if(pixels&&f.alpha<1){const list=layers.get(i)??[];if(!list.some(q=>q.id===f.id&&Math.abs(q.z-z)<1e-7))list.push({z,id:f.id,k,alpha:f.alpha,rgb:f.rgb});layers.set(i,list);continue}if(!painter&&z<=depth[i]+1e-7)continue;depth[i]=z;owner[i]=k;if(regionVisible)regionVisible[i]=inside?1:0;if(pixels){const j=i*4;pixels[j]=f.rgb[0];pixels[j+1]=f.rgb[1];pixels[j+2]=f.rgb[2]}}
+ }for(const [i,list] of layers){for(const q of list.sort((a,b)=>a.z-b.z)){if(q.z<=depth[i]+1e-7)continue;for(let j=0;j<3;j++)pixels[i*4+j]=Math.round(q.rgb[j]*q.alpha+pixels[i*4+j]*(1-q.alpha));owner[i]=q.k}}return {pixels,depth,owner,projected,groupMask,regionProjected,regionVisible};
 }
 
-function studio(){
- const w=workshop(),journal=[],clone=x=>JSON.parse(JSON.stringify(x));let revision=0;
+function studio(custom={},opacity={}){
+ custom=JSON.parse(JSON.stringify(custom));opacity=JSON.parse(JSON.stringify(opacity));
+ const w=workshop(custom,opacity),journal=[],clone=x=>JSON.parse(JSON.stringify(x));let revision=0;
  function view(o={},parts=w.mesh(),numeric=false,advanced=null){
  const width=o.width??384,height=o.height??384,yaw=o.yaw??0,pitch=o.pitch??0,zoom=o.zoom??1,mode=o.mode??"color";
  if(![width,height].every(v=>Number.isInteger(v)&&v>=(advanced?16:64)&&v<=768)||![yaw,pitch,zoom].every(Number.isFinite)||zoom<.2||zoom>5||!["color","silhouette","normals","part"].includes(mode))throw Error("Invalid view settings");
@@ -53,8 +55,8 @@ function studio(){
  if(!Number.isFinite(sc)||sc<=0||sc>100000)throw Error("Invalid pixels_per_meter");
  if(advanced&&advanced.bounds){const [lo,hi]=advanced.bounds;advanced.regionTest=(px,py,z)=>{const X=(px-width/2)/sc,Y=(height/2-py)/sc,y=Y*cp+z*sp,Z=-Y*sp+z*cp,x=X*cy-Z*sy,zz=X*sy+Z*cy;return x+center[0]>=lo[0]&&x+center[0]<=hi[0]&&y+center[1]>=lo[1]&&y+center[1]<=hi[1]&&zz+center[2]>=lo[2]&&zz+center[2]<=hi[2]}}
  const rot=p=>{const [x,y,z]=w.sub(p,center),X=x*cy+z*sy,Z=-x*sy+z*cy;return [X,y*cp-Z*sp,y*sp+Z*cp]},project=v=>[width/2+v[0]*sc,height/2-v[1]*sc],faces=[];
- for(let k=0;k<parts.length;k++){const p=parts[k],v=p.v.map(rot);for(const face of p.f)for(let j=1;j<face.i.length-1;j++){const vs=[v[face.i[0]],v[face.i[j]],v[face.i[j+1]]],n=w.unit(w.cross(w.sub(vs[1],vs[0]),w.sub(vs[2],vs[0])));if(n[2]<=0)continue;const l=.55+.45*Math.max(0,w.dot(n,[-.35,.55,.76])),rgb=numeric&&!advanced?null:mode==="normals"?n.map(x=>Math.round((x+1)*127.5)):mode==="silhouette"?[223,229,229]:mode==="part"?[70+k*73%180,70+k*113%180,70+k*157%180]:[1,3,5].map(i=>Math.round(parseInt(w.palette[face.m].slice(i,i+2),16)*l));faces.push({v:vs,rgb,id:p.id,material:face.m,groupMask:advanced?.masks.get(p.id)??0})}}
- const background=backgroundFor(o.background??advanced?.background);const r=raster(width,height,faces,project,false,numeric,advanced?{...advanced,background}:!numeric?null:null),counts=Object.create(null);let coverage=0;for(const id of r.owner){if(id>=0){coverage++;const p=faces[id].id;counts[p]=(counts[p]??0)+1}}
+ for(let k=0;k<parts.length;k++){const p=parts[k],v=p.v.map(rot);for(const face of p.f)for(let j=1;j<face.i.length-1;j++){const vs=[v[face.i[0]],v[face.i[j]],v[face.i[j+1]]],n=w.unit(w.cross(w.sub(vs[1],vs[0]),w.sub(vs[2],vs[0])));if(n[2]<=0)continue;const l=.55+.45*Math.max(0,w.dot(n,[-.35,.55,.76])),rgb=numeric&&!advanced?null:mode==="normals"?n.map(x=>Math.round((x+1)*127.5)):mode==="silhouette"?[223,229,229]:mode==="part"?[70+k*73%180,70+k*113%180,70+k*157%180]:[1,3,5].map(i=>Math.round(parseInt(w.palette[face.m].slice(i,i+2),16)*l));faces.push({v:vs,rgb,id:p.id,material:face.m,alpha:!numeric&&mode==='color'?(opacity[face.m]??1):1,groupMask:advanced?.masks.get(p.id)??0})}}
+ const background=backgroundFor(o.background??advanced?.background);project.background=background;const r=raster(width,height,faces,project,false,numeric,advanced?{...advanced,background}:null),counts=Object.create(null);let coverage=0;for(const id of r.owner){if(id>=0){coverage++;const p=faces[id].id;counts[p]=(counts[p]??0)+1}}
  const info={yaw,pitch,zoom,mode,center,background,visible_pixels:coverage,visible_by_part:counts,revision};
  if(!numeric){for(let i=0;i<r.owner.length;i++)if(r.owner[i]<0){r.pixels.set(background,i*4)}return {width,height,pixels:r.pixels,info:{...info,background}}}
  let minX=width,minY=height,maxX=-1,maxY=-1,perimeter=0,clipped=false;
@@ -149,14 +151,14 @@ function studio(){
  if(op==="measure")return measure(request);
  if(op==="preview"||op==="compare")return preview(request);
  if(op==="view")return view(request);
- if(op==="journal")return {version:"FORM/1",journal:clone(journal),revision};
+ if(op==="journal")return {version:"FORM/1",journal:clone(journal),revision,...(Object.keys(custom).length?{palette:clone(custom)}:{}),...(Object.keys(opacity).length?{opacity:clone(opacity)}:{})};
  if(op==="export")return {obj:w.obj().replace("form-004.mtl","form.mtl"),mtl:w.mtl(),recipe:w.recipe()};
  if(op!=="edit"&&op!=="undo")throw Error("Unknown request op "+op);
  if(journal.length>=1000)throw Error("Session limit: 1000 recorded edit/undo requests");
  const entry={request:clone(request)};
  try{const result=op==="undo"?w.undo():w.batch(request.commands);revision++;entry.ok=true;entry.revision=revision;return {revision,...result}}catch(err){entry.ok=false;entry.error=String(err.message);entry.revision=revision;throw err}finally{journal.push(entry)}
  }
- function load(record){if(!record||record.version!=="FORM/1"||!Array.isArray(record.journal)||record.journal.length>1000)throw Error("Invalid journal");const fresh=studio();for(const e of record.journal){let ok=true;try{if(!["edit","undo"].includes(e.request?.op))throw Error("Not an edit");fresh.dispatch(e.request)}catch{ok=false}if(ok!==e.ok)throw Error("Replay mismatch at revision "+e.revision)}return fresh}
+ function load(record){if(!record||record.version!=="FORM/1"||!Array.isArray(record.journal)||record.journal.length>1000)throw Error("Invalid journal");const fresh=studio(record.palette??{},record.opacity??{});for(const e of record.journal){let ok=true;try{if(!["edit","undo"].includes(e.request?.op))throw Error("Not an edit");fresh.dispatch(e.request)}catch{ok=false}if(ok!==e.ok)throw Error("Replay mismatch at revision "+e.revision)}return fresh}
  return {dispatch,view,load};
 }
 
