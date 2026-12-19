@@ -14,3 +14,13 @@ Short breadcrumbs, not a production log. Preserve changed understanding, unresol
 - Friction to revisit: static armed poses limit gesture; numerical visibility is not expressive readability. Build only when the need is felt.
 
 Anchor: before-you-reach-him.json; composition-001/blind-001 through blind-007 records. Underlying model weights unchanged; these are external breadcrumbs.
+
+## 2026-12-19 | Last Vigil
+
+- Benchmark 001: restraint over extravagance. Stephen found the front view stunning in its elegant simplicity; rotation reminded him he was staring at polygons. He considers it a success and a solid game asset if the issue is fixed.
+- A sculpture must survive being walked around. Evaluate the silhouette and surface continuity from multiple viewpoints, not only the favored angle.
+- Zero mesh validation errors did not guarantee visual coherence. The blade ridge fragmented and guard surfaces became distracting on rotation. Suspects: average-depth triangle sorting and overlapping shells; not yet isolated.
+- The first viewer was blank because its exported mesh was empty. Replay the saved recipe and test actual draw calls before publishing.
+- Preserve Last Vigil unchanged. Test a per-pixel depth renderer against the same geometry before blaming the sculptor. Separate artistic design, geometry and presentation.
+
+Anchor: last-vigil, Work Room revision 159; last-vigil.html (viewer repaired separately). Human visual confirmation received.
