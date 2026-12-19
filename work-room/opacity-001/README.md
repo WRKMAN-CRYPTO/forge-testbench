@@ -1,0 +1,1 @@
+Opacity fork. Native room unchanged. RGB palette plus opacity 0..1 default 1. MTL d export. Internal FORM view still opaque; companion renderer composites front-facing fragments per pixel. No lighting, refraction or reflection. Preserve palette and opacity alongside model journal.
