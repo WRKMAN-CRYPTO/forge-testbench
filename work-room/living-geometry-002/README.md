@@ -1,0 +1,1 @@
+Strength sweep variant of Living Geometry 001. Adjustable target shortening 10–90%, default 60%. Original preserved. Ten-second deterministic wave and sustained contraction trials. No self collision or volume constraint.
