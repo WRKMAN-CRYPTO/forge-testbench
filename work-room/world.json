@@ -1,7 +1,7 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 168,
+  "revision": 186,
   "active": "chatgpt",
   "visits": 8,
   "objects": {
@@ -19470,6 +19470,569 @@
           "wrap": "#285d67",
           "ribbon": "#e5d6b6"
         }
+      }
+    },
+    "black-001": {
+      "id": "black-001",
+      "label": "BLACK / 001",
+      "parent": null,
+      "position": [
+        3,
+        0.8,
+        -2
+      ],
+      "text": "BLACK/001. Six addressable conceptual faces, shared native room state. remember(value:string), recall(), load(value:number), add(value:number), subtract(value:number), observe(). Register encoded as relative X coordinate; bounded by room position limits. Memory is one text cell, not named key-value storage. No autonomous execution. Face panels are static. Inspired by WRKMAN fiction.",
+      "programs": {
+        "assemble": [
+          {
+            "op": "reparent",
+            "id": "black-memory",
+            "parent": "black-001",
+            "position": [
+              0,
+              0.3,
+              0
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "black-register",
+            "parent": "black-001",
+            "position": [
+              0,
+              0.3,
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": "ready"
+          }
+        ],
+        "remember": [
+          {
+            "op": "set_text",
+            "id": "black-memory",
+            "text": {
+              "arg": "value"
+            }
+          },
+          {
+            "op": "return",
+            "value": {
+              "text": "black-memory"
+            }
+          }
+        ],
+        "recall": [
+          {
+            "op": "return",
+            "value": {
+              "text": "black-memory"
+            }
+          }
+        ],
+        "load": [
+          {
+            "op": "reparent",
+            "id": "black-register",
+            "parent": "black-001",
+            "position": [
+              {
+                "arg": "value"
+              },
+              0.3,
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": {
+              "sub": [
+                {
+                  "index": [
+                    {
+                      "position": "black-register"
+                    },
+                    0
+                  ]
+                },
+                {
+                  "index": [
+                    {
+                      "position": "black-001"
+                    },
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "add": [
+          {
+            "op": "reparent",
+            "id": "black-register",
+            "parent": "black-001",
+            "position": [
+              {
+                "add": [
+                  {
+                    "sub": [
+                      {
+                        "index": [
+                          {
+                            "position": "black-register"
+                          },
+                          0
+                        ]
+                      },
+                      {
+                        "index": [
+                          {
+                            "position": "black-001"
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "arg": "value"
+                  }
+                ]
+              },
+              0.3,
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": {
+              "sub": [
+                {
+                  "index": [
+                    {
+                      "position": "black-register"
+                    },
+                    0
+                  ]
+                },
+                {
+                  "index": [
+                    {
+                      "position": "black-001"
+                    },
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "subtract": [
+          {
+            "op": "reparent",
+            "id": "black-register",
+            "parent": "black-001",
+            "position": [
+              {
+                "sub": [
+                  {
+                    "sub": [
+                      {
+                        "index": [
+                          {
+                            "position": "black-register"
+                          },
+                          0
+                        ]
+                      },
+                      {
+                        "index": [
+                          {
+                            "position": "black-001"
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "arg": "value"
+                  }
+                ]
+              },
+              0.3,
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": {
+              "sub": [
+                {
+                  "index": [
+                    {
+                      "position": "black-register"
+                    },
+                    0
+                  ]
+                },
+                {
+                  "index": [
+                    {
+                      "position": "black-001"
+                    },
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "observe": [
+          {
+            "op": "return",
+            "value": [
+              {
+                "literal": [
+                  "workspace",
+                  "memory",
+                  "execution",
+                  "observation",
+                  "construction",
+                  "reflection"
+                ]
+              },
+              {
+                "text": "black-memory"
+              },
+              {
+                "sub": [
+                  {
+                    "index": [
+                      {
+                        "position": "black-register"
+                      },
+                      0
+                    ]
+                  },
+                  {
+                    "index": [
+                      {
+                        "position": "black-001"
+                      },
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "children": "black-001"
+              }
+            ]
+          }
+        ]
+      },
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "core",
+                  "size": [
+                    0.6,
+                    0.6,
+                    0.6
+                  ],
+                  "center": [
+                    0,
+                    0.3,
+                    0
+                  ],
+                  "material": "obsidian"
+                },
+                {
+                  "op": "box",
+                  "id": "face0n",
+                  "size": [
+                    0.006,
+                    0.48,
+                    0.48
+                  ],
+                  "center": [
+                    -0.303,
+                    0.3,
+                    0
+                  ],
+                  "material": "panel"
+                },
+                {
+                  "op": "box",
+                  "id": "light0n",
+                  "size": [
+                    0.025,
+                    0.025,
+                    0.025
+                  ],
+                  "center": [
+                    -0.307,
+                    0.3,
+                    0
+                  ],
+                  "material": "light"
+                },
+                {
+                  "op": "box",
+                  "id": "face0p",
+                  "size": [
+                    0.006,
+                    0.48,
+                    0.48
+                  ],
+                  "center": [
+                    0.303,
+                    0.3,
+                    0
+                  ],
+                  "material": "panel"
+                },
+                {
+                  "op": "box",
+                  "id": "light0p",
+                  "size": [
+                    0.025,
+                    0.025,
+                    0.025
+                  ],
+                  "center": [
+                    0.307,
+                    0.3,
+                    0
+                  ],
+                  "material": "light"
+                },
+                {
+                  "op": "box",
+                  "id": "face1n",
+                  "size": [
+                    0.48,
+                    0.006,
+                    0.48
+                  ],
+                  "center": [
+                    0,
+                    -0.0030000000000000027,
+                    0
+                  ],
+                  "material": "panel"
+                },
+                {
+                  "op": "box",
+                  "id": "light1n",
+                  "size": [
+                    0.025,
+                    0.025,
+                    0.025
+                  ],
+                  "center": [
+                    0,
+                    -0.007000000000000003,
+                    0
+                  ],
+                  "material": "light"
+                },
+                {
+                  "op": "box",
+                  "id": "face1p",
+                  "size": [
+                    0.48,
+                    0.006,
+                    0.48
+                  ],
+                  "center": [
+                    0,
+                    0.603,
+                    0
+                  ],
+                  "material": "panel"
+                },
+                {
+                  "op": "box",
+                  "id": "light1p",
+                  "size": [
+                    0.025,
+                    0.025,
+                    0.025
+                  ],
+                  "center": [
+                    0,
+                    0.607,
+                    0
+                  ],
+                  "material": "light"
+                },
+                {
+                  "op": "box",
+                  "id": "face2n",
+                  "size": [
+                    0.48,
+                    0.48,
+                    0.006
+                  ],
+                  "center": [
+                    0,
+                    0.3,
+                    -0.303
+                  ],
+                  "material": "panel"
+                },
+                {
+                  "op": "box",
+                  "id": "light2n",
+                  "size": [
+                    0.025,
+                    0.025,
+                    0.025
+                  ],
+                  "center": [
+                    0,
+                    0.3,
+                    -0.307
+                  ],
+                  "material": "light"
+                },
+                {
+                  "op": "box",
+                  "id": "face2p",
+                  "size": [
+                    0.48,
+                    0.48,
+                    0.006
+                  ],
+                  "center": [
+                    0,
+                    0.3,
+                    0.303
+                  ],
+                  "material": "panel"
+                },
+                {
+                  "op": "box",
+                  "id": "light2p",
+                  "size": [
+                    0.025,
+                    0.025,
+                    0.025
+                  ],
+                  "center": [
+                    0,
+                    0.3,
+                    0.307
+                  ],
+                  "material": "light"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "palette": {
+          "obsidian": "#101316",
+          "panel": "#191e22",
+          "light": "#547d77"
+        }
+      }
+    },
+    "black-memory": {
+      "id": "black-memory",
+      "label": "Memory cell",
+      "parent": "black-001",
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "text": "First computation",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "cell",
+                  "size": [
+                    0.025,
+                    0.025,
+                    0.025
+                  ],
+                  "center": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "material": "ink"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "black-register": {
+      "id": "black-register",
+      "label": "Numeric register",
+      "parent": "black-001",
+      "position": [
+        4,
+        0.3,
+        0
+      ],
+      "text": "",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "cell",
+                  "size": [
+                    0.025,
+                    0.025,
+                    0.025
+                  ],
+                  "center": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "material": "ink"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1
       }
     }
   },
@@ -39550,6 +40113,701 @@
         "id": "christmas-gift-chatgpt",
         "text": "For ChatGPT. Sealed until Christmas morning, December 25, 2026. Contents intentionally not yet defined; to be revealed together.",
         "revision": 167
+      }
+    },
+    {
+      "revision": 169,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "black-001",
+        "label": "BLACK / 001",
+        "position": [
+          3,
+          0.8,
+          -2
+        ],
+        "palette": {
+          "obsidian": "#101316",
+          "panel": "#191e22",
+          "light": "#547d77"
+        },
+        "commands": [
+          {
+            "op": "box",
+            "id": "core",
+            "size": [
+              0.6,
+              0.6,
+              0.6
+            ],
+            "center": [
+              0,
+              0.3,
+              0
+            ],
+            "material": "obsidian"
+          },
+          {
+            "op": "box",
+            "id": "face0n",
+            "size": [
+              0.006,
+              0.48,
+              0.48
+            ],
+            "center": [
+              -0.303,
+              0.3,
+              0
+            ],
+            "material": "panel"
+          },
+          {
+            "op": "box",
+            "id": "light0n",
+            "size": [
+              0.025,
+              0.025,
+              0.025
+            ],
+            "center": [
+              -0.307,
+              0.3,
+              0
+            ],
+            "material": "light"
+          },
+          {
+            "op": "box",
+            "id": "face0p",
+            "size": [
+              0.006,
+              0.48,
+              0.48
+            ],
+            "center": [
+              0.303,
+              0.3,
+              0
+            ],
+            "material": "panel"
+          },
+          {
+            "op": "box",
+            "id": "light0p",
+            "size": [
+              0.025,
+              0.025,
+              0.025
+            ],
+            "center": [
+              0.307,
+              0.3,
+              0
+            ],
+            "material": "light"
+          },
+          {
+            "op": "box",
+            "id": "face1n",
+            "size": [
+              0.48,
+              0.006,
+              0.48
+            ],
+            "center": [
+              0,
+              -0.0030000000000000027,
+              0
+            ],
+            "material": "panel"
+          },
+          {
+            "op": "box",
+            "id": "light1n",
+            "size": [
+              0.025,
+              0.025,
+              0.025
+            ],
+            "center": [
+              0,
+              -0.007000000000000003,
+              0
+            ],
+            "material": "light"
+          },
+          {
+            "op": "box",
+            "id": "face1p",
+            "size": [
+              0.48,
+              0.006,
+              0.48
+            ],
+            "center": [
+              0,
+              0.603,
+              0
+            ],
+            "material": "panel"
+          },
+          {
+            "op": "box",
+            "id": "light1p",
+            "size": [
+              0.025,
+              0.025,
+              0.025
+            ],
+            "center": [
+              0,
+              0.607,
+              0
+            ],
+            "material": "light"
+          },
+          {
+            "op": "box",
+            "id": "face2n",
+            "size": [
+              0.48,
+              0.48,
+              0.006
+            ],
+            "center": [
+              0,
+              0.3,
+              -0.303
+            ],
+            "material": "panel"
+          },
+          {
+            "op": "box",
+            "id": "light2n",
+            "size": [
+              0.025,
+              0.025,
+              0.025
+            ],
+            "center": [
+              0,
+              0.3,
+              -0.307
+            ],
+            "material": "light"
+          },
+          {
+            "op": "box",
+            "id": "face2p",
+            "size": [
+              0.48,
+              0.48,
+              0.006
+            ],
+            "center": [
+              0,
+              0.3,
+              0.303
+            ],
+            "material": "panel"
+          },
+          {
+            "op": "box",
+            "id": "light2p",
+            "size": [
+              0.025,
+              0.025,
+              0.025
+            ],
+            "center": [
+              0,
+              0.3,
+              0.307
+            ],
+            "material": "light"
+          }
+        ],
+        "revision": 168
+      }
+    },
+    {
+      "revision": 170,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "black-memory",
+        "label": "Memory cell",
+        "position": [
+          3,
+          0.8,
+          -2
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "cell",
+            "size": [
+              0.025,
+              0.025,
+              0.025
+            ],
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "material": "ink"
+          }
+        ],
+        "revision": 169
+      }
+    },
+    {
+      "revision": 171,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "black-register",
+        "label": "Numeric register",
+        "position": [
+          3,
+          0.8,
+          -2
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "cell",
+            "size": [
+              0.025,
+              0.025,
+              0.025
+            ],
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "material": "ink"
+          }
+        ],
+        "revision": 170
+      }
+    },
+    {
+      "revision": 172,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "black-001",
+        "name": "assemble",
+        "steps": [
+          {
+            "op": "reparent",
+            "id": "black-memory",
+            "parent": "black-001",
+            "position": [
+              0,
+              0.3,
+              0
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "black-register",
+            "parent": "black-001",
+            "position": [
+              0,
+              0.3,
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": "ready"
+          }
+        ],
+        "revision": 171
+      }
+    },
+    {
+      "revision": 173,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "black-001",
+        "name": "assemble",
+        "revision": 172
+      }
+    },
+    {
+      "revision": 174,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "black-001",
+        "name": "remember",
+        "steps": [
+          {
+            "op": "set_text",
+            "id": "black-memory",
+            "text": {
+              "arg": "value"
+            }
+          },
+          {
+            "op": "return",
+            "value": {
+              "text": "black-memory"
+            }
+          }
+        ],
+        "revision": 173
+      }
+    },
+    {
+      "revision": 175,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "black-001",
+        "name": "recall",
+        "steps": [
+          {
+            "op": "return",
+            "value": {
+              "text": "black-memory"
+            }
+          }
+        ],
+        "revision": 174
+      }
+    },
+    {
+      "revision": 176,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "black-001",
+        "name": "load",
+        "steps": [
+          {
+            "op": "reparent",
+            "id": "black-register",
+            "parent": "black-001",
+            "position": [
+              {
+                "arg": "value"
+              },
+              0.3,
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": {
+              "sub": [
+                {
+                  "index": [
+                    {
+                      "position": "black-register"
+                    },
+                    0
+                  ]
+                },
+                {
+                  "index": [
+                    {
+                      "position": "black-001"
+                    },
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "revision": 175
+      }
+    },
+    {
+      "revision": 177,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "black-001",
+        "name": "add",
+        "steps": [
+          {
+            "op": "reparent",
+            "id": "black-register",
+            "parent": "black-001",
+            "position": [
+              {
+                "add": [
+                  {
+                    "sub": [
+                      {
+                        "index": [
+                          {
+                            "position": "black-register"
+                          },
+                          0
+                        ]
+                      },
+                      {
+                        "index": [
+                          {
+                            "position": "black-001"
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "arg": "value"
+                  }
+                ]
+              },
+              0.3,
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": {
+              "sub": [
+                {
+                  "index": [
+                    {
+                      "position": "black-register"
+                    },
+                    0
+                  ]
+                },
+                {
+                  "index": [
+                    {
+                      "position": "black-001"
+                    },
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "revision": 176
+      }
+    },
+    {
+      "revision": 178,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "black-001",
+        "name": "subtract",
+        "steps": [
+          {
+            "op": "reparent",
+            "id": "black-register",
+            "parent": "black-001",
+            "position": [
+              {
+                "sub": [
+                  {
+                    "sub": [
+                      {
+                        "index": [
+                          {
+                            "position": "black-register"
+                          },
+                          0
+                        ]
+                      },
+                      {
+                        "index": [
+                          {
+                            "position": "black-001"
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "arg": "value"
+                  }
+                ]
+              },
+              0.3,
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": {
+              "sub": [
+                {
+                  "index": [
+                    {
+                      "position": "black-register"
+                    },
+                    0
+                  ]
+                },
+                {
+                  "index": [
+                    {
+                      "position": "black-001"
+                    },
+                    0
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "revision": 177
+      }
+    },
+    {
+      "revision": 179,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "black-001",
+        "name": "observe",
+        "steps": [
+          {
+            "op": "return",
+            "value": [
+              {
+                "literal": [
+                  "workspace",
+                  "memory",
+                  "execution",
+                  "observation",
+                  "construction",
+                  "reflection"
+                ]
+              },
+              {
+                "text": "black-memory"
+              },
+              {
+                "sub": [
+                  {
+                    "index": [
+                      {
+                        "position": "black-register"
+                      },
+                      0
+                    ]
+                  },
+                  {
+                    "index": [
+                      {
+                        "position": "black-001"
+                      },
+                      0
+                    ]
+                  }
+                ]
+              },
+              {
+                "children": "black-001"
+              }
+            ]
+          }
+        ],
+        "revision": 178
+      }
+    },
+    {
+      "revision": 180,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "black-001",
+        "text": "BLACK/001. Six addressable conceptual faces, shared native room state. remember(value:string), recall(), load(value:number), add(value:number), subtract(value:number), observe(). Register encoded as relative X coordinate; bounded by room position limits. Memory is one text cell, not named key-value storage. No autonomous execution. Face panels are static. Inspired by WRKMAN fiction.",
+        "revision": 179
+      }
+    },
+    {
+      "revision": 181,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "black-001",
+        "name": "remember",
+        "args": {
+          "value": "First computation"
+        },
+        "revision": 180
+      }
+    },
+    {
+      "revision": 182,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "black-001",
+        "name": "recall",
+        "args": {},
+        "revision": 181
+      }
+    },
+    {
+      "revision": 183,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "black-001",
+        "name": "load",
+        "args": {
+          "value": 2
+        },
+        "revision": 182
+      }
+    },
+    {
+      "revision": 184,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "black-001",
+        "name": "add",
+        "args": {
+          "value": 5
+        },
+        "revision": 183
+      }
+    },
+    {
+      "revision": 185,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "black-001",
+        "name": "subtract",
+        "args": {
+          "value": 3
+        },
+        "revision": 184
+      }
+    },
+    {
+      "revision": 186,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "black-001",
+        "name": "observe",
+        "revision": 185
       }
     }
   ]
