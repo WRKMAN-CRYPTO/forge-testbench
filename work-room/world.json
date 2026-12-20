@@ -1,7 +1,7 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 186,
+  "revision": 197,
   "active": "chatgpt",
   "visits": 8,
   "objects": {
@@ -19733,6 +19733,54 @@
               }
             ]
           }
+        ],
+        "install-blocks": [
+          {
+            "op": "reparent",
+            "id": "black-source",
+            "parent": "black-001",
+            "position": [
+              -0.15,
+              0.15,
+              0
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "black-constant",
+            "parent": "black-001",
+            "position": [
+              0.15,
+              0.15,
+              0
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "black-adder",
+            "parent": "black-001",
+            "position": [
+              0,
+              0.3,
+              0
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "black-output",
+            "parent": "black-001",
+            "position": [
+              0,
+              0.45,
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": {
+              "children": "black-001"
+            }
+          }
         ]
       },
       "model": {
@@ -20033,6 +20081,186 @@
           }
         ],
         "revision": 1
+      }
+    },
+    "black-source": {
+      "id": "black-source",
+      "label": "black-source",
+      "parent": "black-001",
+      "position": [
+        -0.15,
+        0.15,
+        0
+      ],
+      "text": "{\"protocol\":\"BLACK-BLOCK/1\",\"op\":\"source\",\"value\":2}",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "body",
+                  "size": [
+                    0.09,
+                    0.09,
+                    0.09
+                  ],
+                  "center": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "material": "block"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "palette": {
+          "block": "#416e8a"
+        }
+      }
+    },
+    "black-constant": {
+      "id": "black-constant",
+      "label": "black-constant",
+      "parent": "black-001",
+      "position": [
+        0.15,
+        0.15,
+        0
+      ],
+      "text": "{\"protocol\":\"BLACK-BLOCK/1\",\"op\":\"source\",\"value\":5}",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "body",
+                  "size": [
+                    0.09,
+                    0.09,
+                    0.09
+                  ],
+                  "center": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "material": "block"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "palette": {
+          "block": "#416e8a"
+        }
+      }
+    },
+    "black-adder": {
+      "id": "black-adder",
+      "label": "black-adder",
+      "parent": "black-001",
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "text": "{\"protocol\":\"BLACK-BLOCK/1\",\"op\":\"add\",\"inputs\":[\"black-source\",\"black-constant\"]}",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "body",
+                  "size": [
+                    0.09,
+                    0.09,
+                    0.09
+                  ],
+                  "center": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "material": "block"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "palette": {
+          "block": "#3b7860"
+        }
+      }
+    },
+    "black-output": {
+      "id": "black-output",
+      "label": "black-output",
+      "parent": "black-001",
+      "position": [
+        0,
+        0.45,
+        0
+      ],
+      "text": "{\"protocol\":\"BLACK-BLOCK/1\",\"op\":\"memory\",\"inputs\":[\"black-adder\"],\"stored\":7}",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "body",
+                  "size": [
+                    0.09,
+                    0.09,
+                    0.09
+                  ],
+                  "center": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "material": "block"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "palette": {
+          "block": "#79628f"
+        }
       }
     }
   },
@@ -40808,6 +41036,264 @@
         "id": "black-001",
         "name": "observe",
         "revision": 185
+      }
+    },
+    {
+      "revision": 187,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "black-source",
+        "label": "black-source",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "palette": {
+          "block": "#416e8a"
+        },
+        "commands": [
+          {
+            "op": "box",
+            "id": "body",
+            "size": [
+              0.09,
+              0.09,
+              0.09
+            ],
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "material": "block"
+          }
+        ],
+        "revision": 186
+      }
+    },
+    {
+      "revision": 188,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "black-source",
+        "text": "{\"protocol\":\"BLACK-BLOCK/1\",\"op\":\"source\",\"value\":2}",
+        "revision": 187
+      }
+    },
+    {
+      "revision": 189,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "black-constant",
+        "label": "black-constant",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "palette": {
+          "block": "#416e8a"
+        },
+        "commands": [
+          {
+            "op": "box",
+            "id": "body",
+            "size": [
+              0.09,
+              0.09,
+              0.09
+            ],
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "material": "block"
+          }
+        ],
+        "revision": 188
+      }
+    },
+    {
+      "revision": 190,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "black-constant",
+        "text": "{\"protocol\":\"BLACK-BLOCK/1\",\"op\":\"source\",\"value\":5}",
+        "revision": 189
+      }
+    },
+    {
+      "revision": 191,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "black-adder",
+        "label": "black-adder",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "palette": {
+          "block": "#3b7860"
+        },
+        "commands": [
+          {
+            "op": "box",
+            "id": "body",
+            "size": [
+              0.09,
+              0.09,
+              0.09
+            ],
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "material": "block"
+          }
+        ],
+        "revision": 190
+      }
+    },
+    {
+      "revision": 192,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "black-adder",
+        "text": "{\"protocol\":\"BLACK-BLOCK/1\",\"op\":\"add\",\"inputs\":[\"black-source\",\"black-constant\"]}",
+        "revision": 191
+      }
+    },
+    {
+      "revision": 193,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "black-output",
+        "label": "black-output",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "palette": {
+          "block": "#79628f"
+        },
+        "commands": [
+          {
+            "op": "box",
+            "id": "body",
+            "size": [
+              0.09,
+              0.09,
+              0.09
+            ],
+            "center": [
+              0,
+              0,
+              0
+            ],
+            "material": "block"
+          }
+        ],
+        "revision": 192
+      }
+    },
+    {
+      "revision": 194,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "black-output",
+        "text": "{\"protocol\":\"BLACK-BLOCK/1\",\"op\":\"memory\",\"inputs\":[\"black-adder\"]}",
+        "revision": 193
+      }
+    },
+    {
+      "revision": 195,
+      "actor": "chatgpt",
+      "request": {
+        "op": "program",
+        "id": "black-001",
+        "name": "install-blocks",
+        "steps": [
+          {
+            "op": "reparent",
+            "id": "black-source",
+            "parent": "black-001",
+            "position": [
+              -0.15,
+              0.15,
+              0
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "black-constant",
+            "parent": "black-001",
+            "position": [
+              0.15,
+              0.15,
+              0
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "black-adder",
+            "parent": "black-001",
+            "position": [
+              0,
+              0.3,
+              0
+            ]
+          },
+          {
+            "op": "reparent",
+            "id": "black-output",
+            "parent": "black-001",
+            "position": [
+              0,
+              0.45,
+              0
+            ]
+          },
+          {
+            "op": "return",
+            "value": {
+              "children": "black-001"
+            }
+          }
+        ],
+        "revision": 194
+      }
+    },
+    {
+      "revision": 196,
+      "actor": "chatgpt",
+      "request": {
+        "op": "invoke",
+        "id": "black-001",
+        "name": "install-blocks",
+        "revision": 195
+      }
+    },
+    {
+      "revision": 197,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "black-output",
+        "text": "{\"protocol\":\"BLACK-BLOCK/1\",\"op\":\"memory\",\"inputs\":[\"black-adder\"],\"stored\":7}",
+        "revision": 196
       }
     }
   ]
