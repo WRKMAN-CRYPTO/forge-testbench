@@ -1,0 +1,53 @@
+[
+  {
+    "name": "native blocks",
+    "output": 7,
+    "trace": [
+      {
+        "id": "black-source",
+        "op": "source",
+        "inputs": [],
+        "output": 2
+      },
+      {
+        "id": "black-constant",
+        "op": "source",
+        "inputs": [],
+        "output": 5
+      },
+      {
+        "id": "black-adder",
+        "op": "add",
+        "inputs": [
+          2,
+          5
+        ],
+        "output": 7
+      },
+      {
+        "id": "black-output",
+        "op": "memory",
+        "inputs": [
+          7
+        ],
+        "output": 7
+      }
+    ]
+  },
+  {
+    "name": "change inscription",
+    "output": 17
+  },
+  {
+    "name": "move block",
+    "output": 7
+  },
+  {
+    "name": "change operation",
+    "output": -3
+  },
+  {
+    "name": "remove block",
+    "error": "Missing node black-source"
+  }
+]
