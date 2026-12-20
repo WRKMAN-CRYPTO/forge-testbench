@@ -1,0 +1,186 @@
+{
+  "calculations": [
+    {
+      "label": "dorsal plate width mm",
+      "x": 84,
+      "y": 4,
+      "op": "add",
+      "result": 88,
+      "trace": [
+        {
+          "id": "black-source",
+          "op": "source",
+          "inputs": [],
+          "output": 84
+        },
+        {
+          "id": "black-constant",
+          "op": "source",
+          "inputs": [],
+          "output": 4
+        },
+        {
+          "id": "black-adder",
+          "op": "add",
+          "inputs": [
+            84,
+            4
+          ],
+          "output": 88
+        },
+        {
+          "id": "black-output",
+          "op": "memory",
+          "inputs": [
+            88
+          ],
+          "output": 88
+        }
+      ]
+    },
+    {
+      "label": "dorsal plate length mm",
+      "x": 90,
+      "y": 8,
+      "op": "subtract",
+      "result": 82,
+      "trace": [
+        {
+          "id": "black-source",
+          "op": "source",
+          "inputs": [],
+          "output": 90
+        },
+        {
+          "id": "black-constant",
+          "op": "source",
+          "inputs": [],
+          "output": 8
+        },
+        {
+          "id": "black-adder",
+          "op": "subtract",
+          "inputs": [
+            90,
+            8
+          ],
+          "output": 82
+        },
+        {
+          "id": "black-output",
+          "op": "memory",
+          "inputs": [
+            82
+          ],
+          "output": 82
+        }
+      ]
+    },
+    {
+      "label": "finger plate width mm",
+      "x": 19,
+      "y": 2,
+      "op": "subtract",
+      "result": 17,
+      "trace": [
+        {
+          "id": "black-source",
+          "op": "source",
+          "inputs": [],
+          "output": 19
+        },
+        {
+          "id": "black-constant",
+          "op": "source",
+          "inputs": [],
+          "output": 2
+        },
+        {
+          "id": "black-adder",
+          "op": "subtract",
+          "inputs": [
+            19,
+            2
+          ],
+          "output": 17
+        },
+        {
+          "id": "black-output",
+          "op": "memory",
+          "inputs": [
+            17
+          ],
+          "output": 17
+        }
+      ]
+    },
+    {
+      "label": "wrist plate width mm",
+      "x": 52,
+      "y": 6,
+      "op": "add",
+      "result": 58,
+      "trace": [
+        {
+          "id": "black-source",
+          "op": "source",
+          "inputs": [],
+          "output": 52
+        },
+        {
+          "id": "black-constant",
+          "op": "source",
+          "inputs": [],
+          "output": 6
+        },
+        {
+          "id": "black-adder",
+          "op": "add",
+          "inputs": [
+            52,
+            6
+          ],
+          "output": 58
+        },
+        {
+          "id": "black-output",
+          "op": "memory",
+          "inputs": [
+            58
+          ],
+          "output": 58
+        }
+      ]
+    }
+  ],
+  "armorParts": 16,
+  "minArmorGripClearanceMm": 8.203603311174522,
+  "info": {
+    "id": "gauntlet-002",
+    "label": "Blacksmith 001 | armored Hand 002",
+    "parent": null,
+    "position": [
+      -1,
+      0,
+      1
+    ],
+    "bounds_m": [
+      [
+        -1.064,
+        -0.956
+      ],
+      [
+        0.000499999999999997,
+        0.15500000000000003
+      ],
+      [
+        0.97,
+        1.066
+      ]
+    ],
+    "text_length": 0,
+    "programs": [],
+    "children": []
+  },
+  "limitations": "Static boxes, no motion or collision test between armor plates; analytic infinite cylinder only. Black processes dimensions supplied by host."
+}
