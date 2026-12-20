@@ -1,0 +1,2 @@
+# Matter 001
+96 cubic cell centers, 3D local spring lattice, fixed left face, tip force, tensile bond failure, muscle rest-length actuation, manual bond cutting. Illustrative parameters, not calibrated materials. Rendered rigid cubes follow cell centers; gaps/overlap possible. No collision, gravity, volume conservation, plasticity or optical transparency. Tests run 2 seconds at 480 Hz. Independent of native FORM.
