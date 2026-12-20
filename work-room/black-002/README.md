@@ -1,0 +1,2 @@
+# BLACK / 002 bench
+Independent experimental graph executor. Explicit directed connections, finite numeric values, bounded acyclic evaluation, transactional returned memory, positions independent of connections. No native room integration, autonomous clock, loops or live service. Checkpoint contains actual first result.
