@@ -1,0 +1,1 @@
+Area projection, signed triangle area constraints, non-neighbor point separation and rejection of crossing/inverted steps. Discrete collision guard, not continuous collision detection. Projection changes effective dynamics. Original preserved. Tests 10 seconds each.
