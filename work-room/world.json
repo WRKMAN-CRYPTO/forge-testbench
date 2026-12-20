@@ -1,7 +1,7 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 215,
+  "revision": 221,
   "active": "chatgpt",
   "visits": 8,
   "objects": {
@@ -20771,6 +20771,1401 @@
         "palette": {
           "steel": "#627785",
           "gold": "#b49b62"
+        }
+      }
+    },
+    "dungeon-cryptstone": {
+      "id": "dungeon-cryptstone",
+      "label": "Dungeon tile | cryptstone",
+      "parent": null,
+      "position": [
+        -3,
+        0,
+        17
+      ],
+      "text": "Modular platformer tile. Local bounds [-0.5,0.5] x [0,1] x [-0.5,0.5]. Collision proxy unit cube. Flat top. Decorative geometry within footprint. Static asset.",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "core",
+                  "size": [
+                    0.96,
+                    0.84,
+                    0.96
+                  ],
+                  "center": [
+                    0,
+                    0.42,
+                    0
+                  ],
+                  "material": "mortar"
+                },
+                {
+                  "op": "box",
+                  "id": "cap",
+                  "size": [
+                    1,
+                    0.12,
+                    1
+                  ],
+                  "center": [
+                    0,
+                    0.94,
+                    0
+                  ],
+                  "material": "stone2"
+                },
+                {
+                  "op": "box",
+                  "id": "base",
+                  "size": [
+                    1,
+                    0.08,
+                    1
+                  ],
+                  "center": [
+                    0,
+                    0.04,
+                    0
+                  ],
+                  "material": "stone3"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-0-0-n",
+                  "size": [
+                    0.306,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    -0.31999999999999995,
+                    0.215,
+                    -0.4875
+                  ],
+                  "material": "stone"
+                },
+                {
+                  "op": "box",
+                  "id": "side-0-0-n",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.306
+                  ],
+                  "center": [
+                    -0.4875,
+                    0.215,
+                    -0.31999999999999995
+                  ],
+                  "material": "stone2"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-0-0-p",
+                  "size": [
+                    0.306,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    -0.31999999999999995,
+                    0.215,
+                    0.4875
+                  ],
+                  "material": "stone"
+                },
+                {
+                  "op": "box",
+                  "id": "side-0-0-p",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.306
+                  ],
+                  "center": [
+                    0.4875,
+                    0.215,
+                    -0.31999999999999995
+                  ],
+                  "material": "stone2"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-0-1-n",
+                  "size": [
+                    0.306,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    2.7755575615628914e-17,
+                    0.215,
+                    -0.4875
+                  ],
+                  "material": "stone2"
+                },
+                {
+                  "op": "box",
+                  "id": "side-0-1-n",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.306
+                  ],
+                  "center": [
+                    -0.4875,
+                    0.215,
+                    2.7755575615628914e-17
+                  ],
+                  "material": "stone3"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-0-1-p",
+                  "size": [
+                    0.306,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    2.7755575615628914e-17,
+                    0.215,
+                    0.4875
+                  ],
+                  "material": "stone2"
+                },
+                {
+                  "op": "box",
+                  "id": "side-0-1-p",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.306
+                  ],
+                  "center": [
+                    0.4875,
+                    0.215,
+                    2.7755575615628914e-17
+                  ],
+                  "material": "stone3"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-0-2-n",
+                  "size": [
+                    0.306,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    0.32000000000000006,
+                    0.215,
+                    -0.4875
+                  ],
+                  "material": "stone3"
+                },
+                {
+                  "op": "box",
+                  "id": "side-0-2-n",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.306
+                  ],
+                  "center": [
+                    -0.4875,
+                    0.215,
+                    0.32000000000000006
+                  ],
+                  "material": "stone"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-0-2-p",
+                  "size": [
+                    0.306,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    0.32000000000000006,
+                    0.215,
+                    0.4875
+                  ],
+                  "material": "stone3"
+                },
+                {
+                  "op": "box",
+                  "id": "side-0-2-p",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.306
+                  ],
+                  "center": [
+                    0.4875,
+                    0.215,
+                    0.32000000000000006
+                  ],
+                  "material": "stone"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-1-0-n",
+                  "size": [
+                    0.22599999999999998,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    -0.36,
+                    0.48,
+                    -0.4875
+                  ],
+                  "material": "stone2"
+                },
+                {
+                  "op": "box",
+                  "id": "side-1-0-n",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.22599999999999998
+                  ],
+                  "center": [
+                    -0.4875,
+                    0.48,
+                    -0.36
+                  ],
+                  "material": "stone3"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-1-0-p",
+                  "size": [
+                    0.22599999999999998,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    -0.36,
+                    0.48,
+                    0.4875
+                  ],
+                  "material": "stone2"
+                },
+                {
+                  "op": "box",
+                  "id": "side-1-0-p",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.22599999999999998
+                  ],
+                  "center": [
+                    0.4875,
+                    0.48,
+                    -0.36
+                  ],
+                  "material": "stone3"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-1-1-n",
+                  "size": [
+                    0.46599999999999997,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    0,
+                    0.48,
+                    -0.4875
+                  ],
+                  "material": "stone3"
+                },
+                {
+                  "op": "box",
+                  "id": "side-1-1-n",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.46599999999999997
+                  ],
+                  "center": [
+                    -0.4875,
+                    0.48,
+                    0
+                  ],
+                  "material": "stone"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-1-1-p",
+                  "size": [
+                    0.46599999999999997,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    0,
+                    0.48,
+                    0.4875
+                  ],
+                  "material": "stone3"
+                },
+                {
+                  "op": "box",
+                  "id": "side-1-1-p",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.46599999999999997
+                  ],
+                  "center": [
+                    0.4875,
+                    0.48,
+                    0
+                  ],
+                  "material": "stone"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-1-2-n",
+                  "size": [
+                    0.22599999999999998,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    0.36,
+                    0.48,
+                    -0.4875
+                  ],
+                  "material": "stone"
+                },
+                {
+                  "op": "box",
+                  "id": "side-1-2-n",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.22599999999999998
+                  ],
+                  "center": [
+                    -0.4875,
+                    0.48,
+                    0.36
+                  ],
+                  "material": "stone2"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-1-2-p",
+                  "size": [
+                    0.22599999999999998,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    0.36,
+                    0.48,
+                    0.4875
+                  ],
+                  "material": "stone"
+                },
+                {
+                  "op": "box",
+                  "id": "side-1-2-p",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.22599999999999998
+                  ],
+                  "center": [
+                    0.4875,
+                    0.48,
+                    0.36
+                  ],
+                  "material": "stone2"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-2-0-n",
+                  "size": [
+                    0.306,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    -0.31999999999999995,
+                    0.745,
+                    -0.4875
+                  ],
+                  "material": "stone3"
+                },
+                {
+                  "op": "box",
+                  "id": "side-2-0-n",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.306
+                  ],
+                  "center": [
+                    -0.4875,
+                    0.745,
+                    -0.31999999999999995
+                  ],
+                  "material": "stone"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-2-0-p",
+                  "size": [
+                    0.306,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    -0.31999999999999995,
+                    0.745,
+                    0.4875
+                  ],
+                  "material": "stone3"
+                },
+                {
+                  "op": "box",
+                  "id": "side-2-0-p",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.306
+                  ],
+                  "center": [
+                    0.4875,
+                    0.745,
+                    -0.31999999999999995
+                  ],
+                  "material": "stone"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-2-1-n",
+                  "size": [
+                    0.306,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    2.7755575615628914e-17,
+                    0.745,
+                    -0.4875
+                  ],
+                  "material": "stone"
+                },
+                {
+                  "op": "box",
+                  "id": "side-2-1-n",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.306
+                  ],
+                  "center": [
+                    -0.4875,
+                    0.745,
+                    2.7755575615628914e-17
+                  ],
+                  "material": "stone2"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-2-1-p",
+                  "size": [
+                    0.306,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    2.7755575615628914e-17,
+                    0.745,
+                    0.4875
+                  ],
+                  "material": "stone"
+                },
+                {
+                  "op": "box",
+                  "id": "side-2-1-p",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.306
+                  ],
+                  "center": [
+                    0.4875,
+                    0.745,
+                    2.7755575615628914e-17
+                  ],
+                  "material": "stone2"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-2-2-n",
+                  "size": [
+                    0.306,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    0.32000000000000006,
+                    0.745,
+                    -0.4875
+                  ],
+                  "material": "stone2"
+                },
+                {
+                  "op": "box",
+                  "id": "side-2-2-n",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.306
+                  ],
+                  "center": [
+                    -0.4875,
+                    0.745,
+                    0.32000000000000006
+                  ],
+                  "material": "stone3"
+                },
+                {
+                  "op": "box",
+                  "id": "brick-2-2-p",
+                  "size": [
+                    0.306,
+                    0.25,
+                    0.025
+                  ],
+                  "center": [
+                    0.32000000000000006,
+                    0.745,
+                    0.4875
+                  ],
+                  "material": "stone2"
+                },
+                {
+                  "op": "box",
+                  "id": "side-2-2-p",
+                  "size": [
+                    0.025,
+                    0.25,
+                    0.306
+                  ],
+                  "center": [
+                    0.4875,
+                    0.745,
+                    0.32000000000000006
+                  ],
+                  "material": "stone3"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "palette": {
+          "mortar": "#353b42",
+          "stone": "#69737b",
+          "stone2": "#82898b",
+          "stone3": "#535f69",
+          "dark": "#303b47",
+          "iron": "#555e69",
+          "rivet": "#a1a5a5",
+          "temple": "#414e55",
+          "bronze": "#a58b52",
+          "rune": "#60c8b6",
+          "shadow": "#263439"
+        }
+      }
+    },
+    "dungeon-ironbound": {
+      "id": "dungeon-ironbound",
+      "label": "Dungeon tile | ironbound",
+      "parent": null,
+      "position": [
+        -1.6,
+        0,
+        17
+      ],
+      "text": "Modular platformer tile. Local bounds [-0.5,0.5] x [0,1] x [-0.5,0.5]. Collision proxy unit cube. Flat top. Decorative geometry within footprint. Static asset.",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "core",
+                  "size": [
+                    0.96,
+                    0.84,
+                    0.96
+                  ],
+                  "center": [
+                    0,
+                    0.42,
+                    0
+                  ],
+                  "material": "dark"
+                },
+                {
+                  "op": "box",
+                  "id": "cap",
+                  "size": [
+                    1,
+                    0.12,
+                    1
+                  ],
+                  "center": [
+                    0,
+                    0.94,
+                    0
+                  ],
+                  "material": "iron"
+                },
+                {
+                  "op": "box",
+                  "id": "base",
+                  "size": [
+                    1,
+                    0.08,
+                    1
+                  ],
+                  "center": [
+                    0,
+                    0.04,
+                    0
+                  ],
+                  "material": "iron"
+                },
+                {
+                  "op": "box",
+                  "id": "band-n-l",
+                  "size": [
+                    0.12,
+                    0.8,
+                    0.025
+                  ],
+                  "center": [
+                    -0.36,
+                    0.48,
+                    -0.4875
+                  ],
+                  "material": "iron"
+                },
+                {
+                  "op": "box",
+                  "id": "rivet-n-l-0",
+                  "size": [
+                    0.045,
+                    0.045,
+                    0.012
+                  ],
+                  "center": [
+                    -0.36,
+                    0.2,
+                    -0.494
+                  ],
+                  "material": "rivet"
+                },
+                {
+                  "op": "box",
+                  "id": "rivet-n-l-1",
+                  "size": [
+                    0.045,
+                    0.045,
+                    0.012
+                  ],
+                  "center": [
+                    -0.36,
+                    0.48000000000000004,
+                    -0.494
+                  ],
+                  "material": "rivet"
+                },
+                {
+                  "op": "box",
+                  "id": "rivet-n-l-2",
+                  "size": [
+                    0.045,
+                    0.045,
+                    0.012
+                  ],
+                  "center": [
+                    -0.36,
+                    0.76,
+                    -0.494
+                  ],
+                  "material": "rivet"
+                },
+                {
+                  "op": "box",
+                  "id": "band-n-r",
+                  "size": [
+                    0.12,
+                    0.8,
+                    0.025
+                  ],
+                  "center": [
+                    0.36,
+                    0.48,
+                    -0.4875
+                  ],
+                  "material": "iron"
+                },
+                {
+                  "op": "box",
+                  "id": "rivet-n-r-0",
+                  "size": [
+                    0.045,
+                    0.045,
+                    0.012
+                  ],
+                  "center": [
+                    0.36,
+                    0.2,
+                    -0.494
+                  ],
+                  "material": "rivet"
+                },
+                {
+                  "op": "box",
+                  "id": "rivet-n-r-1",
+                  "size": [
+                    0.045,
+                    0.045,
+                    0.012
+                  ],
+                  "center": [
+                    0.36,
+                    0.48000000000000004,
+                    -0.494
+                  ],
+                  "material": "rivet"
+                },
+                {
+                  "op": "box",
+                  "id": "rivet-n-r-2",
+                  "size": [
+                    0.045,
+                    0.045,
+                    0.012
+                  ],
+                  "center": [
+                    0.36,
+                    0.76,
+                    -0.494
+                  ],
+                  "material": "rivet"
+                },
+                {
+                  "op": "box",
+                  "id": "cross-n",
+                  "size": [
+                    0.56,
+                    0.09,
+                    0.024
+                  ],
+                  "center": [
+                    0,
+                    0.48,
+                    -0.488
+                  ],
+                  "material": "iron"
+                },
+                {
+                  "op": "box",
+                  "id": "sideband-n",
+                  "size": [
+                    0.025,
+                    0.8,
+                    0.15
+                  ],
+                  "center": [
+                    -0.4875,
+                    0.48,
+                    0
+                  ],
+                  "material": "iron"
+                },
+                {
+                  "op": "box",
+                  "id": "band-p-l",
+                  "size": [
+                    0.12,
+                    0.8,
+                    0.025
+                  ],
+                  "center": [
+                    -0.36,
+                    0.48,
+                    0.4875
+                  ],
+                  "material": "iron"
+                },
+                {
+                  "op": "box",
+                  "id": "rivet-p-l-0",
+                  "size": [
+                    0.045,
+                    0.045,
+                    0.012
+                  ],
+                  "center": [
+                    -0.36,
+                    0.2,
+                    0.494
+                  ],
+                  "material": "rivet"
+                },
+                {
+                  "op": "box",
+                  "id": "rivet-p-l-1",
+                  "size": [
+                    0.045,
+                    0.045,
+                    0.012
+                  ],
+                  "center": [
+                    -0.36,
+                    0.48000000000000004,
+                    0.494
+                  ],
+                  "material": "rivet"
+                },
+                {
+                  "op": "box",
+                  "id": "rivet-p-l-2",
+                  "size": [
+                    0.045,
+                    0.045,
+                    0.012
+                  ],
+                  "center": [
+                    -0.36,
+                    0.76,
+                    0.494
+                  ],
+                  "material": "rivet"
+                },
+                {
+                  "op": "box",
+                  "id": "band-p-r",
+                  "size": [
+                    0.12,
+                    0.8,
+                    0.025
+                  ],
+                  "center": [
+                    0.36,
+                    0.48,
+                    0.4875
+                  ],
+                  "material": "iron"
+                },
+                {
+                  "op": "box",
+                  "id": "rivet-p-r-0",
+                  "size": [
+                    0.045,
+                    0.045,
+                    0.012
+                  ],
+                  "center": [
+                    0.36,
+                    0.2,
+                    0.494
+                  ],
+                  "material": "rivet"
+                },
+                {
+                  "op": "box",
+                  "id": "rivet-p-r-1",
+                  "size": [
+                    0.045,
+                    0.045,
+                    0.012
+                  ],
+                  "center": [
+                    0.36,
+                    0.48000000000000004,
+                    0.494
+                  ],
+                  "material": "rivet"
+                },
+                {
+                  "op": "box",
+                  "id": "rivet-p-r-2",
+                  "size": [
+                    0.045,
+                    0.045,
+                    0.012
+                  ],
+                  "center": [
+                    0.36,
+                    0.76,
+                    0.494
+                  ],
+                  "material": "rivet"
+                },
+                {
+                  "op": "box",
+                  "id": "cross-p",
+                  "size": [
+                    0.56,
+                    0.09,
+                    0.024
+                  ],
+                  "center": [
+                    0,
+                    0.48,
+                    0.488
+                  ],
+                  "material": "iron"
+                },
+                {
+                  "op": "box",
+                  "id": "sideband-p",
+                  "size": [
+                    0.025,
+                    0.8,
+                    0.15
+                  ],
+                  "center": [
+                    0.4875,
+                    0.48,
+                    0
+                  ],
+                  "material": "iron"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "palette": {
+          "mortar": "#353b42",
+          "stone": "#69737b",
+          "stone2": "#82898b",
+          "stone3": "#535f69",
+          "dark": "#303b47",
+          "iron": "#555e69",
+          "rivet": "#a1a5a5",
+          "temple": "#414e55",
+          "bronze": "#a58b52",
+          "rune": "#60c8b6",
+          "shadow": "#263439"
+        }
+      }
+    },
+    "dungeon-runekeep": {
+      "id": "dungeon-runekeep",
+      "label": "Dungeon tile | runekeep",
+      "parent": null,
+      "position": [
+        -0.20000000000000018,
+        0,
+        17
+      ],
+      "text": "Modular platformer tile. Local bounds [-0.5,0.5] x [0,1] x [-0.5,0.5]. Collision proxy unit cube. Flat top. Decorative geometry within footprint. Static asset.",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "core",
+                  "size": [
+                    0.96,
+                    0.84,
+                    0.96
+                  ],
+                  "center": [
+                    0,
+                    0.42,
+                    0
+                  ],
+                  "material": "shadow"
+                },
+                {
+                  "op": "box",
+                  "id": "cap",
+                  "size": [
+                    1,
+                    0.12,
+                    1
+                  ],
+                  "center": [
+                    0,
+                    0.94,
+                    0
+                  ],
+                  "material": "temple"
+                },
+                {
+                  "op": "box",
+                  "id": "base",
+                  "size": [
+                    1,
+                    0.08,
+                    1
+                  ],
+                  "center": [
+                    0,
+                    0.04,
+                    0
+                  ],
+                  "material": "bronze"
+                },
+                {
+                  "op": "box",
+                  "id": "panel-n",
+                  "size": [
+                    0.76,
+                    0.65,
+                    0.022
+                  ],
+                  "center": [
+                    0,
+                    0.48,
+                    -0.487
+                  ],
+                  "material": "temple"
+                },
+                {
+                  "op": "box",
+                  "id": "trim-n-l",
+                  "size": [
+                    0.045,
+                    0.64,
+                    0.012
+                  ],
+                  "center": [
+                    -0.34,
+                    0.48,
+                    -0.494
+                  ],
+                  "material": "bronze"
+                },
+                {
+                  "op": "box",
+                  "id": "trim-n-r",
+                  "size": [
+                    0.045,
+                    0.64,
+                    0.012
+                  ],
+                  "center": [
+                    0.34,
+                    0.48,
+                    -0.494
+                  ],
+                  "material": "bronze"
+                },
+                {
+                  "op": "box",
+                  "id": "rail-n-b",
+                  "size": [
+                    0.68,
+                    0.035,
+                    0.012
+                  ],
+                  "center": [
+                    0,
+                    0.2,
+                    -0.494
+                  ],
+                  "material": "bronze"
+                },
+                {
+                  "op": "box",
+                  "id": "rail-n-t",
+                  "size": [
+                    0.68,
+                    0.035,
+                    0.012
+                  ],
+                  "center": [
+                    0,
+                    0.76,
+                    -0.494
+                  ],
+                  "material": "bronze"
+                },
+                {
+                  "op": "box",
+                  "id": "glyph-n-l",
+                  "size": [
+                    0.035,
+                    0.32,
+                    0.012
+                  ],
+                  "center": [
+                    -0.13,
+                    0.48,
+                    -0.494
+                  ],
+                  "material": "rune"
+                },
+                {
+                  "op": "box",
+                  "id": "glyph-n-r",
+                  "size": [
+                    0.035,
+                    0.32,
+                    0.012
+                  ],
+                  "center": [
+                    0.13,
+                    0.48,
+                    -0.494
+                  ],
+                  "material": "rune"
+                },
+                {
+                  "op": "box",
+                  "id": "glyphbar-n",
+                  "size": [
+                    0.29,
+                    0.035,
+                    0.012
+                  ],
+                  "center": [
+                    0,
+                    0.48,
+                    -0.494
+                  ],
+                  "material": "rune"
+                },
+                {
+                  "op": "box",
+                  "id": "glyphstem-n",
+                  "size": [
+                    0.035,
+                    0.48,
+                    0.012
+                  ],
+                  "center": [
+                    0,
+                    0.48,
+                    -0.494
+                  ],
+                  "material": "rune"
+                },
+                {
+                  "op": "box",
+                  "id": "side-n",
+                  "size": [
+                    0.025,
+                    0.64,
+                    0.65
+                  ],
+                  "center": [
+                    -0.4875,
+                    0.48,
+                    0
+                  ],
+                  "material": "temple"
+                },
+                {
+                  "op": "box",
+                  "id": "panel-p",
+                  "size": [
+                    0.76,
+                    0.65,
+                    0.022
+                  ],
+                  "center": [
+                    0,
+                    0.48,
+                    0.487
+                  ],
+                  "material": "temple"
+                },
+                {
+                  "op": "box",
+                  "id": "trim-p-l",
+                  "size": [
+                    0.045,
+                    0.64,
+                    0.012
+                  ],
+                  "center": [
+                    -0.34,
+                    0.48,
+                    0.494
+                  ],
+                  "material": "bronze"
+                },
+                {
+                  "op": "box",
+                  "id": "trim-p-r",
+                  "size": [
+                    0.045,
+                    0.64,
+                    0.012
+                  ],
+                  "center": [
+                    0.34,
+                    0.48,
+                    0.494
+                  ],
+                  "material": "bronze"
+                },
+                {
+                  "op": "box",
+                  "id": "rail-p-b",
+                  "size": [
+                    0.68,
+                    0.035,
+                    0.012
+                  ],
+                  "center": [
+                    0,
+                    0.2,
+                    0.494
+                  ],
+                  "material": "bronze"
+                },
+                {
+                  "op": "box",
+                  "id": "rail-p-t",
+                  "size": [
+                    0.68,
+                    0.035,
+                    0.012
+                  ],
+                  "center": [
+                    0,
+                    0.76,
+                    0.494
+                  ],
+                  "material": "bronze"
+                },
+                {
+                  "op": "box",
+                  "id": "glyph-p-l",
+                  "size": [
+                    0.035,
+                    0.32,
+                    0.012
+                  ],
+                  "center": [
+                    -0.13,
+                    0.48,
+                    0.494
+                  ],
+                  "material": "rune"
+                },
+                {
+                  "op": "box",
+                  "id": "glyph-p-r",
+                  "size": [
+                    0.035,
+                    0.32,
+                    0.012
+                  ],
+                  "center": [
+                    0.13,
+                    0.48,
+                    0.494
+                  ],
+                  "material": "rune"
+                },
+                {
+                  "op": "box",
+                  "id": "glyphbar-p",
+                  "size": [
+                    0.29,
+                    0.035,
+                    0.012
+                  ],
+                  "center": [
+                    0,
+                    0.48,
+                    0.494
+                  ],
+                  "material": "rune"
+                },
+                {
+                  "op": "box",
+                  "id": "glyphstem-p",
+                  "size": [
+                    0.035,
+                    0.48,
+                    0.012
+                  ],
+                  "center": [
+                    0,
+                    0.48,
+                    0.494
+                  ],
+                  "material": "rune"
+                },
+                {
+                  "op": "box",
+                  "id": "side-p",
+                  "size": [
+                    0.025,
+                    0.64,
+                    0.65
+                  ],
+                  "center": [
+                    0.4875,
+                    0.48,
+                    0
+                  ],
+                  "material": "temple"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "palette": {
+          "mortar": "#353b42",
+          "stone": "#69737b",
+          "stone2": "#82898b",
+          "stone3": "#535f69",
+          "dark": "#303b47",
+          "iron": "#555e69",
+          "rivet": "#a1a5a5",
+          "temple": "#414e55",
+          "bronze": "#a58b52",
+          "rune": "#60c8b6",
+          "shadow": "#263439"
         }
       }
     }
@@ -42476,6 +43871,1401 @@
         "id": "gauntlet-002",
         "text": "First BLACK-assisted construction. Hand 002 exact copied geometry, separate rigid dorsal armor plates. BLACK calculated dorsal width 88 mm, length 82 mm, finger width 17 mm, cuff width 58 mm. Static grip pose; no articulated motion verified. Analytic infinite cylinder grip clearance checked for armor. See black-gauntlet-001 tests.",
         "revision": 214
+      }
+    },
+    {
+      "revision": 216,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "dungeon-cryptstone",
+        "label": "Dungeon tile | cryptstone",
+        "position": [
+          -3,
+          0,
+          17
+        ],
+        "palette": {
+          "mortar": "#353b42",
+          "stone": "#69737b",
+          "stone2": "#82898b",
+          "stone3": "#535f69",
+          "dark": "#303b47",
+          "iron": "#555e69",
+          "rivet": "#a1a5a5",
+          "temple": "#414e55",
+          "bronze": "#a58b52",
+          "rune": "#60c8b6",
+          "shadow": "#263439"
+        },
+        "commands": [
+          {
+            "op": "box",
+            "id": "core",
+            "size": [
+              0.96,
+              0.84,
+              0.96
+            ],
+            "center": [
+              0,
+              0.42,
+              0
+            ],
+            "material": "mortar"
+          },
+          {
+            "op": "box",
+            "id": "cap",
+            "size": [
+              1,
+              0.12,
+              1
+            ],
+            "center": [
+              0,
+              0.94,
+              0
+            ],
+            "material": "stone2"
+          },
+          {
+            "op": "box",
+            "id": "base",
+            "size": [
+              1,
+              0.08,
+              1
+            ],
+            "center": [
+              0,
+              0.04,
+              0
+            ],
+            "material": "stone3"
+          },
+          {
+            "op": "box",
+            "id": "brick-0-0-n",
+            "size": [
+              0.306,
+              0.25,
+              0.025
+            ],
+            "center": [
+              -0.31999999999999995,
+              0.215,
+              -0.4875
+            ],
+            "material": "stone"
+          },
+          {
+            "op": "box",
+            "id": "side-0-0-n",
+            "size": [
+              0.025,
+              0.25,
+              0.306
+            ],
+            "center": [
+              -0.4875,
+              0.215,
+              -0.31999999999999995
+            ],
+            "material": "stone2"
+          },
+          {
+            "op": "box",
+            "id": "brick-0-0-p",
+            "size": [
+              0.306,
+              0.25,
+              0.025
+            ],
+            "center": [
+              -0.31999999999999995,
+              0.215,
+              0.4875
+            ],
+            "material": "stone"
+          },
+          {
+            "op": "box",
+            "id": "side-0-0-p",
+            "size": [
+              0.025,
+              0.25,
+              0.306
+            ],
+            "center": [
+              0.4875,
+              0.215,
+              -0.31999999999999995
+            ],
+            "material": "stone2"
+          },
+          {
+            "op": "box",
+            "id": "brick-0-1-n",
+            "size": [
+              0.306,
+              0.25,
+              0.025
+            ],
+            "center": [
+              2.7755575615628914e-17,
+              0.215,
+              -0.4875
+            ],
+            "material": "stone2"
+          },
+          {
+            "op": "box",
+            "id": "side-0-1-n",
+            "size": [
+              0.025,
+              0.25,
+              0.306
+            ],
+            "center": [
+              -0.4875,
+              0.215,
+              2.7755575615628914e-17
+            ],
+            "material": "stone3"
+          },
+          {
+            "op": "box",
+            "id": "brick-0-1-p",
+            "size": [
+              0.306,
+              0.25,
+              0.025
+            ],
+            "center": [
+              2.7755575615628914e-17,
+              0.215,
+              0.4875
+            ],
+            "material": "stone2"
+          },
+          {
+            "op": "box",
+            "id": "side-0-1-p",
+            "size": [
+              0.025,
+              0.25,
+              0.306
+            ],
+            "center": [
+              0.4875,
+              0.215,
+              2.7755575615628914e-17
+            ],
+            "material": "stone3"
+          },
+          {
+            "op": "box",
+            "id": "brick-0-2-n",
+            "size": [
+              0.306,
+              0.25,
+              0.025
+            ],
+            "center": [
+              0.32000000000000006,
+              0.215,
+              -0.4875
+            ],
+            "material": "stone3"
+          },
+          {
+            "op": "box",
+            "id": "side-0-2-n",
+            "size": [
+              0.025,
+              0.25,
+              0.306
+            ],
+            "center": [
+              -0.4875,
+              0.215,
+              0.32000000000000006
+            ],
+            "material": "stone"
+          },
+          {
+            "op": "box",
+            "id": "brick-0-2-p",
+            "size": [
+              0.306,
+              0.25,
+              0.025
+            ],
+            "center": [
+              0.32000000000000006,
+              0.215,
+              0.4875
+            ],
+            "material": "stone3"
+          },
+          {
+            "op": "box",
+            "id": "side-0-2-p",
+            "size": [
+              0.025,
+              0.25,
+              0.306
+            ],
+            "center": [
+              0.4875,
+              0.215,
+              0.32000000000000006
+            ],
+            "material": "stone"
+          },
+          {
+            "op": "box",
+            "id": "brick-1-0-n",
+            "size": [
+              0.22599999999999998,
+              0.25,
+              0.025
+            ],
+            "center": [
+              -0.36,
+              0.48,
+              -0.4875
+            ],
+            "material": "stone2"
+          },
+          {
+            "op": "box",
+            "id": "side-1-0-n",
+            "size": [
+              0.025,
+              0.25,
+              0.22599999999999998
+            ],
+            "center": [
+              -0.4875,
+              0.48,
+              -0.36
+            ],
+            "material": "stone3"
+          },
+          {
+            "op": "box",
+            "id": "brick-1-0-p",
+            "size": [
+              0.22599999999999998,
+              0.25,
+              0.025
+            ],
+            "center": [
+              -0.36,
+              0.48,
+              0.4875
+            ],
+            "material": "stone2"
+          },
+          {
+            "op": "box",
+            "id": "side-1-0-p",
+            "size": [
+              0.025,
+              0.25,
+              0.22599999999999998
+            ],
+            "center": [
+              0.4875,
+              0.48,
+              -0.36
+            ],
+            "material": "stone3"
+          },
+          {
+            "op": "box",
+            "id": "brick-1-1-n",
+            "size": [
+              0.46599999999999997,
+              0.25,
+              0.025
+            ],
+            "center": [
+              0,
+              0.48,
+              -0.4875
+            ],
+            "material": "stone3"
+          },
+          {
+            "op": "box",
+            "id": "side-1-1-n",
+            "size": [
+              0.025,
+              0.25,
+              0.46599999999999997
+            ],
+            "center": [
+              -0.4875,
+              0.48,
+              0
+            ],
+            "material": "stone"
+          },
+          {
+            "op": "box",
+            "id": "brick-1-1-p",
+            "size": [
+              0.46599999999999997,
+              0.25,
+              0.025
+            ],
+            "center": [
+              0,
+              0.48,
+              0.4875
+            ],
+            "material": "stone3"
+          },
+          {
+            "op": "box",
+            "id": "side-1-1-p",
+            "size": [
+              0.025,
+              0.25,
+              0.46599999999999997
+            ],
+            "center": [
+              0.4875,
+              0.48,
+              0
+            ],
+            "material": "stone"
+          },
+          {
+            "op": "box",
+            "id": "brick-1-2-n",
+            "size": [
+              0.22599999999999998,
+              0.25,
+              0.025
+            ],
+            "center": [
+              0.36,
+              0.48,
+              -0.4875
+            ],
+            "material": "stone"
+          },
+          {
+            "op": "box",
+            "id": "side-1-2-n",
+            "size": [
+              0.025,
+              0.25,
+              0.22599999999999998
+            ],
+            "center": [
+              -0.4875,
+              0.48,
+              0.36
+            ],
+            "material": "stone2"
+          },
+          {
+            "op": "box",
+            "id": "brick-1-2-p",
+            "size": [
+              0.22599999999999998,
+              0.25,
+              0.025
+            ],
+            "center": [
+              0.36,
+              0.48,
+              0.4875
+            ],
+            "material": "stone"
+          },
+          {
+            "op": "box",
+            "id": "side-1-2-p",
+            "size": [
+              0.025,
+              0.25,
+              0.22599999999999998
+            ],
+            "center": [
+              0.4875,
+              0.48,
+              0.36
+            ],
+            "material": "stone2"
+          },
+          {
+            "op": "box",
+            "id": "brick-2-0-n",
+            "size": [
+              0.306,
+              0.25,
+              0.025
+            ],
+            "center": [
+              -0.31999999999999995,
+              0.745,
+              -0.4875
+            ],
+            "material": "stone3"
+          },
+          {
+            "op": "box",
+            "id": "side-2-0-n",
+            "size": [
+              0.025,
+              0.25,
+              0.306
+            ],
+            "center": [
+              -0.4875,
+              0.745,
+              -0.31999999999999995
+            ],
+            "material": "stone"
+          },
+          {
+            "op": "box",
+            "id": "brick-2-0-p",
+            "size": [
+              0.306,
+              0.25,
+              0.025
+            ],
+            "center": [
+              -0.31999999999999995,
+              0.745,
+              0.4875
+            ],
+            "material": "stone3"
+          },
+          {
+            "op": "box",
+            "id": "side-2-0-p",
+            "size": [
+              0.025,
+              0.25,
+              0.306
+            ],
+            "center": [
+              0.4875,
+              0.745,
+              -0.31999999999999995
+            ],
+            "material": "stone"
+          },
+          {
+            "op": "box",
+            "id": "brick-2-1-n",
+            "size": [
+              0.306,
+              0.25,
+              0.025
+            ],
+            "center": [
+              2.7755575615628914e-17,
+              0.745,
+              -0.4875
+            ],
+            "material": "stone"
+          },
+          {
+            "op": "box",
+            "id": "side-2-1-n",
+            "size": [
+              0.025,
+              0.25,
+              0.306
+            ],
+            "center": [
+              -0.4875,
+              0.745,
+              2.7755575615628914e-17
+            ],
+            "material": "stone2"
+          },
+          {
+            "op": "box",
+            "id": "brick-2-1-p",
+            "size": [
+              0.306,
+              0.25,
+              0.025
+            ],
+            "center": [
+              2.7755575615628914e-17,
+              0.745,
+              0.4875
+            ],
+            "material": "stone"
+          },
+          {
+            "op": "box",
+            "id": "side-2-1-p",
+            "size": [
+              0.025,
+              0.25,
+              0.306
+            ],
+            "center": [
+              0.4875,
+              0.745,
+              2.7755575615628914e-17
+            ],
+            "material": "stone2"
+          },
+          {
+            "op": "box",
+            "id": "brick-2-2-n",
+            "size": [
+              0.306,
+              0.25,
+              0.025
+            ],
+            "center": [
+              0.32000000000000006,
+              0.745,
+              -0.4875
+            ],
+            "material": "stone2"
+          },
+          {
+            "op": "box",
+            "id": "side-2-2-n",
+            "size": [
+              0.025,
+              0.25,
+              0.306
+            ],
+            "center": [
+              -0.4875,
+              0.745,
+              0.32000000000000006
+            ],
+            "material": "stone3"
+          },
+          {
+            "op": "box",
+            "id": "brick-2-2-p",
+            "size": [
+              0.306,
+              0.25,
+              0.025
+            ],
+            "center": [
+              0.32000000000000006,
+              0.745,
+              0.4875
+            ],
+            "material": "stone2"
+          },
+          {
+            "op": "box",
+            "id": "side-2-2-p",
+            "size": [
+              0.025,
+              0.25,
+              0.306
+            ],
+            "center": [
+              0.4875,
+              0.745,
+              0.32000000000000006
+            ],
+            "material": "stone3"
+          }
+        ],
+        "revision": 215
+      }
+    },
+    {
+      "revision": 217,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "dungeon-cryptstone",
+        "text": "Modular platformer tile. Local bounds [-0.5,0.5] x [0,1] x [-0.5,0.5]. Collision proxy unit cube. Flat top. Decorative geometry within footprint. Static asset.",
+        "revision": 216
+      }
+    },
+    {
+      "revision": 218,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "dungeon-ironbound",
+        "label": "Dungeon tile | ironbound",
+        "position": [
+          -1.6,
+          0,
+          17
+        ],
+        "palette": {
+          "mortar": "#353b42",
+          "stone": "#69737b",
+          "stone2": "#82898b",
+          "stone3": "#535f69",
+          "dark": "#303b47",
+          "iron": "#555e69",
+          "rivet": "#a1a5a5",
+          "temple": "#414e55",
+          "bronze": "#a58b52",
+          "rune": "#60c8b6",
+          "shadow": "#263439"
+        },
+        "commands": [
+          {
+            "op": "box",
+            "id": "core",
+            "size": [
+              0.96,
+              0.84,
+              0.96
+            ],
+            "center": [
+              0,
+              0.42,
+              0
+            ],
+            "material": "dark"
+          },
+          {
+            "op": "box",
+            "id": "cap",
+            "size": [
+              1,
+              0.12,
+              1
+            ],
+            "center": [
+              0,
+              0.94,
+              0
+            ],
+            "material": "iron"
+          },
+          {
+            "op": "box",
+            "id": "base",
+            "size": [
+              1,
+              0.08,
+              1
+            ],
+            "center": [
+              0,
+              0.04,
+              0
+            ],
+            "material": "iron"
+          },
+          {
+            "op": "box",
+            "id": "band-n-l",
+            "size": [
+              0.12,
+              0.8,
+              0.025
+            ],
+            "center": [
+              -0.36,
+              0.48,
+              -0.4875
+            ],
+            "material": "iron"
+          },
+          {
+            "op": "box",
+            "id": "rivet-n-l-0",
+            "size": [
+              0.045,
+              0.045,
+              0.012
+            ],
+            "center": [
+              -0.36,
+              0.2,
+              -0.494
+            ],
+            "material": "rivet"
+          },
+          {
+            "op": "box",
+            "id": "rivet-n-l-1",
+            "size": [
+              0.045,
+              0.045,
+              0.012
+            ],
+            "center": [
+              -0.36,
+              0.48000000000000004,
+              -0.494
+            ],
+            "material": "rivet"
+          },
+          {
+            "op": "box",
+            "id": "rivet-n-l-2",
+            "size": [
+              0.045,
+              0.045,
+              0.012
+            ],
+            "center": [
+              -0.36,
+              0.76,
+              -0.494
+            ],
+            "material": "rivet"
+          },
+          {
+            "op": "box",
+            "id": "band-n-r",
+            "size": [
+              0.12,
+              0.8,
+              0.025
+            ],
+            "center": [
+              0.36,
+              0.48,
+              -0.4875
+            ],
+            "material": "iron"
+          },
+          {
+            "op": "box",
+            "id": "rivet-n-r-0",
+            "size": [
+              0.045,
+              0.045,
+              0.012
+            ],
+            "center": [
+              0.36,
+              0.2,
+              -0.494
+            ],
+            "material": "rivet"
+          },
+          {
+            "op": "box",
+            "id": "rivet-n-r-1",
+            "size": [
+              0.045,
+              0.045,
+              0.012
+            ],
+            "center": [
+              0.36,
+              0.48000000000000004,
+              -0.494
+            ],
+            "material": "rivet"
+          },
+          {
+            "op": "box",
+            "id": "rivet-n-r-2",
+            "size": [
+              0.045,
+              0.045,
+              0.012
+            ],
+            "center": [
+              0.36,
+              0.76,
+              -0.494
+            ],
+            "material": "rivet"
+          },
+          {
+            "op": "box",
+            "id": "cross-n",
+            "size": [
+              0.56,
+              0.09,
+              0.024
+            ],
+            "center": [
+              0,
+              0.48,
+              -0.488
+            ],
+            "material": "iron"
+          },
+          {
+            "op": "box",
+            "id": "sideband-n",
+            "size": [
+              0.025,
+              0.8,
+              0.15
+            ],
+            "center": [
+              -0.4875,
+              0.48,
+              0
+            ],
+            "material": "iron"
+          },
+          {
+            "op": "box",
+            "id": "band-p-l",
+            "size": [
+              0.12,
+              0.8,
+              0.025
+            ],
+            "center": [
+              -0.36,
+              0.48,
+              0.4875
+            ],
+            "material": "iron"
+          },
+          {
+            "op": "box",
+            "id": "rivet-p-l-0",
+            "size": [
+              0.045,
+              0.045,
+              0.012
+            ],
+            "center": [
+              -0.36,
+              0.2,
+              0.494
+            ],
+            "material": "rivet"
+          },
+          {
+            "op": "box",
+            "id": "rivet-p-l-1",
+            "size": [
+              0.045,
+              0.045,
+              0.012
+            ],
+            "center": [
+              -0.36,
+              0.48000000000000004,
+              0.494
+            ],
+            "material": "rivet"
+          },
+          {
+            "op": "box",
+            "id": "rivet-p-l-2",
+            "size": [
+              0.045,
+              0.045,
+              0.012
+            ],
+            "center": [
+              -0.36,
+              0.76,
+              0.494
+            ],
+            "material": "rivet"
+          },
+          {
+            "op": "box",
+            "id": "band-p-r",
+            "size": [
+              0.12,
+              0.8,
+              0.025
+            ],
+            "center": [
+              0.36,
+              0.48,
+              0.4875
+            ],
+            "material": "iron"
+          },
+          {
+            "op": "box",
+            "id": "rivet-p-r-0",
+            "size": [
+              0.045,
+              0.045,
+              0.012
+            ],
+            "center": [
+              0.36,
+              0.2,
+              0.494
+            ],
+            "material": "rivet"
+          },
+          {
+            "op": "box",
+            "id": "rivet-p-r-1",
+            "size": [
+              0.045,
+              0.045,
+              0.012
+            ],
+            "center": [
+              0.36,
+              0.48000000000000004,
+              0.494
+            ],
+            "material": "rivet"
+          },
+          {
+            "op": "box",
+            "id": "rivet-p-r-2",
+            "size": [
+              0.045,
+              0.045,
+              0.012
+            ],
+            "center": [
+              0.36,
+              0.76,
+              0.494
+            ],
+            "material": "rivet"
+          },
+          {
+            "op": "box",
+            "id": "cross-p",
+            "size": [
+              0.56,
+              0.09,
+              0.024
+            ],
+            "center": [
+              0,
+              0.48,
+              0.488
+            ],
+            "material": "iron"
+          },
+          {
+            "op": "box",
+            "id": "sideband-p",
+            "size": [
+              0.025,
+              0.8,
+              0.15
+            ],
+            "center": [
+              0.4875,
+              0.48,
+              0
+            ],
+            "material": "iron"
+          }
+        ],
+        "revision": 217
+      }
+    },
+    {
+      "revision": 219,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "dungeon-ironbound",
+        "text": "Modular platformer tile. Local bounds [-0.5,0.5] x [0,1] x [-0.5,0.5]. Collision proxy unit cube. Flat top. Decorative geometry within footprint. Static asset.",
+        "revision": 218
+      }
+    },
+    {
+      "revision": 220,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "dungeon-runekeep",
+        "label": "Dungeon tile | runekeep",
+        "position": [
+          -0.20000000000000018,
+          0,
+          17
+        ],
+        "palette": {
+          "mortar": "#353b42",
+          "stone": "#69737b",
+          "stone2": "#82898b",
+          "stone3": "#535f69",
+          "dark": "#303b47",
+          "iron": "#555e69",
+          "rivet": "#a1a5a5",
+          "temple": "#414e55",
+          "bronze": "#a58b52",
+          "rune": "#60c8b6",
+          "shadow": "#263439"
+        },
+        "commands": [
+          {
+            "op": "box",
+            "id": "core",
+            "size": [
+              0.96,
+              0.84,
+              0.96
+            ],
+            "center": [
+              0,
+              0.42,
+              0
+            ],
+            "material": "shadow"
+          },
+          {
+            "op": "box",
+            "id": "cap",
+            "size": [
+              1,
+              0.12,
+              1
+            ],
+            "center": [
+              0,
+              0.94,
+              0
+            ],
+            "material": "temple"
+          },
+          {
+            "op": "box",
+            "id": "base",
+            "size": [
+              1,
+              0.08,
+              1
+            ],
+            "center": [
+              0,
+              0.04,
+              0
+            ],
+            "material": "bronze"
+          },
+          {
+            "op": "box",
+            "id": "panel-n",
+            "size": [
+              0.76,
+              0.65,
+              0.022
+            ],
+            "center": [
+              0,
+              0.48,
+              -0.487
+            ],
+            "material": "temple"
+          },
+          {
+            "op": "box",
+            "id": "trim-n-l",
+            "size": [
+              0.045,
+              0.64,
+              0.012
+            ],
+            "center": [
+              -0.34,
+              0.48,
+              -0.494
+            ],
+            "material": "bronze"
+          },
+          {
+            "op": "box",
+            "id": "trim-n-r",
+            "size": [
+              0.045,
+              0.64,
+              0.012
+            ],
+            "center": [
+              0.34,
+              0.48,
+              -0.494
+            ],
+            "material": "bronze"
+          },
+          {
+            "op": "box",
+            "id": "rail-n-b",
+            "size": [
+              0.68,
+              0.035,
+              0.012
+            ],
+            "center": [
+              0,
+              0.2,
+              -0.494
+            ],
+            "material": "bronze"
+          },
+          {
+            "op": "box",
+            "id": "rail-n-t",
+            "size": [
+              0.68,
+              0.035,
+              0.012
+            ],
+            "center": [
+              0,
+              0.76,
+              -0.494
+            ],
+            "material": "bronze"
+          },
+          {
+            "op": "box",
+            "id": "glyph-n-l",
+            "size": [
+              0.035,
+              0.32,
+              0.012
+            ],
+            "center": [
+              -0.13,
+              0.48,
+              -0.494
+            ],
+            "material": "rune"
+          },
+          {
+            "op": "box",
+            "id": "glyph-n-r",
+            "size": [
+              0.035,
+              0.32,
+              0.012
+            ],
+            "center": [
+              0.13,
+              0.48,
+              -0.494
+            ],
+            "material": "rune"
+          },
+          {
+            "op": "box",
+            "id": "glyphbar-n",
+            "size": [
+              0.29,
+              0.035,
+              0.012
+            ],
+            "center": [
+              0,
+              0.48,
+              -0.494
+            ],
+            "material": "rune"
+          },
+          {
+            "op": "box",
+            "id": "glyphstem-n",
+            "size": [
+              0.035,
+              0.48,
+              0.012
+            ],
+            "center": [
+              0,
+              0.48,
+              -0.494
+            ],
+            "material": "rune"
+          },
+          {
+            "op": "box",
+            "id": "side-n",
+            "size": [
+              0.025,
+              0.64,
+              0.65
+            ],
+            "center": [
+              -0.4875,
+              0.48,
+              0
+            ],
+            "material": "temple"
+          },
+          {
+            "op": "box",
+            "id": "panel-p",
+            "size": [
+              0.76,
+              0.65,
+              0.022
+            ],
+            "center": [
+              0,
+              0.48,
+              0.487
+            ],
+            "material": "temple"
+          },
+          {
+            "op": "box",
+            "id": "trim-p-l",
+            "size": [
+              0.045,
+              0.64,
+              0.012
+            ],
+            "center": [
+              -0.34,
+              0.48,
+              0.494
+            ],
+            "material": "bronze"
+          },
+          {
+            "op": "box",
+            "id": "trim-p-r",
+            "size": [
+              0.045,
+              0.64,
+              0.012
+            ],
+            "center": [
+              0.34,
+              0.48,
+              0.494
+            ],
+            "material": "bronze"
+          },
+          {
+            "op": "box",
+            "id": "rail-p-b",
+            "size": [
+              0.68,
+              0.035,
+              0.012
+            ],
+            "center": [
+              0,
+              0.2,
+              0.494
+            ],
+            "material": "bronze"
+          },
+          {
+            "op": "box",
+            "id": "rail-p-t",
+            "size": [
+              0.68,
+              0.035,
+              0.012
+            ],
+            "center": [
+              0,
+              0.76,
+              0.494
+            ],
+            "material": "bronze"
+          },
+          {
+            "op": "box",
+            "id": "glyph-p-l",
+            "size": [
+              0.035,
+              0.32,
+              0.012
+            ],
+            "center": [
+              -0.13,
+              0.48,
+              0.494
+            ],
+            "material": "rune"
+          },
+          {
+            "op": "box",
+            "id": "glyph-p-r",
+            "size": [
+              0.035,
+              0.32,
+              0.012
+            ],
+            "center": [
+              0.13,
+              0.48,
+              0.494
+            ],
+            "material": "rune"
+          },
+          {
+            "op": "box",
+            "id": "glyphbar-p",
+            "size": [
+              0.29,
+              0.035,
+              0.012
+            ],
+            "center": [
+              0,
+              0.48,
+              0.494
+            ],
+            "material": "rune"
+          },
+          {
+            "op": "box",
+            "id": "glyphstem-p",
+            "size": [
+              0.035,
+              0.48,
+              0.012
+            ],
+            "center": [
+              0,
+              0.48,
+              0.494
+            ],
+            "material": "rune"
+          },
+          {
+            "op": "box",
+            "id": "side-p",
+            "size": [
+              0.025,
+              0.64,
+              0.65
+            ],
+            "center": [
+              0.4875,
+              0.48,
+              0
+            ],
+            "material": "temple"
+          }
+        ],
+        "revision": 219
+      }
+    },
+    {
+      "revision": 221,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "dungeon-runekeep",
+        "text": "Modular platformer tile. Local bounds [-0.5,0.5] x [0,1] x [-0.5,0.5]. Collision proxy unit cube. Flat top. Decorative geometry within footprint. Static asset.",
+        "revision": 220
       }
     }
   ]
