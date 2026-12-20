@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "id": "source",
+      "op": "source",
+      "value": 2,
+      "position": [
+        -0.15,
+        0.12,
+        0
+      ]
+    },
+    {
+      "id": "constant",
+      "op": "source",
+      "value": 5,
+      "position": [
+        0.15,
+        0.12,
+        0
+      ]
+    },
+    {
+      "id": "adder",
+      "op": "add",
+      "inputs": [
+        "source",
+        "constant"
+      ],
+      "position": [
+        0,
+        0.3,
+        0
+      ]
+    },
+    {
+      "id": "memory",
+      "op": "memory",
+      "inputs": [
+        "adder"
+      ],
+      "position": [
+        0,
+        0.48,
+        0
+      ]
+    }
+  ],
+  "output": "memory",
+  "memory": {
+    "memory": 7
+  }
+}
