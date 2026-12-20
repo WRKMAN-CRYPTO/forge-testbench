@@ -1,0 +1,77 @@
+[
+  {
+    "name": "connected execution",
+    "pass": true,
+    "result": {
+      "output": 7,
+      "memory": {
+        "memory": 7
+      },
+      "trace": [
+        {
+          "id": "source",
+          "op": "source",
+          "inputs": [],
+          "output": 2
+        },
+        {
+          "id": "constant",
+          "op": "source",
+          "inputs": [],
+          "output": 5
+        },
+        {
+          "id": "adder",
+          "op": "add",
+          "inputs": [
+            2,
+            5
+          ],
+          "output": 7
+        },
+        {
+          "id": "memory",
+          "op": "memory",
+          "inputs": [
+            7
+          ],
+          "output": 7
+        }
+      ]
+    }
+  },
+  {
+    "name": "changed source",
+    "pass": true,
+    "output": 17
+  },
+  {
+    "name": "rewired subtract",
+    "pass": true,
+    "output": -3
+  },
+  {
+    "name": "position independent",
+    "pass": true,
+    "output": 7
+  },
+  {
+    "name": "missing connection",
+    "pass": true,
+    "error": "Missing node absent"
+  },
+  {
+    "name": "cycle",
+    "pass": true,
+    "error": "Cycle"
+  },
+  {
+    "name": "budget",
+    "pass": true,
+    "error": "Budget exhausted"
+  },
+  {
+    "name": "checkpoint roundtrip",
+    "pass": true
+  }
+]
