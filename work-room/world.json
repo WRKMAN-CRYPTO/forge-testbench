@@ -1,7 +1,7 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 221,
+  "revision": 223,
   "active": "chatgpt",
   "visits": 8,
   "objects": {
@@ -22166,6 +22166,222 @@
           "bronze": "#a58b52",
           "rune": "#60c8b6",
           "shadow": "#263439"
+        }
+      }
+    },
+    "lantern-001": {
+      "id": "lantern-001",
+      "label": "LIGHT/002 | Brass cage lantern",
+      "parent": null,
+      "position": [
+        2,
+        0,
+        1
+      ],
+      "text": "{\"protocol\":\"LIGHT/1\",\"offset\":[0,0.15,0],\"color\":[1,0.65,0.32],\"intensity\":4,\"range\":7,\"attenuation\":0.7,\"note\":\"External renderer interprets this inscription. Open cage; glass deferred.\"}",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "box",
+                  "id": "base",
+                  "size": [
+                    0.24,
+                    0.035,
+                    0.24
+                  ],
+                  "center": [
+                    0,
+                    0.0175,
+                    0
+                  ],
+                  "material": "iron"
+                },
+                {
+                  "op": "box",
+                  "id": "roof",
+                  "size": [
+                    0.26,
+                    0.035,
+                    0.26
+                  ],
+                  "center": [
+                    0,
+                    0.315,
+                    0
+                  ],
+                  "material": "iron"
+                },
+                {
+                  "op": "box",
+                  "id": "post-nn",
+                  "size": [
+                    0.022,
+                    0.28,
+                    0.022
+                  ],
+                  "center": [
+                    -0.105,
+                    0.16,
+                    -0.105
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "box",
+                  "id": "post-np",
+                  "size": [
+                    0.022,
+                    0.28,
+                    0.022
+                  ],
+                  "center": [
+                    -0.105,
+                    0.16,
+                    0.105
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "box",
+                  "id": "post-pn",
+                  "size": [
+                    0.022,
+                    0.28,
+                    0.022
+                  ],
+                  "center": [
+                    0.105,
+                    0.16,
+                    -0.105
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "box",
+                  "id": "post-pp",
+                  "size": [
+                    0.022,
+                    0.28,
+                    0.022
+                  ],
+                  "center": [
+                    0.105,
+                    0.16,
+                    0.105
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "box",
+                  "id": "wick",
+                  "size": [
+                    0.045,
+                    0.055,
+                    0.045
+                  ],
+                  "center": [
+                    0,
+                    0.06,
+                    0
+                  ],
+                  "material": "iron"
+                },
+                {
+                  "op": "loft",
+                  "id": "flame",
+                  "from": [
+                    0,
+                    0.08,
+                    0
+                  ],
+                  "to": [
+                    0,
+                    0.23,
+                    0
+                  ],
+                  "sides": 8,
+                  "rings": [
+                    [
+                      0,
+                      0.035,
+                      0.035
+                    ],
+                    [
+                      0.4,
+                      0.047,
+                      0.047
+                    ],
+                    [
+                      1,
+                      0.003,
+                      0.003
+                    ]
+                  ],
+                  "material": "flame"
+                },
+                {
+                  "op": "box",
+                  "id": "handle-l",
+                  "size": [
+                    0.018,
+                    0.09,
+                    0.018
+                  ],
+                  "center": [
+                    -0.065,
+                    0.37,
+                    0
+                  ],
+                  "material": "iron"
+                },
+                {
+                  "op": "box",
+                  "id": "handle-r",
+                  "size": [
+                    0.018,
+                    0.09,
+                    0.018
+                  ],
+                  "center": [
+                    0.065,
+                    0.37,
+                    0
+                  ],
+                  "material": "iron"
+                },
+                {
+                  "op": "box",
+                  "id": "handle-top",
+                  "size": [
+                    0.148,
+                    0.018,
+                    0.018
+                  ],
+                  "center": [
+                    0,
+                    0.415,
+                    0
+                  ],
+                  "material": "iron"
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "palette": {
+          "iron": "#46515b",
+          "brass": "#a78b51",
+          "flame": "#ffc36a",
+          "hot": "#fff0bd"
         }
       }
     }
@@ -45266,6 +45482,222 @@
         "id": "dungeon-runekeep",
         "text": "Modular platformer tile. Local bounds [-0.5,0.5] x [0,1] x [-0.5,0.5]. Collision proxy unit cube. Flat top. Decorative geometry within footprint. Static asset.",
         "revision": 220
+      }
+    },
+    {
+      "revision": 222,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "lantern-001",
+        "label": "LIGHT/002 | Brass cage lantern",
+        "position": [
+          2,
+          0,
+          1
+        ],
+        "palette": {
+          "iron": "#46515b",
+          "brass": "#a78b51",
+          "flame": "#ffc36a",
+          "hot": "#fff0bd"
+        },
+        "commands": [
+          {
+            "op": "box",
+            "id": "base",
+            "size": [
+              0.24,
+              0.035,
+              0.24
+            ],
+            "center": [
+              0,
+              0.0175,
+              0
+            ],
+            "material": "iron"
+          },
+          {
+            "op": "box",
+            "id": "roof",
+            "size": [
+              0.26,
+              0.035,
+              0.26
+            ],
+            "center": [
+              0,
+              0.315,
+              0
+            ],
+            "material": "iron"
+          },
+          {
+            "op": "box",
+            "id": "post-nn",
+            "size": [
+              0.022,
+              0.28,
+              0.022
+            ],
+            "center": [
+              -0.105,
+              0.16,
+              -0.105
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "box",
+            "id": "post-np",
+            "size": [
+              0.022,
+              0.28,
+              0.022
+            ],
+            "center": [
+              -0.105,
+              0.16,
+              0.105
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "box",
+            "id": "post-pn",
+            "size": [
+              0.022,
+              0.28,
+              0.022
+            ],
+            "center": [
+              0.105,
+              0.16,
+              -0.105
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "box",
+            "id": "post-pp",
+            "size": [
+              0.022,
+              0.28,
+              0.022
+            ],
+            "center": [
+              0.105,
+              0.16,
+              0.105
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "box",
+            "id": "wick",
+            "size": [
+              0.045,
+              0.055,
+              0.045
+            ],
+            "center": [
+              0,
+              0.06,
+              0
+            ],
+            "material": "iron"
+          },
+          {
+            "op": "loft",
+            "id": "flame",
+            "from": [
+              0,
+              0.08,
+              0
+            ],
+            "to": [
+              0,
+              0.23,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.035,
+                0.035
+              ],
+              [
+                0.4,
+                0.047,
+                0.047
+              ],
+              [
+                1,
+                0.003,
+                0.003
+              ]
+            ],
+            "material": "flame"
+          },
+          {
+            "op": "box",
+            "id": "handle-l",
+            "size": [
+              0.018,
+              0.09,
+              0.018
+            ],
+            "center": [
+              -0.065,
+              0.37,
+              0
+            ],
+            "material": "iron"
+          },
+          {
+            "op": "box",
+            "id": "handle-r",
+            "size": [
+              0.018,
+              0.09,
+              0.018
+            ],
+            "center": [
+              0.065,
+              0.37,
+              0
+            ],
+            "material": "iron"
+          },
+          {
+            "op": "box",
+            "id": "handle-top",
+            "size": [
+              0.148,
+              0.018,
+              0.018
+            ],
+            "center": [
+              0,
+              0.415,
+              0
+            ],
+            "material": "iron"
+          }
+        ],
+        "revision": 221
+      }
+    },
+    {
+      "revision": 223,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "lantern-001",
+        "text": "{\"protocol\":\"LIGHT/1\",\"offset\":[0,0.15,0],\"color\":[1,0.65,0.32],\"intensity\":4,\"range\":7,\"attenuation\":0.7,\"note\":\"External renderer interprets this inscription. Open cage; glass deferred.\"}",
+        "revision": 222
       }
     }
   ]
