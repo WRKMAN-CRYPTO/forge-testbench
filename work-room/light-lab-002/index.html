@@ -31,7 +31,7 @@ const depthVS='attribute vec3 p;uniform mat4 mvp;void main(){gl_Position=mvp*vec
 const depthFS='precision highp float;void main(){float z=gl_FragCoord.z;vec2 enc=fract(z*vec2(1.,255.));enc.x-=enc.y/255.;gl_FragColor=vec4(enc,0.,1.);}';
 const fs=`precision highp float;varying vec3 P,N,C;varying float ID;uniform vec3 eye;uniform mat4 shadowM;uniform sampler2D shadowTex;uniform float progress,intensity,emit,spill,shadows;
 float rand(float x){return fract(sin(x*127.1+31.7)*43758.5453);}
-float crackX(float y){float q=(y-.403)*46.;float j=floor(q);return .026+mix(rand(j),rand(j+1),fract(q))*.016-.008;}
+float crackX(float y){float q=(y-.403)*46.;float j=floor(q);return .026+mix(rand(j),rand(j+1.),fract(q))*.016-.008;}
 float wake(float y){return smoothstep(0.,.06,progress)*smoothstep(y-.05,y+.025,.395+progress*.90);}
 float vis(vec3 n){vec4 s=shadowM*vec4(P+n*.0009,1.);if(s.w<=0.)return 1.;vec3 q=s.xyz/s.w*.5+.5;if(q.x<0.||q.x>1.||q.y<0.||q.y>1.||q.z>1.)return 1.;float r=0.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){vec2 d=texture2D(shadowTex,q.xy+vec2(float(x),float(y))/768.).rg;float z=dot(d,vec2(1.,1./255.));r+=step(q.z-.002,z);}return mix(1.,r/9.,shadows);}
 vec3 source(vec3 p,float power,vec3 n,vec3 v,float visibility){vec3 d=p-P;float l=length(d);vec3 u=d/max(l,.001);float diffuse=max(0.,dot(n,u));float spec=pow(max(0.,dot(n,normalize(u+v))),ID>1.5?12.:35.);return vec3(1.,.33,.055)*power*visibility*(C*diffuse+spec*.24)/(1.+l*l*65.);}
