@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FORM · Light Lab 001</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif;background:#0c1015;color:#e1e7eb}*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding: max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));}main{width:min(1120px,100%);display:grid;gap:12px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:22px;font-weight:540;letter-spacing:-.04em;margin:2px 0}small,.muted{color:#92a0aa;font-size:12px}a{color:#93b0bc;text-decoration:none;font-size:12px} .eyebrow{font:10px ui-monospace,monospace;color:#a9babe;letter-spacing:.16em;text-transform:uppercase}.stage{position:relative;min-width:0;overflow:hidden;border:1px solid #2c353c;border-radius:12px;background:#12191e}canvas{display:block;width:100%;height:clamp(280px,58dvh,640px);touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.hint{position:absolute;bottom:12px;left:12px;pointer-events:none;color:#b8c2c8;font-size:12px;text-shadow:0 1px 5px #000}.tag{position:absolute;top:12px;left:12px;color:#a5b3bd;font:10px ui-monospace,monospace;letter-spacing:.08em;pointer-events:none}.metrics{position:absolute;top:12px;right:12px;text-align:right;font:11px/1.6 ui-monospace,monospace;color:#dce8e9;background:#10161bbb;padding:7px 10px;border-radius:6px;pointer-events:none}.controls{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.controls button,.tools button,.tools select{font:inherit;color:inherit;border:1px solid #303b44;background:#141c24;border-radius:7px;min-height:44px;padding:8px 9px;cursor:pointer}.controls button{display:flex;align-items:center;gap:7px;text-align:left;font-size:12px}.lamp{flex:none;width:9px;height:9px;border-radius:50%;background:#53606b}.controls button[aria-pressed=true]{border-color:#577a78;background:#192a2e;color:#e6f3ef}.controls button[aria-pressed=true] .lamp{background:#91e3c8;box-shadow:0 0 8px #91e3c877}.tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.tools button,.tools select{font-size:12px}.tools label{font-size:12px;color:#a2b3bd;display:flex;gap:5px;align-items:center}.tools .spacer{flex:1}.status{color:#e3ad91;font-size:13px;margin:0}button:focus-visible,select:focus-visible{outline:2px solid #b3f1dd;outline-offset:2px} @media(max-width:620px){.controls{grid-template-columns:repeat(3,1fr)}canvas{height:clamp(290px,51dvh,550px)}.tools .spacer{display:none}.hint{font-size:11px}h1{font-size:20px}}@media(max-height:550px) and (orientation:landscape){body{padding:8px 12px;display:block}main{margin:auto;grid-template-columns:minmax(0,1fr) 205px;gap:8px;align-items:start}header{grid-column:1/-1}.stage{grid-row:2/5}canvas{height:calc(100dvh - 66px)}.controls{grid-template-columns:1fr 1fr;gap:5px}.controls button{min-height:40px;font-size:11px}.tools{gap:4px}.tools button,.tools select{min-height:34px;padding:5px}.hint{bottom:8px}} 
+</style>
+</head>
+<body><main>
+<header><div><div class="eyebrow">FORM / Work Room</div><h1>Light Lab 001</h1></div><a href="../">← Work Room</a></header>
+<div class="stage"><canvas id="view" aria-label="Procedural rock illuminated by a moving light and rising particles"></canvas><div class="tag">PROCEDURAL STONE · LIVE</div><div class="metrics" id="metrics">Starting renderer…</div><div class="hint">Drag horizontally to move the light · release to hold</div></div>
+<div class="controls" aria-label="Rendering effects">
+<button data-effect="lighting" aria-pressed="true"><span class="lamp"></span>Dynamic light</button>
+<button data-effect="shadows" aria-pressed="true"><span class="lamp"></span>Cast shadows</button>
+<button data-effect="emissive" aria-pressed="true"><span class="lamp"></span>Emissive surfaces</button>
+<button data-effect="bloom" aria-pressed="true"><span class="lamp"></span>Bloom</button>
+<button data-effect="particles" aria-pressed="true"><span class="lamp"></span>Lit particles</button>
+</div>
+<div class="tools"><button id="motion">Pause light</button><button id="freeze">Freeze scene</button><button id="baseline">All off</button><button id="restore">All on</button><div class="spacer"></div><label>Resolution <select id="quality"><option value="0.65">Low</option><option value="1" selected>Standard</option><option value="1.5">High</option></select></label></div>
+<p class="status" id="status" role="status" hidden></p>
+</main>
+<script>
+'use strict';
+// FORM rendering reference: no dependencies, one display canvas. Scene and post
+// buffers are GPU textures. All geometry and texture detail are generated here.
+const canvas=document.querySelector('#view'), status=document.querySelector('#status');
+const gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,preserveDrawingBuffer:false});
+const effects={lighting:true,shadows:true,emissive:true,bloom:true,particles:true};
+const state={time:0,angle:0.8,moving:true,frozen:false,quality:1,frames:0};
+const N=180;
+function fail(e){status.hidden=false;status.textContent='Renderer unavailable: '+e.message;document.querySelector('#metrics').textContent='WebGL error';}
+if(!gl){fail(new Error('WebGL is required. Try another browser.'))}else try{start()}catch(e){fail(e)}
+function start(){
+ const precision=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision?'highp':'mediump';
+ const common=`
+precision ${precision} float;
+uniform vec2 uSize;
+uniform vec3 uLight;
+uniform float uLighting,uShadows,uEmissive;
+const vec3 EYE=vec3(3.8,2.65,6.1);
+const vec3 TARGET=vec3(0.,0.65,0.);
+const vec3 WARM=vec3(1.,.49,.16);
+vec3 forward(){return normalize(TARGET-EYE);}
+vec3 right(){return normalize(cross(forward(),vec3(0.,1.,0.)));}
+vec3 up(){return cross(right(),forward());}
+float zoom(){return min(1.,uSize.x/uSize.y/1.12)*2.48;}
+vec3 ray(vec2 uv){return normalize(forward()*zoom()+right()*uv.x*uSize.x/uSize.y+up()*uv.y);}
+float hash(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+// Convex rock: half-space intersection, shared by primary and shadow rays.
+// Each plane has an explicit normal and distance from the rock's center.
+void plane(vec3 ro,vec3 rd,vec3 n,float h,inout float lo,inout float hi,inout vec3 norm){
+ n=normalize(n);float a=dot(ro,n)-h,b=dot(rd,n);
+ if(abs(b)<.0001){if(a>0.)hi=-1.;return;}
+ float t=-a/b;if(b<0.){if(t>lo){lo=t;norm=n;}}else hi=min(hi,t);
+}
+float rock(vec3 origin,vec3 rd,out vec3 norm){
+ vec3 ro=origin-vec3(0.,.61,0.);float lo=-100.,hi=100.;norm=vec3(0,1,0);
+ plane(ro,rd,vec3(0,-1,0),.61,lo,hi,norm);
+ plane(ro,rd,vec3(.18,1,.12),.61,lo,hi,norm);
+ plane(ro,rd,vec3(1,.12,.15),.92,lo,hi,norm);
+ plane(ro,rd,vec3(-1,.22,.16),.91,lo,hi,norm);
+ plane(ro,rd,vec3(.05,.06,1),.69,lo,hi,norm);
+ plane(ro,rd,vec3(-.12,.10,-1),.73,lo,hi,norm);
+ plane(ro,rd,vec3(.85,.8,.32),.83,lo,hi,norm);
+ plane(ro,rd,vec3(-.75,.95,.45),.83,lo,hi,norm);
+ plane(ro,rd,vec3(.24,.85,-.9),.78,lo,hi,norm);
+ plane(ro,rd,vec3(.45,.72,.92),.75,lo,hi,norm);
+ plane(ro,rd,vec3(-.86,.10,.91),.87,lo,hi,norm);
+ plane(ro,rd,vec3(.83,-.35,.86),.84,lo,hi,norm);
+ plane(ro,rd,vec3(-.7,-.52,-.67),.89,lo,hi,norm);
+ plane(ro,rd,vec3(.8,.18,-.8),.87,lo,hi,norm);
+ return lo<=hi&&hi>0.&&lo>0.?lo:100.;
+}
+float shadow(vec3 p,vec3 n){if(uShadows<.5)return 1.;vec3 d=uLight-p;float dist=length(d);vec3 q;float hit=rock(p+n*.012,d/dist,q);return hit<dist-.02?.10:1.;}
+float falloff(float d){return 3.6/(1.+d*d*1.55);}
+vec3 illuminate(vec3 p,vec3 n,vec3 albedo){vec3 delta=uLight-p;float d=length(delta);vec3 l=delta/d;
+ vec3 ambient=albedo*(.23+.15*max(0.,n.y)+.10*max(0.,dot(n,normalize(vec3(-1.,.7,-.6)))))*vec3(.65,.83,1.0);
+ float direct=max(0.,dot(n,l))*falloff(d)*shadow(p,n)*uLighting;
+ return ambient+albedo*WARM*direct;
+}
+`;
+ const quadVS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+ const sceneFS=common+`
+float sphere(vec3 ro,vec3 rd,vec3 c,float r){vec3 oc=ro-c;float b=dot(oc,rd),h=b*b-dot(oc,oc)+r*r;return h<0.?100.:-b-sqrt(h);}
+void main(){
+ vec2 uv=gl_FragCoord.xy/uSize*2.-1.;vec3 rd=ray(uv);
+ vec3 n;float tr=rock(EYE,rd,n);float tf=rd.y<-.0001?-EYE.y/rd.y:100.;float tl=sphere(EYE,rd,uLight,.115);
+ vec3 color=mix(vec3(.025,.043,.052),vec3(.08,.105,.12),clamp(1.-abs(rd.y),0.,1.));
+ if(tf<100.&&tf<tr){vec3 p=EYE+rd*tf;
+ float grain=noise(p*22.)*.7+noise(p*64.)*.3;
+ vec3 albedo=vec3(.23,.25,.26)*(.76+.35*grain);
+ color=illuminate(p,vec3(0,1,0),albedo);
+ float contact=1.-.22*exp(-dot(p.xz,p.xz)*2.1);color*=contact;
+ color=mix(color,vec3(.044,.065,.077),1.-exp(-tf*.017));
+ }else if(tr<100.){vec3 p=EYE+rd*tr;
+ float rough=noise(p*13.);float fine=noise(p*58.);float strata=noise(vec3(p.x*3.,p.y*14.,p.z*3.));
+ vec3 albedo=mix(vec3(.235,.247,.25),vec3(.43,.41,.385),rough)*(.77+.24*fine+.24*strata);
+ vec3 detail=vec3(noise(p*25.+vec3(13,0,0)),noise(p*25.+vec3(0,13,0)),noise(p*25.+vec3(0,0,13)))-.5;
+ n=normalize(n+detail*.25);color=illuminate(p,n,albedo);
+ vec3 l=normalize(uLight-p),v=normalize(EYE-p);
+ color+=WARM*pow(max(0.,dot(n,normalize(l+v))),25.)*.10*uLighting*shadow(p,n);
+ }
+ if(tl>0.&&tl<min(tr,tf)){color=mix(vec3(.22,.18,.14),vec3(1.,.76,.39),uEmissive);}
+ float vignette=1.-.23*dot(uv*.68,uv*.68);
+ gl_FragColor=vec4(pow(clamp(color*vignette,0.,1.),vec3(.83)),1.);
+}`;
+ const particleVS=common+`
+attribute vec4 particle;uniform float uParticleLight;varying vec3 vColor;varying float vAlpha;
+void main(){vec3 p=particle.xyz;vec3 d=p-EYE;float z=dot(d,forward());vec2 pos=vec2(dot(d,right())*uSize.y/uSize.x,dot(d,up()))*zoom()/z;
+ vec3 q;float hit=rock(EYE,normalize(d),q);float lightHit=length(uLight-p);
+ float lit=falloff(lightHit)*shadow(p,vec3(0,1,0));
+ vec3 ambient=vec3(.29,.38,.43);
+ vColor=mix(ambient,ambient+WARM*lit*.83,uParticleLight);
+ vAlpha=particle.w*(hit<length(d)?0.:1.);
+ gl_Position=vec4(pos,0.,1.);gl_PointSize=clamp((.038+.035*particle.w)*uSize.y*zoom()/z,1.5,12.);
+}`;
+ const particleFS=`precision mediump float;varying vec3 vColor;varying float vAlpha;void main(){float r=length(gl_PointCoord-.5)*2.;float a=pow(max(0.,1.-r),1.8)*vAlpha;gl_FragColor=vec4(vColor,a);}`;
+ const postFS=`precision mediump float;uniform sampler2D uImage;uniform vec2 uSize,uStep;uniform float uExtract;void main(){vec2 uv=gl_FragCoord.xy/uSize;vec3 c=vec3(0.);for(int i=-4;i<=4;i++){float j=float(i);vec3 s=texture2D(uImage,uv+uStep*j).rgb; if(uExtract>.5)s*=smoothstep(.58,.87,max(s.r,max(s.g,s.b)));c+=s*exp(-j*j/8.);}gl_FragColor=vec4(c/4.898,1.);}`;
+ const compositeFS=`precision mediump float;uniform sampler2D uImage,uGlow;uniform vec2 uSize;uniform float uBloom;void main(){vec2 uv=gl_FragCoord.xy/uSize;vec3 c=texture2D(uImage,uv).rgb;vec3 b=texture2D(uGlow,uv).rgb;gl_FragColor=vec4(clamp(c+b*uBloom*.95,0.,1.),1.);}`;
+ function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+ function program(v,f){let p=gl.createProgram(),vs=shader(gl.VERTEX_SHADER,v),fs=shader(gl.FRAGMENT_SHADER,f);gl.attachShader(p,vs);gl.attachShader(p,fs);gl.linkProgram(p);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return {p,uniforms:{}}}
+ const scene=program(quadVS,sceneFS),particles=program(particleVS,particleFS),blur=program(quadVS,postFS),composite=program(quadVS,compositeFS);
+ const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const particleBuffer=gl.createBuffer(),data=new Float32Array(N*4);
+ function uniform(p,name,...values){if(!(name in p.uniforms))p.uniforms[name]=gl.getUniformLocation(p.p,name);let loc=p.uniforms[name];if(loc===null)return;gl['uniform'+values.length+'f'](loc,...values)}
+ function texture(p,name,tex,unit){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(gl.getUniformLocation(p.p,name),unit)}
+ function drawQuad(p){gl.bindBuffer(gl.ARRAY_BUFFER,quad);const a=gl.getAttribLocation(p.p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(a)}
+ // Reusable render target: color texture, linear filtered; no depth storage needed.
+ function target(w,h){const tex=gl.createTexture(),fb=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,key,gl.LINEAR);for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Incomplete render target');return {tex,fb,w,h}}
+ let main,lowA,lowB;
+ function resize(){const r=canvas.getBoundingClientRect(),scale=state.quality*Math.min(devicePixelRatio||1,1.5);const cap=Math.min(1,1440/Math.max(r.width*scale,r.height*scale));let w=Math.max(2,Math.round(r.width*scale*cap)),h=Math.max(2,Math.round(r.height*scale*cap));if(canvas.width===w&&canvas.height===h&&main)return;canvas.width=w;canvas.height=h;for(const t of [main,lowA,lowB])if(t){gl.deleteTexture(t.tex);gl.deleteFramebuffer(t.fb)}main=target(w,h);lowA=target(Math.max(2,w>>2),Math.max(2,h>>2));lowB=target(lowA.w,lowA.h);}
+ function bind(t){gl.bindFramebuffer(gl.FRAMEBUFFER,t?t.fb:null);gl.viewport(0,0,t?t.w:canvas.width,t?t.h:canvas.height)}
+ function shared(p,light){gl.useProgram(p.p);uniform(p,'uSize',main.w,main.h);uniform(p,'uLight',...light);uniform(p,'uLighting',+effects.lighting);uniform(p,'uShadows',+effects.shadows);uniform(p,'uEmissive',+effects.emissive)}
+ // Seeded, analytic emitter: same particle positions at the same scene time.
+ const rand=(i)=>{let a=Math.sin(i*127.1+74.7)*43758.5453;return a-Math.floor(a)};
+ function emitter(t){for(let i=0;i<N;i++){let life=2.6+rand(i*7+3)*2.8,age=((t/life+rand(i*7+1))%1+1)%1,theta=rand(i*7+2)*Math.PI*2+age*2.5,r=.06+age*(.22+rand(i*7+5)*.64);let j=i*4;data[j]=-1.48+Math.cos(theta)*r+age*.35;data[j+1]=.06+age*(1.55+rand(i*7+4)*1.3);data[j+2]=.28+Math.sin(theta)*r;data[j+3]=Math.sin(age*Math.PI)*(.45+.55*rand(i*7+6));}}
+ function blurPass(from,to,dx,dy,extract){bind(to);gl.useProgram(blur.p);texture(blur,'uImage',from.tex,0);uniform(blur,'uSize',to.w,to.h);uniform(blur,'uStep',dx,dy);uniform(blur,'uExtract',extract);drawQuad(blur)}
+ // Draw scene -> alpha particles -> thresholded two-pass blur -> composite.
+ // Bloom is an actual spatial filter, independent from material emission.
+ function render(){
+ resize();const light=[Math.cos(state.angle)*1.9,1.53+.24*Math.sin(state.angle*2),Math.sin(state.angle)*1.9];
+ bind(main);gl.disable(gl.BLEND);shared(scene,light);drawQuad(scene);
+ emitter(state.time);shared(particles,light);uniform(particles,'uParticleLight',+effects.particles);gl.bindBuffer(gl.ARRAY_BUFFER,particleBuffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);let a=gl.getAttribLocation(particles.p,'particle');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.drawArrays(gl.POINTS,0,N);gl.disable(gl.BLEND);gl.disableVertexAttribArray(a);
+ if(effects.bloom){blurPass(main,lowA,1.5/lowA.w,0,1);blurPass(lowA,lowB,0,1.5/lowB.h,0)}
+ bind(null);gl.useProgram(composite.p);texture(composite,'uImage',main.tex,0);texture(composite,'uGlow',effects.bloom?lowB.tex:main.tex,1);uniform(composite,'uSize',main.w,main.h);uniform(composite,'uBloom',+effects.bloom);drawQuad(composite);
+ state.frames++;
+ }
+ const metrics=document.querySelector('#metrics');let last=performance.now(),windowStart=last,count=0,work=0;
+ function frame(now){let delta=Math.min(.1,(now-last)/1000);last=now;if(!state.frozen){state.time+=delta;if(state.moving)state.angle+=delta*.58}let start=performance.now();try{render()}catch(e){fail(e);return}work+=performance.now()-start;count++;if(now-windowStart>650){const elapsed=now-windowStart;metrics.innerHTML=(count*1000/elapsed).toFixed(0)+' FPS · '+(elapsed/count).toFixed(1)+' ms/frame<br>'+ (work/count).toFixed(2)+' ms CPU submit<br>'+canvas.width+'×'+canvas.height+' · '+N+' particles<br>'+(effects.bloom?5:3)+' draw calls';windowStart=now;count=0;work=0}requestAnimationFrame(frame)}
+ const buttons=[...document.querySelectorAll('[data-effect]')];function sync(){buttons.forEach(b=>b.setAttribute('aria-pressed',String(effects[b.dataset.effect])));document.querySelector('#motion').textContent=state.moving?'Pause light':'Orbit light';document.querySelector('#freeze').textContent=state.frozen?'Resume scene':'Freeze scene'}
+ buttons.forEach(b=>b.onclick=()=>{effects[b.dataset.effect]=!effects[b.dataset.effect];sync()});
+ document.querySelector('#motion').onclick=()=>{state.moving=!state.moving;sync()};document.querySelector('#freeze').onclick=()=>{state.frozen=!state.frozen;sync()};document.querySelector('#baseline').onclick=()=>{Object.keys(effects).forEach(k=>effects[k]=false);sync()};document.querySelector('#restore').onclick=()=>{Object.keys(effects).forEach(k=>effects[k]=true);sync()};document.querySelector('#quality').onchange=e=>state.quality=+e.target.value;
+ let drag=null;canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,angle:state.angle};state.moving=false;canvas.setPointerCapture(e.pointerId);sync()});canvas.addEventListener('pointermove',e=>{if(drag)state.angle=drag.angle+(e.clientX-drag.x)/canvas.clientWidth*Math.PI*2});for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,()=>drag=null);
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail(Error('Graphics context lost; reload to restore.'))});
+ // Deterministic inspection hook for screenshot-based effect isolation.
+ window.lightLab={state,effects,render,reset(t=2,angle=.8){state.time=t;state.angle=angle;state.frozen=true;sync();render()},set(key,value){if(!(key in effects))throw Error('Unknown effect');effects[key]=!!value;sync();render()},pixel(){render();const p=new Uint8Array(canvas.width*canvas.height*4);gl.readPixels(0,0,canvas.width,canvas.height,gl.RGBA,gl.UNSIGNED_BYTE,p);return p},error:()=>gl.getError()};
+ sync();requestAnimationFrame(frame);
+}
+</script></body></html>
