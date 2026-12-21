@@ -17,8 +17,8 @@
 <button data-effect="bloom" aria-pressed="true"><span class="lamp"></span>Bloom</button>
 <button data-effect="particles" aria-pressed="true"><span class="lamp"></span>Lit particles</button>
 </div>
-<div class="tools"><button id="motion">Pause light</button><button id="freeze">Freeze scene</button><button id="baseline">All off</button><button id="restore">All on</button><div class="spacer"></div><label>Resolution <select id="quality"><option value="0.65">Low</option><option value="1" selected>Standard</option><option value="1.5">High</option></select></label></div>
-<p class="status" id="status" role="status" hidden></p>
+<div class="tools"><button id="motion">Pause light</button><button id="freeze">Freeze scene</button><button id="baseline">All off</button><button id="restore">All on</button><button id="verify">Test effects</button><div class="spacer"></div><label>Resolution <select id="quality"><option value="0.65">Low</option><option value="1" selected>Standard</option><option value="1.5">High</option></select></label></div>
+<p class="status" id="status" role="status" hidden></p><p id="testResult" class="muted" role="status" hidden style="margin:0;line-height:1.55"></p>
 </main>
 <script>
 'use strict';
@@ -44,7 +44,7 @@ const vec3 WARM=vec3(1.,.49,.16);
 vec3 forward(){return normalize(TARGET-EYE);}
 vec3 right(){return normalize(cross(forward(),vec3(0.,1.,0.)));}
 vec3 up(){return cross(right(),forward());}
-float zoom(){return min(1.,uSize.x/uSize.y/1.12)*2.48;}
+float zoom(){return min(1.,uSize.x/uSize.y/1.12)*3.12;}
 vec3 ray(vec2 uv){return normalize(forward()*zoom()+right()*uv.x*uSize.x/uSize.y+up()*uv.y);}
 float hash(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
 float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -57,7 +57,7 @@ void plane(vec3 ro,vec3 rd,vec3 n,float h,inout float lo,inout float hi,inout ve
  float t=-a/b;if(b<0.){if(t>lo){lo=t;norm=n;}}else hi=min(hi,t);
 }
 float rock(vec3 origin,vec3 rd,out vec3 norm){
- vec3 ro=origin-vec3(0.,.61,0.);float lo=-100.,hi=100.;norm=vec3(0,1,0);
+ vec3 ro=origin-vec3(0.,.61,0.);float b=dot(ro,rd); if(b>0.||b*b-dot(ro,ro)+1.82<0.){norm=vec3(0,1,0);return 100.;}float lo=-100.,hi=100.;norm=vec3(0,1,0);
  plane(ro,rd,vec3(0,-1,0),.61,lo,hi,norm);
  plane(ro,rd,vec3(.18,1,.12),.61,lo,hi,norm);
  plane(ro,rd,vec3(1,.12,.15),.92,lo,hi,norm);
@@ -75,10 +75,10 @@ float rock(vec3 origin,vec3 rd,out vec3 norm){
  return lo<=hi&&hi>0.&&lo>0.?lo:100.;
 }
 float shadow(vec3 p,vec3 n){if(uShadows<.5)return 1.;vec3 d=uLight-p;float dist=length(d);vec3 q;float hit=rock(p+n*.012,d/dist,q);return hit<dist-.02?.10:1.;}
-float falloff(float d){return 3.6/(1.+d*d*1.55);}
+float falloff(float d){return 5.2/(1.+d*d*1.30);}
 vec3 illuminate(vec3 p,vec3 n,vec3 albedo){vec3 delta=uLight-p;float d=length(delta);vec3 l=delta/d;
  vec3 ambient=albedo*(.23+.15*max(0.,n.y)+.10*max(0.,dot(n,normalize(vec3(-1.,.7,-.6)))))*vec3(.65,.83,1.0);
- float direct=max(0.,dot(n,l))*falloff(d)*shadow(p,n)*uLighting;
+ float direct=0.;if(uLighting>.5){float diffuse=max(0.,dot(n,l));if(diffuse>.001)direct=diffuse*falloff(d)*shadow(p,n);}
  return ambient+albedo*WARM*direct;
 }
 `;
@@ -90,18 +90,18 @@ void main(){
  vec3 n;float tr=rock(EYE,rd,n);float tf=rd.y<-.0001?-EYE.y/rd.y:100.;float tl=sphere(EYE,rd,uLight,.115);
  vec3 color=mix(vec3(.025,.043,.052),vec3(.08,.105,.12),clamp(1.-abs(rd.y),0.,1.));
  if(tf<100.&&tf<tr){vec3 p=EYE+rd*tf;
- float grain=noise(p*22.)*.7+noise(p*64.)*.3;
+ float grain=noise(p*17.);
  vec3 albedo=vec3(.23,.25,.26)*(.76+.35*grain);
  color=illuminate(p,vec3(0,1,0),albedo);
  float contact=1.-.22*exp(-dot(p.xz,p.xz)*2.1);color*=contact;
  color=mix(color,vec3(.044,.065,.077),1.-exp(-tf*.017));
  }else if(tr<100.){vec3 p=EYE+rd*tr;
- float rough=noise(p*13.);float fine=noise(p*58.);float strata=noise(vec3(p.x*3.,p.y*14.,p.z*3.));
+ float rough=noise(p*13.);float fine=hash(floor(p*65.));float strata=noise(vec3(p.x*3.,p.y*14.,p.z*3.));
  vec3 albedo=mix(vec3(.235,.247,.25),vec3(.43,.41,.385),rough)*(.77+.24*fine+.24*strata);
- vec3 detail=vec3(noise(p*25.+vec3(13,0,0)),noise(p*25.+vec3(0,13,0)),noise(p*25.+vec3(0,0,13)))-.5;
+ vec3 detail=vec3(rough,fine,strata)-.5;
  n=normalize(n+detail*.25);color=illuminate(p,n,albedo);
  vec3 l=normalize(uLight-p),v=normalize(EYE-p);
- color+=WARM*pow(max(0.,dot(n,normalize(l+v))),25.)*.10*uLighting*shadow(p,n);
+ if(uLighting>.5)color+=WARM*pow(max(0.,dot(n,normalize(l+v))),25.)*.10*shadow(p,n);
  }
  if(tl>0.&&tl<min(tr,tf)){color=mix(vec3(.22,.18,.14),vec3(1.,.76,.39),uEmissive);}
  float vignette=1.-.23*dot(uv*.68,uv*.68);
@@ -131,7 +131,7 @@ void main(){vec3 p=particle.xyz;vec3 d=p-EYE;float z=dot(d,forward());vec2 pos=v
  // Reusable render target: color texture, linear filtered; no depth storage needed.
  function target(w,h){const tex=gl.createTexture(),fb=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,key,gl.LINEAR);for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Incomplete render target');return {tex,fb,w,h}}
  let main,lowA,lowB;
- function resize(){const r=canvas.getBoundingClientRect(),scale=state.quality*Math.min(devicePixelRatio||1,1.5);const cap=Math.min(1,1440/Math.max(r.width*scale,r.height*scale));let w=Math.max(2,Math.round(r.width*scale*cap)),h=Math.max(2,Math.round(r.height*scale*cap));if(canvas.width===w&&canvas.height===h&&main)return;canvas.width=w;canvas.height=h;for(const t of [main,lowA,lowB])if(t){gl.deleteTexture(t.tex);gl.deleteFramebuffer(t.fb)}main=target(w,h);lowA=target(Math.max(2,w>>2),Math.max(2,h>>2));lowB=target(lowA.w,lowA.h);}
+ function resize(){const r=canvas.getBoundingClientRect(),scale=state.quality*Math.min(devicePixelRatio||1,1.25);const cap=Math.min(1,1080/Math.max(r.width*scale,r.height*scale));let w=Math.max(2,Math.round(r.width*scale*cap)),h=Math.max(2,Math.round(r.height*scale*cap));if(canvas.width===w&&canvas.height===h&&main)return;canvas.width=w;canvas.height=h;for(const t of [main,lowA,lowB])if(t){gl.deleteTexture(t.tex);gl.deleteFramebuffer(t.fb)}main=target(w,h);lowA=target(Math.max(2,w>>2),Math.max(2,h>>2));lowB=target(lowA.w,lowA.h);}
  function bind(t){gl.bindFramebuffer(gl.FRAMEBUFFER,t?t.fb:null);gl.viewport(0,0,t?t.w:canvas.width,t?t.h:canvas.height)}
  function shared(p,light){gl.useProgram(p.p);uniform(p,'uSize',main.w,main.h);uniform(p,'uLight',...light);uniform(p,'uLighting',+effects.lighting);uniform(p,'uShadows',+effects.shadows);uniform(p,'uEmissive',+effects.emissive)}
  // Seeded, analytic emitter: same particle positions at the same scene time.
@@ -157,6 +157,7 @@ void main(){vec3 p=particle.xyz;vec3 d=p-EYE;float z=dot(d,forward());vec2 pos=v
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail(Error('Graphics context lost; reload to restore.'))});
  // Deterministic inspection hook for screenshot-based effect isolation.
  window.lightLab={state,effects,render,reset(t=2,angle=.8){state.time=t;state.angle=angle;state.frozen=true;sync();render()},set(key,value){if(!(key in effects))throw Error('Unknown effect');effects[key]=!!value;sync();render()},pixel(){render();const p=new Uint8Array(canvas.width*canvas.height*4);gl.readPixels(0,0,canvas.width,canvas.height,gl.RGBA,gl.UNSIGNED_BYTE,p);return p},error:()=>gl.getError()};
+ document.querySelector('#verify').onclick=()=>{const output=document.querySelector('#testResult');output.hidden=false;output.textContent='Comparing six rendered frames…';const button=document.querySelector('#verify');button.disabled=true;requestAnimationFrame(()=>{const saved={...effects},time=state.time,angle=state.angle,frozen=state.frozen;try{state.frozen=true;state.time=2;state.angle=.8;for(const k in effects)effects[k]=true;let base=window.lightLab.pixel();let results=[];for(const k in effects){effects[k]=false;const pixels=window.lightLab.pixel();let changed=0;for(let i=0;i<pixels.length;i+=4){if(Math.abs(pixels[i]-base[i])+Math.abs(pixels[i+1]-base[i+1])+Math.abs(pixels[i+2]-base[i+2])>3)changed++;}let error=gl.getError();results.push(k+': '+changed.toLocaleString()+' px'+(error?' (GL error '+error+')':changed?' ✓':' — no difference'));effects[k]=true;}output.textContent='Same pose · '+results.join(' / ');}catch(e){output.textContent='Test failed: '+e.message;}finally{Object.assign(effects,saved);state.time=time;state.angle=angle;state.frozen=frozen;sync();button.disabled=false;render();}});};
  sync();requestAnimationFrame(frame);
 }
 </script></body></html>
