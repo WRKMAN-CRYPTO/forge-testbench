@@ -84,7 +84,7 @@ function filter(src,dst,x,y,e){bind(dst);gl.useProgram(blur);tex(blur,'image',sr
 const worldFS=`precision highp float;varying vec3 P,N,C;varying float ID;uniform vec3 lightPos,eye;uniform float charge,flash;
 void main(){vec3 n=normalize(N),v=normalize(eye-P);if(dot(n,v)<0.)n=-n;vec3 d=lightPos-P;float dist=length(d);vec3 l=d/max(.001,dist);float diff=max(0.,dot(n,l));float rim=pow(1.-max(0.,dot(n,v)),3.);vec3 c=C*(vec3(.21,.29,.37)+.42*max(0.,dot(n,normalize(vec3(-.6,.9,.5))))+rim*.12);
 c+=C*vec3(1.,.39,.10)*charge*diff*2.8/(1.+dist*dist*4.);
-if(ID>2.5&&ID<3.5){vec2 q=abs(fract(P.xz*2.4)-.5);float grout=smoothstep(.46,.495,max(q.x,q.y));c*=1.-grout*.38;}
+if(ID>2.5&&ID<3.5){vec2 q=abs(fract(P.xz*2.4)-.5);float grout=smoothstep(.46,.495,max(q.x,q.y));c*=1.-grout*.18;}
 if(ID>3.5)c+=C*(.75+flash*1.4);
 float fog=clamp((-P.z-1.2)*.08,0.,.48);c=mix(c,vec3(.055,.075,.085),fog);gl_FragColor=vec4(pow(1.-exp(-c*1.5),vec3(.9)),1.);}`;
 const world=program(vs,worldFS),worldBuf=gl.createBuffer();
@@ -95,13 +95,13 @@ function beam(a,b,r0,r1,col,sides=6,id=0){let axis=norm(sub(b,a)),right=norm(cro
 function ring(r,w,y,col){for(let i=0;i<64;i++){let a=i*Math.PI/32,b=(i+1)*Math.PI/32,p=(t,k)=>[Math.cos(t)*k,y,Math.sin(t)*k-.1];face(p(a,r),p(b,r),p(b,r+w),col);face(p(a,r),p(b,r+w),p(a,r+w),col)}}
 function transform(m,p){return [m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]]}
 function localEye(m,p){let q=sub(p,[m[12],m[13],m[14]]),ss=m[0]*m[0]+m[1]*m[1]+m[2]*m[2];return [dot(q,m.slice(0,3))/ss,dot(q,m.slice(4,7))/ss,dot(q,m.slice(8,11))/ss]}
-function swordModel(){let [dx,dy,ang]=g.phase==='strike'?chain(g.t,opts):[0,0,-.68];if(g.phase==='charged'){ang=lerp(-.68,-.10,clamp(g.t/.15));dx=.10;dy=-.04}if(g.phase==='hurt'||g.phase==='lost'){ang=-.95+.25*Math.sin(Math.min(g.t,.7)*9);dy=.10}let yaw=.30+.32*Math.sin(ang),c=Math.cos(ang),s=Math.sin(ang),cy=Math.cos(yaw),sy=Math.sin(yaw),k=.79;
+function swordModel(sample=g.t){let [dx,dy,ang]=g.phase==='strike'?chain(sample,opts):[0,0,-.68];if(g.phase==='charged'){ang=lerp(.45,-.10,clamp(g.t/.20));dx=.10;dy=-.04}if(g.phase==='hurt'||g.phase==='lost'){ang=-.95+.25*Math.sin(Math.min(g.t,.7)*9);dy=.10}let yaw=.30+.32*Math.sin(ang),c=Math.cos(ang),s=Math.sin(ang),cy=Math.cos(yaw),sy=Math.sin(yaw),k=.79;
  // Exact chain translation and angular progression mapped from screen coordinates into world XY.
  let m=[k*cy*c,-k*cy*s,-k*sy,0,k*s,k*c,0,0,k*sy*c,-k*sy*s,k*cy,0,-.38+dx*k,1.02-dy*k,1.05,1];
  let pivot=transform(m,[0,.19,0]);m[12]-=pivot[0]-(-.38+dx*k);m[13]-=pivot[1]-(1.02-dy*k);m[14]-=pivot[2]-1.05;return m}
-function buildWorld(){geo=[];let slate=[.19,.24,.27],trim=[.22,.29,.30],stone=[.13,.17,.20],armor=[.31,.39,.43],dark=[.10,.14,.17],brass=[.48,.36,.20],cloak=[.15,.20,.24];
+function buildWorld(model){geo=[];let slate=[.19,.24,.27],trim=[.22,.29,.30],stone=[.13,.17,.20],armor=[.31,.39,.43],dark=[.10,.14,.17],brass=[.48,.36,.20],cloak=[.15,.20,.24];
 slab([0,-.085,-.15],[13,.14,13],slate,3);ring(1.12,.025,.001,trim);ring(1.35,.014,.002,trim);ring(1.42,.055,.003,stone);
-for(let i=0;i<7;i++){let x=(i-3)*.92;slab([x,1.25,-3.15],[.60,2.5,.25],stone);slab([x,1.87,-2.96],[.69,.08,.34],trim);slab([x,.15,-2.95],[.7,.26,.38],trim)}
+for(let i=0;i<7;i++){let x=(i-3)*.92;beam([x,-.02,-3.15],[x,2.55,-3.15],.30,.27,stone,6);slab([x,1.87,-3.05],[.64,.08,.48],trim);slab([x,.13,-3.04],[.64,.23,.50],trim)}
 // Ash Warden: original procedural low-poly opponent, posed by the same attack clock.
 let wound=g.phase==='charged'||(g.phase==='strike'&&g.hit),fall=g.phase==='won'?-.5:0;let t=g.t,wind=g.phase==='windup'?clamp(t/g.wind):g.phase==='release'?1:0,release=g.phase==='release'?clamp(t/.24):0,post=g.phase==='charged'?Math.exp(-t*4):0;let lean=.09*wind-.18*post+(g.phase==='strike'&&g.hit?.11:0),bounce=.018*Math.sin(visualTime*2.5),z=-.40;
 let hip=[.05+lean*.4,.68+fall,z],chest=[.05+lean,1.19+bounce+fall,z],head=add(chest,[0,.22,0]);
@@ -118,12 +118,17 @@ for(let side of [-1,1]){let sh=add(chest,[side*.245,-.02,0]);beam(add(sh,[0,-.08
  let dir=[Math.sin(angle),Math.cos(angle),.035],perp=[Math.cos(angle),-Math.sin(angle),0],h=add(hand,mul(dir,.08)),tip=add(h,mul(dir,.84)),guard=add(h,mul(dir,.035));beam(add(hand,mul(dir,-.10)),h,.039,.039,dark,6);beam(add(guard,mul(perp,-.12)),add(guard,mul(perp,.12)),.023,.023,brass,4);beam(h,add(h,mul(dir,.68)),.046,.031,armor,4);beam(add(h,mul(dir,.68)),tip,.031,.002,armor,4);
  if(g.phase==='release'){beam(add(h,mul(dir,.13)),add(h,mul(dir,.72)),.011,.011,[.75,.46,.20],4,4)}
  }}
+// Player forearm follows the preserved hand anchor. Dark sleeve and articulated
+// vambrace establish the sword as foreground player equipment.
+let grip=transform(model,[0,.19,0]), wrist=transform(model,[-.085,.19,.007]), elbow=[-.87,.35,1.22], lower=[-1.18,-.22,1.27];
+beam(lower,elbow,.14,.12,[.105,.16,.19],6);beam(elbow,wrist,.115,.065,[.19,.26,.30],6);beam(add(wrist,mul(sub(elbow,wrist),.22)),add(wrist,mul(sub(elbow,wrist),.33)),.081,.085,[.42,.34,.21],6);
+if(g.phase==='strike'&&g.t>.105&&g.t<.32){let a=Math.max(.105,Math.min(g.t,.285)-.065),b=Math.min(g.t,.285);for(let i=0;i<12;i++){let t0=lerp(a,b,i/12),t1=lerp(a,b,(i+1)/12),m0=swordModel(t0),m1=swordModel(t1),p0=transform(m0,[0,1.47,0]),p1=transform(m1,[0,1.47,0]),q0=transform(m0,[0,1.25,0]),q1=transform(m1,[0,1.25,0]),f=(i+1)/12;let col=[.34*f,.19*f,.045*f];face(p0,p1,q1,col,4);face(p0,q1,q0,col,4)}}
 // Short-lived impact sparks, generated in world space.
 if(impact>0){let col=impactKind==='hurt'?[.95,.20,.10]:[1.,.63,.22];let age=1-impact;for(let i=0;i<18;i++){let ang=i*2.39996,rad=.065+age*(.18+.22*(i%4)/4),p=[.02+Math.cos(ang)*rad,1.09+Math.sin(ang)*rad,.74+(i%3)*.025];let tail=add(p,[Math.cos(ang)*.04,Math.sin(ang)*.04,.01]);beam(p,tail,.006*impact,.001,col,3,4)}}
 }
 function drawWorld(p){gl.bindBuffer(gl.ARRAY_BUFFER,worldBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(geo),gl.DYNAMIC_DRAW);let enabled=[];for(let [k,n,o] of [['p',3,0],['n',3,12],['c',3,24],['id',1,36]]){let a=gl.getAttribLocation(p,k);if(a<0)continue;gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,n,gl.FLOAT,false,40,o);enabled.push(a)}gl.drawArrays(gl.TRIANGLES,0,geo.length/10);for(let a of enabled)gl.disableVertexAttribArray(a)}
 function render(){resize();let asp=main.w/main.h,hw=Math.max(1.12,1.10*asp),hh=hw/asp;let shake=impact*.012*Math.sin(visualTime*190),eye=[shake,1.5,5.5],cam=mm(ortho(hw,hh,.1,15),look(eye,[shake,.99,0],[0,1,0])),model=swordModel(),mvp=mm(cam,model);
-buildWorld();bind(main);gl.enable(gl.DEPTH_TEST);gl.clearColor(.035,.047,.057,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+buildWorld(model);bind(main);gl.enable(gl.DEPTH_TEST);gl.clearColor(.035,.047,.057,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
 gl.useProgram(world);mat(world,'mvp',cam);u(world,'eye',...eye);u(world,'lightPos',...transform(model,[.026,.418,.09]));u(world,'charge',chargeGlow);u(world,'flash',g.phase==='release'?1:0);drawWorld(world);
 gl.useProgram(scene);mat(scene,'mvp',mvp);mat(scene,'shadowM',shadowM);tex(scene,'shadowTex',shadow.t,0);u(scene,'eye',...localEye(model,eye));u(scene,'progress',chargeGlow);u(scene,'intensity',2.0);u(scene,'emit',1);u(scene,'spill',1);u(scene,'shadows',1);drawMesh(scene);
 gl.disable(gl.DEPTH_TEST);filter(main,a,1.6/a.w,0,1);filter(a,b,0,1.6/b.h,0);bind(null);gl.useProgram(comp);tex(comp,'image',main.t,0);tex(comp,'glow',b.t,1);u(comp,'size',main.w,main.h);u(comp,'bloom',.82);drawQuad(comp);}
@@ -137,7 +142,7 @@ function event(){if(lastSerial===g.serial)return;lastSerial=g.serial;if(['parry'
 function action(a){prepareAudio();game.action(a);event();ui()}
 function restart(){prepareAudio();game.restart();chargeGlow=0;impact=0;hitStop=0;event();ui()}
 $('#restart').onclick=restart;$('#parry').onclick=()=>action('parry');$('#strike').onclick=()=>action('strike');$('#sound').onclick=()=>{sound=!sound;$('#sound').textContent=sound?'Sound on':'Sound off';if(sound)prepareAudio()};$('#quality').onchange=e=>st.quality=+e.target.value;
-window.addEventListener('keydown',e=>{if(e.repeat)return;if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();action('parry')}if(e.code==='KeyF'){e.preventDefault();action('strike')}});
+window.addEventListener('keydown',e=>{if(e.repeat)return;if(e.code==='Space'&&e.target.tagName!=='SELECT'){e.preventDefault();action('parry')}if(e.code==='KeyF'){e.preventDefault();action('strike')}});
 let last=performance.now(),since=last,count=0,cpu=0,oldPhase='';
 function frame(t){let dt=Math.min(.09,Math.max(0,(t-last)/1000));last=t;visualTime+=dt;if(hitStop>0)hitStop-=dt;else game.tick(dt);event();let target=g.charge?1:0;chargeGlow=target?Math.min(1,chargeGlow+dt*5):Math.max(0,chargeGlow-dt*5);impact=Math.max(0,impact-dt*3.4);if(oldPhase!==g.phase){ui();oldPhase=g.phase}let start=performance.now();try{render()}catch(e){fail(e);return}cpu+=performance.now()-start;count++;if(t-since>650){$('#hud').textContent=(count*1000/(t-since)).toFixed(0)+' FPS · '+((t-since)/count).toFixed(1)+' ms · '+ (cpu/count).toFixed(1)+' ms CPU · '+(mesh.length+geo.length)/30+' tris';since=t;cpu=0;count=0}requestAnimationFrame(frame)}
 function pixel(){render();let p=new Uint8Array(canvas.width*canvas.height*4);gl.readPixels(0,0,canvas.width,canvas.height,gl.RGBA,gl.UNSIGNED_BYTE,p);return p}
