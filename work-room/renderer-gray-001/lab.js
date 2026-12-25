@@ -97,7 +97,7 @@ function allocate(w,h){
  const tex=Array.from({length:2},()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t});
  gb={w,h,fbo,depth,tex};gl.bindFramebuffer(gl.FRAMEBUFFER,null);geometryDirty=true;
 }
-function camera(w,h){const aspect=w/h,focal=1.52,fit=Math.max(1,1.15/aspect),dist=(view==='close'?17:46)*fit/zoom,targetY=view==='close'?2.5:1.4;
+function camera(w,h){const aspect=w/h,focal=1.52,fit=Math.max(1,1.15/aspect),dist=(view==='close'?17:53)*fit/zoom,targetY=view==='close'?2.5:.6;
  const eye=[Math.sin(yaw)*Math.cos(pitch)*dist,targetY+Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist],forward=normal(sub([0,targetY,0],eye)),right=normal(cross(forward,[0,1,0])),up=normal(cross(right,forward));
  gl.uniform3fv(u.eye,eye);gl.uniform3fv(u.right,right);gl.uniform3fv(u.up,up);gl.uniform3fv(u.forward,forward);gl.uniform1f(u.aspect,aspect);gl.uniform1f(u.focal,focal);
 }
