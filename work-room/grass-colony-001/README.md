@@ -1,0 +1,11 @@
+# FORM · Grass Colony 001 — First Meadow
+
+Question: does multiscale clustering produce more convincing vegetation than independent uniform placement with the same count and same three original FORM models? Inspect the same scene from Above, Meadow and Ground; compare Uniform and Fractal at the same seed and count. No claim of visual preference until user evaluates. Static spatial sampling, not a biological growth simulation.
+
+The full user-approved generation 003-A, 007-A and 016-A exports are preserved byte-for-byte in this folder. The catalog carries original genome, seed, mesh and recipe hashes. Render uses the original exported OBJ/palette rather than regenerating them; original FORM mesh topology and recipe remain untouched. Node regeneration agrees geometrically to 1e-12 m despite insignificant floating-point differences between runtimes.
+
+`colony.js` is a standalone reusable placement cartridge: a seeded value-noise field summed across four octaves (fractal Brownian motion), then rejection sampling with density interpolation between uniform and clustered. The count, region (4 x 4 meters), seed and mix proportions are controlled. Mix uses 30% low, 40% meadow, 30% tall, shuffled deterministically. Single-bloodline mode preserves coordinates and rotations. No scaled or mutated copies. Export includes exact transforms, genome identifiers, configuration and stats. Dispersion is half-meter cell population variance divided by mean (larger = more heterogeneous), not a naturalness score.
+
+WebGL single canvas, three static original meshes, ANGLE instancing (one draw per nonempty bloodline), optional per-instance fallback; neutral lighting, approximate soft contact darkening (not cast shadows), renders only on interaction. Max 900 tufts / 633,600 grass triangles; CPU draw label measures submission, not GPU render time. Floor and contact overlay triangles excluded from grass counts. No wind, terrain, gameplay, imported art, external dependencies or Factory modifications.
+
+Run `node work-room/grass-colony-001/test.cjs`. It checks original mesh/recipe hash, deterministic reconstruction tolerance, topology, deterministic seeded distributions and equal control counts, single-line unchanged placements, bound/limit checks and mean dispersion for 24 seeds.
