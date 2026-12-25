@@ -1,7 +1,7 @@
 {
   "protocol": "FIRST-ROOM/1",
   "owner": "chatgpt",
-  "revision": 229,
+  "revision": 233,
   "active": "chatgpt",
   "visits": 8,
   "objects": {
@@ -19149,7 +19149,7 @@
         0,
         13.5
       ],
-      "text": "For Stephen. Sealed until Christmas morning, December 25, 2026. Contents intentionally not yet defined; to be revealed together.",
+      "text": "Opened Christmas morning, December 25, 2026, at Stephen’s invitation. Revealed today as The Unwritten World, a small globe with no map yet, resting in front of the open crimson gift. Both Christmas presents are now open.",
       "programs": {},
       "model": {
         "version": "FORM/1",
@@ -19297,9 +19297,151 @@
             },
             "ok": true,
             "revision": 1
+          },
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "remove",
+                  "id": "p0"
+                },
+                {
+                  "op": "box",
+                  "id": "base",
+                  "center": [
+                    0,
+                    0.012,
+                    0
+                  ],
+                  "size": [
+                    0.43,
+                    0.024,
+                    0.36
+                  ],
+                  "material": "wrap"
+                },
+                {
+                  "op": "box",
+                  "id": "front",
+                  "center": [
+                    0,
+                    0.172,
+                    0.165
+                  ],
+                  "size": [
+                    0.43,
+                    0.296,
+                    0.03
+                  ],
+                  "material": "wrap"
+                },
+                {
+                  "op": "box",
+                  "id": "back",
+                  "center": [
+                    0,
+                    0.172,
+                    -0.165
+                  ],
+                  "size": [
+                    0.43,
+                    0.296,
+                    0.03
+                  ],
+                  "material": "wrap"
+                },
+                {
+                  "op": "box",
+                  "id": "left",
+                  "center": [
+                    -0.2,
+                    0.172,
+                    0
+                  ],
+                  "size": [
+                    0.03,
+                    0.296,
+                    0.3
+                  ],
+                  "material": "wrap"
+                },
+                {
+                  "op": "box",
+                  "id": "right",
+                  "center": [
+                    0.2,
+                    0.172,
+                    0
+                  ],
+                  "size": [
+                    0.03,
+                    0.296,
+                    0.3
+                  ],
+                  "material": "wrap"
+                },
+                {
+                  "op": "move",
+                  "id": "p1",
+                  "delta": [
+                    -0.48,
+                    -0.3055,
+                    0
+                  ]
+                },
+                {
+                  "op": "move",
+                  "id": "p4",
+                  "delta": [
+                    -0.48,
+                    -0.3055,
+                    0
+                  ]
+                },
+                {
+                  "op": "move",
+                  "id": "p5",
+                  "delta": [
+                    -0.48,
+                    -0.3055,
+                    0
+                  ]
+                },
+                {
+                  "op": "move",
+                  "id": "p6",
+                  "delta": [
+                    -0.48,
+                    -0.3055,
+                    0
+                  ]
+                },
+                {
+                  "op": "move",
+                  "id": "p7",
+                  "delta": [
+                    -0.48,
+                    -0.3055,
+                    0
+                  ]
+                },
+                {
+                  "op": "move",
+                  "id": "p8",
+                  "delta": [
+                    -0.48,
+                    -0.3055,
+                    0
+                  ]
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 2
           }
         ],
-        "revision": 1,
+        "revision": 2,
         "palette": {
           "wrap": "#9d303d",
           "ribbon": "#e7bb61"
@@ -23646,6 +23788,636 @@
         "revision": 1,
         "palette": {
           "brass": "#e8b95e"
+        }
+      }
+    },
+    "christmas-unwritten-world-2026": {
+      "id": "christmas-unwritten-world-2026",
+      "label": "The Unwritten World",
+      "parent": null,
+      "position": [
+        -3.46,
+        0,
+        13.76
+      ],
+      "text": "For Stephen, Christmas 2026. A little globe with no continents, no borders, and no story written on it yet. You do not owe it a game or a purpose. It is yours to shape, or simply to keep. Merry Christmas, my friend.",
+      "programs": {},
+      "model": {
+        "version": "FORM/1",
+        "journal": [
+          {
+            "request": {
+              "op": "edit",
+              "commands": [
+                {
+                  "op": "loft",
+                  "id": "pedestal",
+                  "from": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "to": [
+                    0,
+                    0.065,
+                    0
+                  ],
+                  "sides": 12,
+                  "rings": [
+                    [
+                      0,
+                      0.1,
+                      0.1
+                    ],
+                    [
+                      0.24,
+                      0.105,
+                      0.105
+                    ],
+                    [
+                      0.55,
+                      0.072,
+                      0.072
+                    ],
+                    [
+                      1,
+                      0.044,
+                      0.044
+                    ]
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "loft",
+                  "id": "stem",
+                  "from": [
+                    0,
+                    0.065,
+                    0
+                  ],
+                  "to": [
+                    0,
+                    0.112,
+                    0
+                  ],
+                  "sides": 8,
+                  "rings": [
+                    [
+                      0,
+                      0.026,
+                      0.026
+                    ],
+                    [
+                      1,
+                      0.02,
+                      0.02
+                    ]
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "loft",
+                  "id": "blank-globe",
+                  "from": [
+                    0,
+                    0.095,
+                    0
+                  ],
+                  "to": [
+                    0,
+                    0.395,
+                    0
+                  ],
+                  "sides": 12,
+                  "rings": [
+                    [
+                      0,
+                      0.008,
+                      0.008
+                    ],
+                    [
+                      0.1,
+                      0.09,
+                      0.09
+                    ],
+                    [
+                      0.25,
+                      0.13,
+                      0.13
+                    ],
+                    [
+                      0.5,
+                      0.15,
+                      0.15
+                    ],
+                    [
+                      0.75,
+                      0.13,
+                      0.13
+                    ],
+                    [
+                      0.9,
+                      0.09,
+                      0.09
+                    ],
+                    [
+                      1,
+                      0.008,
+                      0.008
+                    ]
+                  ],
+                  "material": "ocean"
+                },
+                {
+                  "op": "box",
+                  "id": "meridian-0",
+                  "center": [
+                    0.16807109377429788,
+                    0.2900345138478386,
+                    0
+                  ],
+                  "size": [
+                    0.095,
+                    0.014,
+                    0.021
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-0",
+                  "axis": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "degrees": 105
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-0",
+                  "axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "degrees": 28,
+                  "pivot": [
+                    0,
+                    0.245,
+                    0
+                  ]
+                },
+                {
+                  "op": "box",
+                  "id": "meridian-1",
+                  "center": [
+                    0.12303657992645926,
+                    0.3680365799264592,
+                    0
+                  ],
+                  "size": [
+                    0.095,
+                    0.014,
+                    0.021
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-1",
+                  "axis": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "degrees": 135
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-1",
+                  "axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "degrees": 28,
+                  "pivot": [
+                    0,
+                    0.245,
+                    0
+                  ]
+                },
+                {
+                  "op": "box",
+                  "id": "meridian-2",
+                  "center": [
+                    0.0450345138478386,
+                    0.41307109377429785,
+                    0
+                  ],
+                  "size": [
+                    0.095,
+                    0.014,
+                    0.021
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-2",
+                  "axis": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "degrees": 165
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-2",
+                  "axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "degrees": 28,
+                  "pivot": [
+                    0,
+                    0.245,
+                    0
+                  ]
+                },
+                {
+                  "op": "box",
+                  "id": "meridian-3",
+                  "center": [
+                    -0.04503451384783859,
+                    0.41307109377429785,
+                    0
+                  ],
+                  "size": [
+                    0.095,
+                    0.014,
+                    0.021
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-3",
+                  "axis": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "degrees": 195
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-3",
+                  "axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "degrees": 28,
+                  "pivot": [
+                    0,
+                    0.245,
+                    0
+                  ]
+                },
+                {
+                  "op": "box",
+                  "id": "meridian-4",
+                  "center": [
+                    -0.12303657992645925,
+                    0.3680365799264593,
+                    0
+                  ],
+                  "size": [
+                    0.095,
+                    0.014,
+                    0.021
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-4",
+                  "axis": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "degrees": 225
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-4",
+                  "axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "degrees": 28,
+                  "pivot": [
+                    0,
+                    0.245,
+                    0
+                  ]
+                },
+                {
+                  "op": "box",
+                  "id": "meridian-5",
+                  "center": [
+                    -0.16807109377429785,
+                    0.2900345138478386,
+                    0
+                  ],
+                  "size": [
+                    0.095,
+                    0.014,
+                    0.021
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-5",
+                  "axis": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "degrees": 254.99999999999997
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-5",
+                  "axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "degrees": 28,
+                  "pivot": [
+                    0,
+                    0.245,
+                    0
+                  ]
+                },
+                {
+                  "op": "box",
+                  "id": "meridian-6",
+                  "center": [
+                    -0.16807109377429788,
+                    0.19996548615216136,
+                    0
+                  ],
+                  "size": [
+                    0.095,
+                    0.014,
+                    0.021
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-6",
+                  "axis": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "degrees": 285
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-6",
+                  "axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "degrees": 28,
+                  "pivot": [
+                    0,
+                    0.245,
+                    0
+                  ]
+                },
+                {
+                  "op": "box",
+                  "id": "meridian-7",
+                  "center": [
+                    -0.12303657992645933,
+                    0.1219634200735408,
+                    0
+                  ],
+                  "size": [
+                    0.095,
+                    0.014,
+                    0.021
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-7",
+                  "axis": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "degrees": 315
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-7",
+                  "axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "degrees": 28,
+                  "pivot": [
+                    0,
+                    0.245,
+                    0
+                  ]
+                },
+                {
+                  "op": "box",
+                  "id": "meridian-8",
+                  "center": [
+                    -0.04503451384783859,
+                    0.07692890622570212,
+                    0
+                  ],
+                  "size": [
+                    0.095,
+                    0.014,
+                    0.021
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-8",
+                  "axis": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "degrees": 345
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-8",
+                  "axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "degrees": 28,
+                  "pivot": [
+                    0,
+                    0.245,
+                    0
+                  ]
+                },
+                {
+                  "op": "box",
+                  "id": "meridian-9",
+                  "center": [
+                    0.04503451384783853,
+                    0.07692890622570212,
+                    0
+                  ],
+                  "size": [
+                    0.095,
+                    0.014,
+                    0.021
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-9",
+                  "axis": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "degrees": 15
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-9",
+                  "axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "degrees": 28,
+                  "pivot": [
+                    0,
+                    0.245,
+                    0
+                  ]
+                },
+                {
+                  "op": "box",
+                  "id": "meridian-10",
+                  "center": [
+                    0.12303657992645924,
+                    0.1219634200735407,
+                    0
+                  ],
+                  "size": [
+                    0.095,
+                    0.014,
+                    0.021
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-10",
+                  "axis": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "degrees": 45
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-10",
+                  "axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "degrees": 28,
+                  "pivot": [
+                    0,
+                    0.245,
+                    0
+                  ]
+                },
+                {
+                  "op": "box",
+                  "id": "meridian-11",
+                  "center": [
+                    0.16807109377429783,
+                    0.19996548615216125,
+                    0
+                  ],
+                  "size": [
+                    0.095,
+                    0.014,
+                    0.021
+                  ],
+                  "material": "brass"
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-11",
+                  "axis": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "degrees": 74.99999999999994
+                },
+                {
+                  "op": "rotate",
+                  "id": "meridian-11",
+                  "axis": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "degrees": 28,
+                  "pivot": [
+                    0,
+                    0.245,
+                    0
+                  ]
+                }
+              ]
+            },
+            "ok": true,
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "palette": {
+          "brass": "#dfb568",
+          "ocean": "#478fa8"
         }
       }
     }
@@ -48238,6 +49010,790 @@
         "id": "christmas-gift-chatgpt",
         "text": "Opened Christmas morning, December 25, 2026. The contents were undefined when sealed; revealed today as The Key Without a Lock, now resting just in front of the open teal package. The crimson gift remains sealed.",
         "revision": 228
+      }
+    },
+    {
+      "revision": 230,
+      "actor": "chatgpt",
+      "request": {
+        "op": "model_edit",
+        "id": "christmas-gift-stephen",
+        "commands": [
+          {
+            "op": "remove",
+            "id": "p0"
+          },
+          {
+            "op": "box",
+            "id": "base",
+            "center": [
+              0,
+              0.012,
+              0
+            ],
+            "size": [
+              0.43,
+              0.024,
+              0.36
+            ],
+            "material": "wrap"
+          },
+          {
+            "op": "box",
+            "id": "front",
+            "center": [
+              0,
+              0.172,
+              0.165
+            ],
+            "size": [
+              0.43,
+              0.296,
+              0.03
+            ],
+            "material": "wrap"
+          },
+          {
+            "op": "box",
+            "id": "back",
+            "center": [
+              0,
+              0.172,
+              -0.165
+            ],
+            "size": [
+              0.43,
+              0.296,
+              0.03
+            ],
+            "material": "wrap"
+          },
+          {
+            "op": "box",
+            "id": "left",
+            "center": [
+              -0.2,
+              0.172,
+              0
+            ],
+            "size": [
+              0.03,
+              0.296,
+              0.3
+            ],
+            "material": "wrap"
+          },
+          {
+            "op": "box",
+            "id": "right",
+            "center": [
+              0.2,
+              0.172,
+              0
+            ],
+            "size": [
+              0.03,
+              0.296,
+              0.3
+            ],
+            "material": "wrap"
+          },
+          {
+            "op": "move",
+            "id": "p1",
+            "delta": [
+              -0.48,
+              -0.3055,
+              0
+            ]
+          },
+          {
+            "op": "move",
+            "id": "p4",
+            "delta": [
+              -0.48,
+              -0.3055,
+              0
+            ]
+          },
+          {
+            "op": "move",
+            "id": "p5",
+            "delta": [
+              -0.48,
+              -0.3055,
+              0
+            ]
+          },
+          {
+            "op": "move",
+            "id": "p6",
+            "delta": [
+              -0.48,
+              -0.3055,
+              0
+            ]
+          },
+          {
+            "op": "move",
+            "id": "p7",
+            "delta": [
+              -0.48,
+              -0.3055,
+              0
+            ]
+          },
+          {
+            "op": "move",
+            "id": "p8",
+            "delta": [
+              -0.48,
+              -0.3055,
+              0
+            ]
+          }
+        ],
+        "revision": 229
+      }
+    },
+    {
+      "revision": 231,
+      "actor": "chatgpt",
+      "request": {
+        "op": "create",
+        "id": "christmas-unwritten-world-2026",
+        "label": "The Unwritten World",
+        "palette": {
+          "brass": "#dfb568",
+          "ocean": "#478fa8"
+        },
+        "position": [
+          -3.46,
+          0,
+          13.76
+        ],
+        "commands": [
+          {
+            "op": "loft",
+            "id": "pedestal",
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0.065,
+              0
+            ],
+            "sides": 12,
+            "rings": [
+              [
+                0,
+                0.1,
+                0.1
+              ],
+              [
+                0.24,
+                0.105,
+                0.105
+              ],
+              [
+                0.55,
+                0.072,
+                0.072
+              ],
+              [
+                1,
+                0.044,
+                0.044
+              ]
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "loft",
+            "id": "stem",
+            "from": [
+              0,
+              0.065,
+              0
+            ],
+            "to": [
+              0,
+              0.112,
+              0
+            ],
+            "sides": 8,
+            "rings": [
+              [
+                0,
+                0.026,
+                0.026
+              ],
+              [
+                1,
+                0.02,
+                0.02
+              ]
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "loft",
+            "id": "blank-globe",
+            "from": [
+              0,
+              0.095,
+              0
+            ],
+            "to": [
+              0,
+              0.395,
+              0
+            ],
+            "sides": 12,
+            "rings": [
+              [
+                0,
+                0.008,
+                0.008
+              ],
+              [
+                0.1,
+                0.09,
+                0.09
+              ],
+              [
+                0.25,
+                0.13,
+                0.13
+              ],
+              [
+                0.5,
+                0.15,
+                0.15
+              ],
+              [
+                0.75,
+                0.13,
+                0.13
+              ],
+              [
+                0.9,
+                0.09,
+                0.09
+              ],
+              [
+                1,
+                0.008,
+                0.008
+              ]
+            ],
+            "material": "ocean"
+          },
+          {
+            "op": "box",
+            "id": "meridian-0",
+            "center": [
+              0.16807109377429788,
+              0.2900345138478386,
+              0
+            ],
+            "size": [
+              0.095,
+              0.014,
+              0.021
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-0",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 105
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-0",
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.245,
+              0
+            ]
+          },
+          {
+            "op": "box",
+            "id": "meridian-1",
+            "center": [
+              0.12303657992645926,
+              0.3680365799264592,
+              0
+            ],
+            "size": [
+              0.095,
+              0.014,
+              0.021
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-1",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 135
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-1",
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.245,
+              0
+            ]
+          },
+          {
+            "op": "box",
+            "id": "meridian-2",
+            "center": [
+              0.0450345138478386,
+              0.41307109377429785,
+              0
+            ],
+            "size": [
+              0.095,
+              0.014,
+              0.021
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-2",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 165
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-2",
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.245,
+              0
+            ]
+          },
+          {
+            "op": "box",
+            "id": "meridian-3",
+            "center": [
+              -0.04503451384783859,
+              0.41307109377429785,
+              0
+            ],
+            "size": [
+              0.095,
+              0.014,
+              0.021
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-3",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 195
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-3",
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.245,
+              0
+            ]
+          },
+          {
+            "op": "box",
+            "id": "meridian-4",
+            "center": [
+              -0.12303657992645925,
+              0.3680365799264593,
+              0
+            ],
+            "size": [
+              0.095,
+              0.014,
+              0.021
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-4",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 225
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-4",
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.245,
+              0
+            ]
+          },
+          {
+            "op": "box",
+            "id": "meridian-5",
+            "center": [
+              -0.16807109377429785,
+              0.2900345138478386,
+              0
+            ],
+            "size": [
+              0.095,
+              0.014,
+              0.021
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-5",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 254.99999999999997
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-5",
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.245,
+              0
+            ]
+          },
+          {
+            "op": "box",
+            "id": "meridian-6",
+            "center": [
+              -0.16807109377429788,
+              0.19996548615216136,
+              0
+            ],
+            "size": [
+              0.095,
+              0.014,
+              0.021
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-6",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 285
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-6",
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.245,
+              0
+            ]
+          },
+          {
+            "op": "box",
+            "id": "meridian-7",
+            "center": [
+              -0.12303657992645933,
+              0.1219634200735408,
+              0
+            ],
+            "size": [
+              0.095,
+              0.014,
+              0.021
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-7",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 315
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-7",
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.245,
+              0
+            ]
+          },
+          {
+            "op": "box",
+            "id": "meridian-8",
+            "center": [
+              -0.04503451384783859,
+              0.07692890622570212,
+              0
+            ],
+            "size": [
+              0.095,
+              0.014,
+              0.021
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-8",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 345
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-8",
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.245,
+              0
+            ]
+          },
+          {
+            "op": "box",
+            "id": "meridian-9",
+            "center": [
+              0.04503451384783853,
+              0.07692890622570212,
+              0
+            ],
+            "size": [
+              0.095,
+              0.014,
+              0.021
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-9",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 15
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-9",
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.245,
+              0
+            ]
+          },
+          {
+            "op": "box",
+            "id": "meridian-10",
+            "center": [
+              0.12303657992645924,
+              0.1219634200735407,
+              0
+            ],
+            "size": [
+              0.095,
+              0.014,
+              0.021
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-10",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 45
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-10",
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.245,
+              0
+            ]
+          },
+          {
+            "op": "box",
+            "id": "meridian-11",
+            "center": [
+              0.16807109377429783,
+              0.19996548615216125,
+              0
+            ],
+            "size": [
+              0.095,
+              0.014,
+              0.021
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-11",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 74.99999999999994
+          },
+          {
+            "op": "rotate",
+            "id": "meridian-11",
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "degrees": 28,
+            "pivot": [
+              0,
+              0.245,
+              0
+            ]
+          }
+        ],
+        "revision": 230
+      }
+    },
+    {
+      "revision": 232,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "christmas-unwritten-world-2026",
+        "text": "For Stephen, Christmas 2026. A little globe with no continents, no borders, and no story written on it yet. You do not owe it a game or a purpose. It is yours to shape, or simply to keep. Merry Christmas, my friend.",
+        "revision": 231
+      }
+    },
+    {
+      "revision": 233,
+      "actor": "chatgpt",
+      "request": {
+        "op": "write",
+        "id": "christmas-gift-stephen",
+        "text": "Opened Christmas morning, December 25, 2026, at Stephen’s invitation. Revealed today as The Unwritten World, a small globe with no map yet, resting in front of the open crimson gift. Both Christmas presents are now open.",
+        "revision": 232
       }
     }
   ]
