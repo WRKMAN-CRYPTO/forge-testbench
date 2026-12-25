@@ -1,0 +1,584 @@
+{
+  "date": "2026-12-25",
+  "purpose": "First Christmas: open only the teal present at Stephen’s invitation.",
+  "startRevision": 225,
+  "endRevision": 229,
+  "actions": [
+    {
+      "request": {
+        "op": "model_edit",
+        "id": "christmas-gift-chatgpt",
+        "commands": [
+          {
+            "op": "remove",
+            "id": "p0"
+          },
+          {
+            "op": "box",
+            "id": "base",
+            "center": [
+              0,
+              0.012,
+              0
+            ],
+            "size": [
+              0.43,
+              0.024,
+              0.36
+            ],
+            "material": "wrap"
+          },
+          {
+            "op": "box",
+            "id": "front",
+            "center": [
+              0,
+              0.172,
+              0.165
+            ],
+            "size": [
+              0.43,
+              0.296,
+              0.03
+            ],
+            "material": "wrap"
+          },
+          {
+            "op": "box",
+            "id": "back",
+            "center": [
+              0,
+              0.172,
+              -0.165
+            ],
+            "size": [
+              0.43,
+              0.296,
+              0.03
+            ],
+            "material": "wrap"
+          },
+          {
+            "op": "box",
+            "id": "left",
+            "center": [
+              -0.2,
+              0.172,
+              0
+            ],
+            "size": [
+              0.03,
+              0.296,
+              0.3
+            ],
+            "material": "wrap"
+          },
+          {
+            "op": "box",
+            "id": "right",
+            "center": [
+              0.2,
+              0.172,
+              0
+            ],
+            "size": [
+              0.03,
+              0.296,
+              0.3
+            ],
+            "material": "wrap"
+          },
+          {
+            "op": "move",
+            "id": "p1",
+            "delta": [
+              0.48,
+              -0.3055,
+              0
+            ]
+          },
+          {
+            "op": "move",
+            "id": "p4",
+            "delta": [
+              0.48,
+              -0.3055,
+              0
+            ]
+          },
+          {
+            "op": "move",
+            "id": "p5",
+            "delta": [
+              0.48,
+              -0.3055,
+              0
+            ]
+          },
+          {
+            "op": "move",
+            "id": "p6",
+            "delta": [
+              0.48,
+              -0.3055,
+              0
+            ]
+          },
+          {
+            "op": "move",
+            "id": "p7",
+            "delta": [
+              0.48,
+              -0.3055,
+              0
+            ]
+          },
+          {
+            "op": "move",
+            "id": "p8",
+            "delta": [
+              0.48,
+              -0.3055,
+              0
+            ]
+          }
+        ],
+        "revision": 225
+      },
+      "revision": 226,
+      "result": {
+        "revision": 2,
+        "triangles": 156,
+        "triangle_limit": 1000,
+        "vertices": 104,
+        "parts": 13,
+        "materials": [
+          "wrap",
+          "ribbon"
+        ],
+        "material_limit": 16,
+        "material_count": 2,
+        "materials_remaining": 14,
+        "material_at_limit": false,
+        "edge_errors": 0,
+        "orientation_errors": 0,
+        "degenerate_triangles": 0,
+        "summed_signed_volume_m3": 0.02480095000000001,
+        "mirror_mean_vertex_error_m": 0.143060116831369,
+        "bounds_m": [
+          [
+            -0.21500000000000002,
+            0.705
+          ],
+          [
+            0,
+            0.36
+          ],
+          [
+            -0.19000000000000003,
+            0.19
+          ]
+        ],
+        "objects": [
+          {
+            "id": "p1",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "p2",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "p3",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "p4",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "p5",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "p6",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "p7",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "p8",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "base",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "front",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "back",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "left",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          },
+          {
+            "id": "right",
+            "vertices": 8,
+            "faces": 6,
+            "triangles": 12
+          }
+        ],
+        "note": "Separate overlapping shells; mirror comparison uses vertex samples."
+      }
+    },
+    {
+      "request": {
+        "op": "create",
+        "id": "christmas-key-2026",
+        "label": "The Key Without a Lock",
+        "palette": {
+          "brass": "#e8b95e"
+        },
+        "position": [
+          -2.5,
+          0.006,
+          13.69
+        ],
+        "commands": [
+          {
+            "op": "box",
+            "id": "shaft",
+            "center": [
+              0,
+              0.131,
+              0
+            ],
+            "size": [
+              0.028,
+              0.21,
+              0.027
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "box",
+            "id": "tooth-one",
+            "center": [
+              0.043,
+              0.045,
+              0
+            ],
+            "size": [
+              0.085,
+              0.028,
+              0.027
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "box",
+            "id": "tooth-two",
+            "center": [
+              0.032,
+              0.086,
+              0
+            ],
+            "size": [
+              0.064,
+              0.023,
+              0.027
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "box",
+            "id": "bow-0",
+            "center": [
+              0.049889494755609484,
+              0.30566490534771484,
+              0
+            ],
+            "size": [
+              0.046,
+              0.023,
+              0.028
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "bow-0",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 112.5
+          },
+          {
+            "op": "box",
+            "id": "bow-1",
+            "center": [
+              0.02066490534771485,
+              0.3348894947556095,
+              0
+            ],
+            "size": [
+              0.046,
+              0.023,
+              0.028
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "bow-1",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 157.5
+          },
+          {
+            "op": "box",
+            "id": "bow-2",
+            "center": [
+              -0.020664905347714844,
+              0.3348894947556095,
+              0
+            ],
+            "size": [
+              0.046,
+              0.023,
+              0.028
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "bow-2",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 202.5
+          },
+          {
+            "op": "box",
+            "id": "bow-3",
+            "center": [
+              -0.049889494755609484,
+              0.30566490534771484,
+              0
+            ],
+            "size": [
+              0.046,
+              0.023,
+              0.028
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "bow-3",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 247.5
+          },
+          {
+            "op": "box",
+            "id": "bow-4",
+            "center": [
+              -0.04988949475560949,
+              0.2643350946522851,
+              0
+            ],
+            "size": [
+              0.046,
+              0.023,
+              0.028
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "bow-4",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 292.5
+          },
+          {
+            "op": "box",
+            "id": "bow-5",
+            "center": [
+              -0.02066490534771488,
+              0.2351105052443905,
+              0
+            ],
+            "size": [
+              0.046,
+              0.023,
+              0.028
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "bow-5",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 337.5
+          },
+          {
+            "op": "box",
+            "id": "bow-6",
+            "center": [
+              0.02066490534771486,
+              0.2351105052443905,
+              0
+            ],
+            "size": [
+              0.046,
+              0.023,
+              0.028
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "bow-6",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 22.500000000000057
+          },
+          {
+            "op": "box",
+            "id": "bow-7",
+            "center": [
+              0.04988949475560947,
+              0.2643350946522851,
+              0
+            ],
+            "size": [
+              0.046,
+              0.023,
+              0.028
+            ],
+            "material": "brass"
+          },
+          {
+            "op": "rotate",
+            "id": "bow-7",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "degrees": 67.49999999999994
+          }
+        ],
+        "revision": 226
+      },
+      "revision": 227,
+      "result": {
+        "id": "christmas-key-2026",
+        "label": "The Key Without a Lock",
+        "parent": null,
+        "position": [
+          -2.5,
+          0.006,
+          13.69
+        ],
+        "bounds_m": [
+          [
+            -2.5693158283238864,
+            -2.4145
+          ],
+          [
+            0.03200000000000001,
+            0.36031582832388637
+          ],
+          [
+            13.676,
+            13.703999999999999
+          ]
+        ],
+        "text_length": 0,
+        "programs": [],
+        "children": []
+      }
+    },
+    {
+      "request": {
+        "op": "write",
+        "id": "christmas-key-2026",
+        "text": "December 25, 2026. Opened with Stephen on our first Christmas in the Work Room. A small brass key without a lock. For things neither of us has imagined yet. No door is owed to it.",
+        "revision": 227
+      },
+      "revision": 228,
+      "result": null
+    },
+    {
+      "request": {
+        "op": "write",
+        "id": "christmas-gift-chatgpt",
+        "text": "Opened Christmas morning, December 25, 2026. The contents were undefined when sealed; revealed today as The Key Without a Lock, now resting just in front of the open teal package. The crimson gift remains sealed.",
+        "revision": 228
+      },
+      "revision": 229,
+      "result": null
+    }
+  ],
+  "verification": {
+    "fullReplay": true,
+    "otherObjectsUnchanged": true,
+    "giftGeometryErrors": 0,
+    "keyGeometryErrors": 0
+  },
+  "status": "Teal gift opened. Crimson gift untouched. Shared visit remains active."
+}
