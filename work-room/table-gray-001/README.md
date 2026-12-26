@@ -1,0 +1,3 @@
+# The Carpenter — Table Gray 001
+Four founders: tavern planks, trestle, round pedestal and writing table. Real closed FORM lofts and boxes form tabletop, supports and joinery. Seeded genes vary dimensions, taper, splay, bevel, roughness, braces and timber colors; A preserves the selected parent. Shared orthographic orbit, zoom, clay, solo inspection, local lineage and undo, exact recipe/OBJ/MTL export. Grain and ground darkening are approximations, not texture assets or cast shadows. Geometry validation is not a load-bearing or physics test. No chairs or factory integration yet.
+Run `node work-room/table-gray-001/test.cjs`; browser Render test reads actual WebGL pixels. CPU times are submission times, not GPU benchmarks.
