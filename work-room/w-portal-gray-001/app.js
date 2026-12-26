@@ -7,7 +7,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){say
 function stock(id){return P.stock.find(o=>o.id===id)}
 const decor=[{key:'tree-broadleaf',x:2.65,z:-1.75,scale:.58,angle:12},{key:'tree-conifer',x:2.95,z:.55,scale:.58,angle:56},{key:'rock-granite',x:1.78,z:1.76,scale:.38,angle:12},{key:'table-Tavern',x:2.2,z:2.28,scale:.78,angle:0}];
 function mesh(key){if(!assets.has(key)){const a=S.catalog.find(o=>o.key===key);if(!a)throw Error('Missing FORM asset '+key);assets.set(key,R.parse(S.make(FORM.studio,a)))}return assets.get(key)}
-function camera(w,h,preview=false){const a=w/h;return {center:[preview?-.55:0,preview?.58:.74,-.10],yaw:preview?.17:YAW,pitch:preview?.63:PITCH,scale:Math.max(preview?3.10:3.55,(preview?3.95:4.28)/a)}}
+function camera(w,h,preview=false){const a=w/h;return {center:[preview?-.55:0,preview?.86:.78,-.10],yaw:preview?.17:YAW,pitch:preview?.63:PITCH,scale:Math.max(preview?3.52:3.55,(preview?3.95:4.28)/a)}}
 function objectTransform(o,hero){const q=stock(o.id),m=mesh(q.key);let x=o.x,z=o.z,y=state.w===o.w&&state.held===o.id&&hero?.66:0; if(y){x+=.35*Math.cos(state.heading*Math.PI/180);z-=.32*Math.sin(state.heading*Math.PI/180)}return {x,z,y,scale:q.scale,angle:q.angle}}
 function drawWorld(w,{pick=false,hero=false,portals=false}={}){
  if(w===0){R.draw(room.floor);R.draw(meshes.wall);R.draw(meshes.stockpads)}
@@ -20,7 +20,7 @@ function paint(){
  const begin=performance.now(),[w,h]=R.resize(),display=viewOnly??state.w,visible=P.portals.filter(p=>p.from===display);let preTris=0,preCalls=0;
  // A one-hop render of the actual destination world, into bounded WebGL targets.
  // Every surface is rendered from the same registry, not a duplicate scene.
- if(viewOnly===null)for(const p of visible){const t=targets.get(p.id);R.bindTarget(t);R.clear(t.w,t.h);R.view(0,0,t.w,t.h,camera(t.w,t.h,true),P.world(p.to).look);drawWorld(p.to);const n=R.finish();preTris+=n.tris;preCalls+=n.calls}
+ if(viewOnly===null)for(const p of visible){const t=targets.get(p.id),signature=JSON.stringify(state.objects.filter(o=>o.w===p.to));if(t.signature===signature)continue;R.bindTarget(t);R.clear(t.w,t.h);R.view(0,0,t.w,t.h,camera(t.w,t.h,true),P.world(p.to).look);drawWorld(p.to);const n=R.finish();preTris+=n.tris;preCalls+=n.calls;t.signature=signature}
  R.bindTarget(null);R.clear(w,h);R.view(0,0,w,h,camera(w,h,viewOnly!==null),P.world(display).look);drawWorld(display,{hero:viewOnly===null,portals:viewOnly===null});const n=R.finish();
  for(const p of P.portals){const el=labels.get(p.id);el.hidden=viewOnly!==null||p.from!==display;if(!el.hidden){const [x,y]=R.project(p.x,p.y+p.height/2+.29,p.z+.2);el.style.left=(100*x)+'%';el.style.top=(100*y)+'%'}}
  $('metrics').textContent=(n.tris+preTris).toLocaleString()+' tris · '+(n.calls+preCalls)+' draws · '+(performance.now()-begin).toFixed(1)+' ms CPU';$('counts').textContent=(viewOnly!==null?1:visible.length)+' live portal view'+((viewOnly!==null?1:visible.length)===1?'':'s')
@@ -50,7 +50,7 @@ canvas.onpointerup=e=>{if(viewOnly!==null||!R)return;const rect=canvas.getBoundi
  const o=P.object(state,id);if(o&&o.w===state.w&&state.held!==id){approach({type:'object',id:o.id,x:o.x,z:o.z,name:stock(o.id).name});return}
  if(ground){keys.clear();queued=null;dest=[Math.max(-3.55,Math.min(3.55,ground[0])),Math.max(-2.13,Math.min(2.65,ground[1]))]}
 };
-function frame(now){const dt=Math.min(.04,(now-last)/1000||0);last=now;if(viewOnly===null){let dx=0,dz=0;if(keys.size)for(const k of keys){dx+=vectors[k][0];dz+=vectors[k][1]}else if(dest){dx=dest[0]-state.x;dz=dest[1]-state.z;if(queued&&P.near(state,queued.x,queued.z)){const t=queued;perform(t);dx=dz=0}else if(Math.hypot(dx,dz)<.04){dest=null;dx=dz=0}}
+function frame(now){const dt=Math.min(.08,(now-last)/1000||0);last=now;if(viewOnly===null){let dx=0,dz=0;if(keys.size)for(const k of keys){dx+=vectors[k][0];dz+=vectors[k][1]}else if(dest){dx=dest[0]-state.x;dz=dest[1]-state.z;if(queued&&P.near(state,queued.x,queued.z)){const t=queued;perform(t);dx=dz=0}else if(Math.hypot(dx,dz)<.04){dest=null;dx=dz=0}}
  const len=Math.hypot(dx,dz);if(len){const step=Math.min(dt*2.8,keys.size?Infinity:len),x=state.x,z=state.z;state=P.move(state,x+dx/len*step,z+dz/len*step);if(Math.hypot(state.x-x,state.z-z)>.0001){dirty=true;ui();if(now-lastSave>500){save();lastSave=now}}else if(!keys.size){dest=null;queued=null}}}
  if(dirty){dirty=false;try{paint()}catch(e){say('Render error: '+e.message);return}}requestAnimationFrame(frame)}
 try{
