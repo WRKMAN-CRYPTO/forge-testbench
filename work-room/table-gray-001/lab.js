@@ -1,5 +1,6 @@
 'use strict';
-const $=id=>document.getElementById(id),G=Table,letters=['A','B','C','D'],KEY='form-table-gray-001-v1';
+const config=window.FORMFurnitureLab||{cartridge:window.Table,kind:'table',storageKey:'form-table-gray-001-v1',colors:'Timber colors'};
+const $=id=>document.getElementById(id),G=config.cartridge,letters=['A','B','C','D'],KEY=config.storageKey;
 let generation=0,genomes=G.initial(),selected=0,history=[],clay=false,inspect=false,solo=false,yaw=.65,pitch=.36,spread=.25,zoom=1;
 try{const old=JSON.parse(localStorage.getItem(KEY));if(old?.version===G.VERSION&&old.genomes?.length===4){const gs=old.genomes.map(G.normalize),hs=(old.history||[]).filter(h=>h.genomes?.length===4).slice(-24).map(h=>({...h,genomes:h.genomes.map(G.normalize)}));genomes=gs;history=hs;generation=Math.max(0,old.generation|0);selected=Math.max(0,Math.min(3,old.selected|0))}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({version:G.VERSION,generation,genomes,selected,history}))}catch{$('status').textContent='Local storage unavailable; export to preserve this genome.'}};
@@ -41,8 +42,8 @@ for(let i=0;i<4;i++){const a=document.createElement('div');a.className='cell';co
 function update(){ $('generation').textContent='Generation '+generation;$('selected').textContent=letters[selected]+' · '+genomes[selected].family;$('labels').classList.toggle('solo',solo);$('solo').setAttribute('aria-pressed',solo);$('solo').textContent=solo?'Compare four':'Inspect selected';$('undo').disabled=!history.length;
  for(let i=0;i<4;i++){labels[i].a.classList.toggle('selected',i===selected);labels[i].title.textContent=letters[i]+(generation>0&&i===0?' · parent':'')+' · '+genomes[i].family;labels[i].a.style.display=solo&&i!==selected?'none':'';labels[i].detail.textContent=(models[i]?.inspection.triangles||0)+' tris';buttons[i].setAttribute('aria-pressed',i===selected)}
 
- $('clay').setAttribute('aria-pressed',clay);$('clay').textContent=clay?'Timber colors':'Neutral clay';$('inspect').setAttribute('aria-pressed',inspect);$('details').hidden=!inspect;
- const m=models[selected];if(m){const i=m.inspection;$('details').textContent=[m.genome.family+' · '+i.parts+' parts · '+i.vertices+' vertices',i.triangles+' / '+i.triangle_limit+' triangles','Dimensions '+i.bounds_m.map(b=>(b[1]-b[0]).toFixed(2)).join(' × ')+' m','Edge / orientation / degenerate errors: '+[i.edge_errors,i.orientation_errors,i.degenerate_triangles].join(' / '),...Object.entries(m.genome).filter(([k])=>k!=='family').map(([k,v])=>k+': '+(+v.toFixed(3)))].join('\n')}
+ $('clay').setAttribute('aria-pressed',clay);$('clay').textContent=clay?config.colors:'Neutral clay';$('inspect').setAttribute('aria-pressed',inspect);$('details').hidden=!inspect;
+ const m=models[selected];if(m){const i=m.inspection;$('details').textContent=[m.genome.family+' · '+i.parts+' parts · '+i.vertices+' vertices',i.triangles+' / '+i.triangle_limit+' triangles','Dimensions '+i.bounds_m.map(b=>(b[1]-b[0]).toFixed(2)).join(' × ')+' m','Edge / orientation / degenerate errors: '+[i.edge_errors,i.orientation_errors,i.degenerate_triangles].join(' / '),...(m.seat?['Seat height: '+m.seat.height.toFixed(2)+' m · Front: '+m.seat.front]:[]),...Object.entries(m.genome).filter(([k])=>k!=='family').map(([k,v])=>k+': '+(+v.toFixed(3)))].join('\n')}
 }
 function select(i){selected=i;update();save();draw()}
 $('breed').onclick=()=>{history.push({generation,genomes:genomes.map(g=>({...g})),selected});if(history.length>24)history.shift();const parent=genomes[selected];generation++;genomes=G.children(parent,generation,spread);selected=0;rebuild();save();$('status').textContent='Selected specimen became the parent. A is unchanged; B–D are mutations.'};
@@ -53,7 +54,7 @@ $('solo').onclick=()=>{solo=!solo;update();draw()};
 $('clay').onclick=()=>{clay=!clay;update();draw()};
 $('inspect').onclick=()=>{inspect=!inspect;update()};
 $('zoom').oninput=e=>{zoom=Number(e.target.value)/100;$('zoomLabel').value=e.target.value+'%';queueDraw()};
-$('export').onclick=()=>{const product={...models[selected],generation,candidate:letters[selected],history:history.slice(),candidates:genomes.map(g=>({...g}))};const u=URL.createObjectURL(new Blob([JSON.stringify(product,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='table-'+genomes[selected].family.toLowerCase()+'-g'+String(generation).padStart(3,'0')+'-'+letters[selected]+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);$('status').textContent='Exported selected table genome, exact FORM recipe, OBJ and MTL.'};
+$('export').onclick=()=>{const product={...models[selected],generation,candidate:letters[selected],history:history.slice(),candidates:genomes.map(g=>({...g}))};const u=URL.createObjectURL(new Blob([JSON.stringify(product,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=config.kind+'-'+genomes[selected].family.toLowerCase()+'-g'+String(generation).padStart(3,'0')+'-'+letters[selected]+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);$('status').textContent='Exported selected '+config.kind+' genome, exact FORM recipe, OBJ and MTL.'};
 let drag=null;
 canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,yaw,pitch,moved:false}});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)drag.moved=true;if(drag.moved){yaw=drag.yaw+dx*.012;pitch=Math.max(-.06,Math.min(.85,drag.pitch+dy*.008));queueDraw()}});
