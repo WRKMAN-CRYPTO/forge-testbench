@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),W=require('./world.js'),S=require('../studio-001/scene.js'),{studio}=require('../form.js'),models=require('./models.js');
+let s=W.create(),initial=W.identity(s),coords=[s.x,s.z,s.heading];
+assert.throws(()=>W.brood(s));assert.throws(()=>W.verify(s));
+s=W.phase(s,1);assert.deepEqual([s.x,s.z,s.heading],coords);assert.equal(W.identity(s),initial);
+let brood=W.brood(s);assert.equal(brood.length,4);assert.deepEqual(brood[0].genome,W.anchor(s).genome);assert.equal(W.identity(s),initial);
+s=W.adopt(s,brood[2]);assert.equal(W.anchor(s).id,1);assert.notEqual(W.identity(s),initial);const current=W.identity(s);const obj=S.make(studio,W.anchor(s)).obj;
+s=W.phase(s,0);assert.equal(W.identity(s),current);assert.equal(S.make(studio,W.anchor(s)).obj,obj);assert.deepEqual([s.x,s.z,s.heading],coords);
+s=W.phase(s,2);s=W.verify(s);assert.ok(W.receiptCurrent(s));assert.equal(s.receipt.triangles,S.make(studio,W.anchor(s)).inspection.triangles);
+s=W.phase(s,1);s=W.adopt(s,W.brood(s)[1]);assert.equal(W.receiptCurrent(s),false);
+s=W.newWorld(s);assert.equal(s.w,3);assert.equal(W.layer(s).role,'inhabit');assert.deepEqual([s.x,s.z,s.heading],coords);assert.equal(W.anchor(s).id,1);
+s=W.move(s,9,9);assert.equal(s.x,3.48);assert.equal(s.z,2.72);assert.throws(()=>W.phase(s,42));assert.deepEqual(W.normalize(JSON.parse(JSON.stringify(s))),s);
+for(const [k,v] of Object.entries(models(studio)))assert.ok(v.inspection.triangles<=1000&&!v.inspection.edge_errors&&!v.inspection.orientation_errors&&!v.inspection.degenerate_triangles,k);
+console.log('PASS: W isolation, exact XYZ retention, real genome adoption, verified recipe replay, stale receipts, new W world, save roundtrip, geometry limits.');
