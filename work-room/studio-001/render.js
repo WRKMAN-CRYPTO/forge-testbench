@@ -4,7 +4,7 @@
 const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>a.map(v=>v/(Math.hypot(...a)||1));
 function roomModels(studio){
  const p={floor0:'#775846',floor1:'#86654d',floor2:'#694e3d',floor3:'#947257',stone0:'#696a62',stone1:'#77776d',stone2:'#5c605a',beam:'#453b31',trim:'#a48a63',window:'#7598a0',earth:'#7a8556',earth2:'#68754b',base:'#3f4940'};
- function build(fn){const commands=[];let i=0;const box=(mat,x,y,z,w,h,d)=>commands.push({op:'box',id:'part-'+(++i),material:mat,center:[x,y,z],size:[w,h,d]});fn(box);const s=studio(p);s.dispatch({op:'edit',commands});const e=s.dispatch({op:'export'});return{obj:e.obj,palette:p,inspection:s.dispatch({op:'inspect'})}}
+ function build(fn){const commands=[];let i=0;const box=(mat,x,y,z,w,h,d)=>{const nx=Math.ceil(w/2.8),nz=Math.ceil(d/2.8);for(let ix=0;ix<nx;ix++)for(let iz=0;iz<nz;iz++)commands.push({op:'box',id:'part-'+(++i),material:mat,center:[x-w/2+(ix+.5)*w/nx,y,z-d/2+(iz+.5)*d/nz],size:[w/nx,h,d/nz]})};fn(box);const s=studio(p);s.dispatch({op:'edit',commands});const e=s.dispatch({op:'export'});return{obj:e.obj,palette:p,inspection:s.dispatch({op:'inspect'})}}
  const floor=build(b=>{b('beam',0,-.16,0,7.8,.29,6.25);for(let j=0;j<12;j++){const z=-2.87+j*.52;for(let i=0;i<4;i++){const x=-2.925+i*1.95; b('floor'+((j*7+i*3)%4),x,-.022,z,1.939,.044,.507)}}});
  const yard=build(b=>{b('base',0,-.18,0,7.8,.30,6.25);for(let z=0;z<6;z++)for(let x=0;x<8;x++)b((x*7+z*3)%4?'earth':'earth2',-3.4125+x*.975,-.027,-2.60+z*1.04,.975,.055,1.04)});
  function wall(back){return build(b=>{const w=back?7.8:6.22,at=(m,p,y,l,h,d=.19)=>back?b(m,p,y,-3.14,l,h,d):b(m,-3.93,y,p,d,h,l);
@@ -59,7 +59,7 @@ function Renderer(canvas){
  function resize(){const r=Math.min(1.75,devicePixelRatio||1),w=Math.max(2,Math.round(canvas.clientWidth*r)),h=Math.max(2,Math.round(canvas.clientHeight*r));if(w!==canvas.width||h!==canvas.height){canvas.width=w;canvas.height=h}return[w,h]}
  function clear(w,h){gl.enable(gl.SCISSOR_TEST);gl.scissor(0,0,w,h);gl.clearColor(.105,.128,.124,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);calls=tris=0}
  const colors={hearth:[[1.0,.80,.57],[.40,.43,.45]],day:[[.92,.98,1.0],[.48,.49,.50]],moon:[[.48,.69,.98],[.21,.28,.39]]};
- function view(x,y,w,h,cam,look='hearth',pick=false){gl.viewport(x,y,w,h);gl.scissor(x,y,w,h);gl.clearColor(pick?0:.105,pick?0:.128,pick?0:.124,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+ function view(x,y,w,h,cam,look='hearth',pick=false){gl.viewport(x,y,w,h);gl.scissor(x,y,w,h);gl.clearColor(pick?0:.105,pick?0:.128,pick?0:.124,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.DITHER);
  const toward=[Math.sin(cam.yaw)*Math.cos(cam.pitch),Math.sin(cam.pitch),Math.cos(cam.yaw)*Math.cos(cam.pitch)],right=[Math.cos(cam.yaw),0,-Math.sin(cam.yaw)],up=unit(cross(toward,right));
  camera={center:cam.center,right,up,toward,scale:cam.scale,aspect:w/h};for(const k of ['center','right','up','toward'])gl.uniform3fv(u[k],camera[k]);gl.uniform1f(u.viewScale,cam.scale);gl.uniform1f(u.aspect,w/h);const c=colors[look]||colors.hearth;gl.uniform3fv(u.lightTint,c[0]);gl.uniform3fv(u.ambient,c[1]);gl.uniform1f(u.picking,pick?1:0);
  }

@@ -11,3 +11,10 @@ assert.deepEqual(S.normalize(JSON.parse(JSON.stringify(s))),s);
 const manifest=S.manifest(studio,s);for(const a of manifest.assets){const st=studio(a.palette);st.dispatch({op:'edit',commands:a.recipe});assert.equal(st.dispatch({op:'export'}).obj,S.make(studio,s.objects.find(o=>o.id===a.id)).obj)}
 assert.ok(S.create('courtyard').objects.length>0);assert.throws(()=>S.normalize({...s,objects:[s.objects[0],s.objects[0]]}));
 console.log('PASS: '+S.catalog.length+' existing catalog assets, descendants, exact recipe replay, placement, duplicate, removal and instance-preserving adoption.');
+require('./render.js');
+for(const [name,m] of Object.entries(StudioRender.roomModels(studio))){
+ assert.ok(m.inspection.triangles<=1000);
+ assert.equal(m.inspection.edge_errors+m.inspection.orientation_errors+m.inspection.degenerate_triangles,0);
+ console.log('PASS: room '+name+' · '+m.inspection.triangles+' triangles');
+}
+for(const room of ['tavern','courtyard'])for(const o of S.create(room).objects)assert.ok(S.make(studio,o).inspection.triangles>0);
