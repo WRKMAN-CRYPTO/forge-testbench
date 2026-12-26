@@ -4,8 +4,11 @@ function error(e){$('error').hidden=false;$('error').textContent=e.message||Stri
 if(!gl){error('WebGL unavailable.');throw Error('WebGL unavailable')}
 const inst=gl.getExtension('ANGLE_instanced_arrays'),fmt=n=>n.toLocaleString('en-US'),LETTERS='ABCD',KEY='form-perception-001';
 let profiles=P.initial(),generation=0,selected=0,spread=.25,history=[],solo=false,seed=77,density=1,yaw=.52,pitch=.74,zoom=1,view='valley',ready=false,pending=false,world,terrain,water,models=[],baseModels=[],parents={},specimens={},triangles=0,gb=null,geometryDirty=true,draws=0;
-try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved){if(saved.version!==P.VERSION||!Number.isInteger(saved.generation)||saved.generation<0||saved.profiles.length!==4||!Number.isInteger(saved.selected)||saved.selected<0||saved.selected>3)throw Error('Invalid save');profiles=saved.profiles.map(P.normalize);generation=saved.generation;selected=saved.selected;history=(saved.history||[]).slice(-24).map(h=>({generation:h.generation,selected:h.selected,profiles:h.profiles.map(P.normalize)}));}}catch{}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({version:P.VERSION,generation,profiles,selected,history}))}catch{}}
+let factoryPreview;
+try{factoryPreview=FactoryPerceptionPreview.parse(location.hash,P)}catch(e){error(e);throw e}
+if(factoryPreview){profiles=Array.from({length:4},()=>P.normalize(factoryPreview.profile));solo=true;view='close';pitch=.27;$('camera').textContent='Valley view'}
+try{const saved=factoryPreview?null:JSON.parse(localStorage.getItem(KEY)||'null');if(saved){if(saved.version!==P.VERSION||!Number.isInteger(saved.generation)||saved.generation<0||saved.profiles.length!==4||!Number.isInteger(saved.selected)||saved.selected<0||saved.selected>3)throw Error('Invalid save');profiles=saved.profiles.map(P.normalize);generation=saved.generation;selected=saved.selected;history=(saved.history||[]).slice(-24).map(h=>({generation:h.generation,selected:h.selected,profiles:h.profiles.map(P.normalize)}));}}catch{}
+function save(){if(factoryPreview)return;try{localStorage.setItem(KEY,JSON.stringify({version:P.VERSION,generation,profiles,selected,history}))}catch{}}
 function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
 function program(v,f){const p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,v));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p}
 // One fixed geometry cache, two passes: unlit albedo and world normal + linear distance.
@@ -122,7 +125,7 @@ function refreshUI(){
  $('generation').textContent='Generation '+generation;$('selected').textContent='Candidate '+LETTERS[selected]+' · '+profiles[selected].name.replace(/^[A-D] · /,'');$('undo').disabled=!history.length;$('solo').textContent=solo?'Compare four':'Inspect selected';$('solo').setAttribute('aria-pressed',solo);$('labels').classList.toggle('solo',solo);
  $('labels').replaceChildren(...profiles.map((p,i)=>{const el=document.createElement('div');el.className='cell'+(selected===i?' selected':'');el.hidden=solo&&selected!==i;const label=document.createElement('span');label.textContent=LETTERS[i]+(generation>0&&i===0?' · parent':'')+(generation===0?' · '+p.name.split(' · ')[1]:'');el.append(label);return el}));
  $('choices').replaceChildren(...profiles.map((p,i)=>{const b=document.createElement('button');b.textContent=LETTERS[i]+(generation>0&&i===0?' · parent':'');b.setAttribute('aria-pressed',i===selected);b.onclick=()=>choose(i);return b}));
- $('details').textContent=Object.entries(profiles[selected]).filter(([k])=>k!=='name').map(([k,v])=>k+': '+v).join('  ·  ');$('spreadLabel').value=Math.round(spread*100)+'%';$('zoomLabel').value=Math.round(zoom*100)+'%';save();
+ $('details').textContent=Object.entries(profiles[selected]).filter(([k])=>k!=='name').map(([k,v])=>k+': '+v).join('  ·  ');$('spreadLabel').value=Math.round(spread*100)+'%';$('zoomLabel').value=Math.round(zoom*100)+'%';save();if(factoryPreview)FactoryPerceptionPreview.configure(factoryPreview,$);
 }
 function choose(i){selected=i;refreshUI();schedule()}
 $('breed').onclick=()=>{history.push({generation,selected,profiles:profiles.map(P.normalize)});if(history.length>24)history.shift();generation++;profiles=P.breed(profiles[selected],generation,spread);selected=0;refreshUI();$('status').textContent='A is the exact parent. B–D are mutations of renderer parameters only.';schedule()};
@@ -137,12 +140,12 @@ let drag;
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,yaw,pitch,moved:false}};
 canvas.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)drag.moved=true;if(drag.moved){yaw=drag.yaw-dx*.008;pitch=Math.max(.12,Math.min(1.48,drag.pitch+dy*.006));schedule(true)}};
 canvas.onpointerup=e=>{if(drag&&!drag.moved&&!solo){let r=canvas.getBoundingClientRect();choose((e.clientX-r.left>=r.width/2?1:0)+(e.clientY-r.top>=r.height/2?2:0))}drag=null};canvas.onpointercancel=()=>drag=null;
-$('export').onclick=()=>{const data={version:P.VERSION,generation,selected,profile:profiles[selected],profiles,history,scene:{version:C.VERSION,seed,density,triangles},camera:{yaw,pitch,zoom,view}};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='perception-g'+generation+'-'+LETTERS[selected]+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+$('export').onclick=()=>{const data=factoryPreview||{version:P.VERSION,generation,selected,profile:profiles[selected],profiles,history,scene:{version:C.VERSION,seed,density,triangles},camera:{yaw,pitch,zoom,view}};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=factoryPreview?P.VERSION+'-'+factoryPreview.digest+'.json':'perception-g'+generation+'-'+LETTERS[selected]+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
 new ResizeObserver(()=>schedule(true)).observe(canvas);canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;error('Graphics context lost. Reload to restore.')});
 (async()=>{try{
  await Promise.all(TreeBloodlines.map(async b=>{const r=await fetch('../tree-colony-001/'+b.source);if(!r.ok)throw Error('Missing tree '+b.family);const m=await r.json();if(JSON.stringify(m.genome)!==JSON.stringify(b.genome)||m.seed!==b.seed)throw Error('Tree mismatch');parents[b.family]=m}));
  specimens=TreeColony.specimens(Tree,FORM.studio,parents,.15);
  for(const [f,ms] of Object.entries(specimens))ms.forEach((m,i)=>baseModels.push(object(m,f+':'+i,'trees')));
  await Promise.all(Bloodlines.map(async b=>{const r=await fetch('../grass-colony-001/'+b.source);if(!r.ok)throw Error('Missing grass '+b.id);const m=await r.json();if(JSON.stringify(m.genome)!==JSON.stringify(b.genome)||m.seed!==b.seed)throw Error('Grass mismatch');baseModels.push(object(m,'grass:'+b.id,'grass'))}));
- ready=true;buildWorld();refreshUI();draw(true)
+ ready=true;buildWorld();if(factoryPreview&&(C.VERSION!==factoryPreview.scene.version||triangles!==factoryPreview.scene.triangles)){ready=false;throw Error('Factory preview scene version mismatch')};refreshUI();draw(true)
 }catch(e){error(e)}})();
