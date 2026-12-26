@@ -8,14 +8,14 @@ if(!gl){$('error').hidden=false;$('error').textContent='WebGL unavailable. Try a
 function shader(kind,source){let sh=gl.createShader(kind);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
 const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,`
  attribute vec3 pos;attribute vec3 normal;attribute vec3 rgb;
- uniform vec3 right,up,toward,center;uniform float scale,aspect,clayMode;
+ uniform vec3 right,up,toward,center;uniform float scale,aspect;uniform mediump float clayMode;
  varying vec3 vColor,vPos;varying float floorFlag;
  void main(){vec3 p=pos-center;gl_Position=vec4(dot(p,right)/(scale*aspect),dot(p,up)/scale,-dot(p,toward)/24.0,1.);
  float light=.48+.52*max(0.,dot(normalize(normal),normalize(vec3(-.55,.86,.64))));
  floorFlag=step(-.00005,pos.y)*0.0;vColor=mix(rgb,vec3(.65,.64,.61),clayMode)*light;vPos=pos;}`));
 gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,`
  precision mediump float;varying vec3 vColor,vPos;uniform float floorMode,clayMode;uniform vec2 footprint;
- void main(){vec3 col=vColor;if(floorMode>.5){float d=length(vPos.xz/max(footprint,vec2(.1)));float ao=.14*exp(-d*d*1.9);col=vec3(.32,.33,.32)-ao;}else if(clayMode<.5){float grain=sin(vPos.z*145.+2.0*sin(vPos.x*6.+vPos.y*5.))+0.45*sin(vPos.z*310.+vPos.y*16.);col*=1.+.03*grain;}gl_FragColor=vec4(col,1.);}`));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+ void main(){vec3 col=vColor;if(floorMode>.5){float d=length(vPos.xz/max(footprint,vec2(.1)));float ao=.14*exp(-d*d*1.9);col=vec3(.32,.33,.32)-ao;}else if(clayMode<.5){float grain=sin(vPos.z*145.+2.0*sin(vPos.x*6.+vPos.y*5.))+0.45*sin(vPos.z*310.+vPos.y*16.);col*=1.+.03*grain;}gl_FragColor=vec4(col,1.);}`));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){$('error').hidden=false;$('error').textContent=gl.getProgramInfoLog(prog);throw Error(gl.getProgramInfoLog(prog));}gl.useProgram(prog);
 const attr=['pos','normal','rgb'].map(n=>gl.getAttribLocation(prog,n)),uni=Object.fromEntries(['right','up','toward','center','scale','aspect','floorMode','clayMode','footprint'].map(n=>[n,gl.getUniformLocation(prog,n)]));
 const norm=v=>{const m=Math.hypot(...v)||1;return v.map(x=>x/m)},sub=(a,b)=>a.map((x,i)=>x-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 function buffer(data){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);return {b,n:data.length/9}}
@@ -25,14 +25,14 @@ let models=[],buffers=[],lastMs=0,renderPending=false;
 function mesh(i){const model=G.make(FORM.studio,genomes[i]);let b=triangles(model);if(buffers[i])gl.deleteBuffer(buffers[i].b);models[i]=model;buffers[i]=b}
 function rebuild(){const start=performance.now();try{for(let i=0;i<4;i++)mesh(i);$('error').hidden=true;lastMs=performance.now()-start;update();draw()}catch(e){$('error').hidden=false;$('error').textContent=e.message}}
 function bind(b){gl.bindBuffer(gl.ARRAY_BUFFER,b.b);attr.forEach((a,i)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,36,i*12)});gl.drawArrays(gl.TRIANGLES,0,b.n)}
-function draw(){
+function draw(floorOnly=false){
  const start=performance.now(),w=canvas.clientWidth,h=canvas.clientHeight,ratio=Math.min(devicePixelRatio||1,2);
  if(!w||!h)return;if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)}
  const W=canvas.width,H=canvas.height;gl.enable(gl.SCISSOR_TEST);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(.34,.35,.35,1);gl.scissor(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  const p=pitch, toward=[Math.sin(yaw)*Math.cos(p),Math.sin(p),Math.cos(yaw)*Math.cos(p)],right=norm([Math.cos(yaw),0,-Math.sin(yaw)]),up=norm(cross(toward,right));
  gl.uniform3fv(uni.right,right);gl.uniform3fv(uni.up,up);gl.uniform3fv(uni.toward,toward);
  const bounds=models.map(m=>m.inspection.bounds_m),center=[0,Math.max(...bounds.map(b=>b[1][1]))*.5,0];let maxX=0,maxY=0;for(const b of bounds)for(const x of b[0])for(const y of b[1])for(const z of b[2]){const v=sub([x,y,z],center);maxX=Math.max(maxX,Math.abs(v.reduce((a,n,i)=>a+n*right[i],0)));maxY=Math.max(maxY,Math.abs(v.reduce((a,n,i)=>a+n*up[i],0)))}const scale=Math.max(maxY,maxX/(W/H))*1.22/zoom;gl.uniform3fv(uni.center,center);gl.uniform1f(uni.scale,scale);
- for(const i of (solo?[selected]:[0,1,2,3])){const col=i%2,row=Math.floor(i/2),x=solo?0:Math.floor(col*W/2)+1,y=solo?0:Math.floor((1-row)*H/2)+1,vw=solo?W:Math.floor(W/2)-2,vh=solo?H:Math.floor(H/2)-2;gl.viewport(x,y,vw,vh);gl.scissor(x,y,vw,vh);gl.clearColor(.36,.37,.37,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(uni.aspect,vw/vh);gl.uniform2f(uni.footprint,genomes[i].width*.48,genomes[i].depth*.48);gl.uniform1f(uni.floorMode,1);gl.uniform1f(uni.clayMode,0);bind(floor);gl.uniform1f(uni.floorMode,0);gl.uniform1f(uni.clayMode,clay?1:0);if(buffers[i])bind(buffers[i])}
+ for(const i of (solo?[selected]:[0,1,2,3])){const col=i%2,row=Math.floor(i/2),x=solo?0:Math.floor(col*W/2)+1,y=solo?0:Math.floor((1-row)*H/2)+1,vw=solo?W:Math.floor(W/2)-2,vh=solo?H:Math.floor(H/2)-2;gl.viewport(x,y,vw,vh);gl.scissor(x,y,vw,vh);gl.clearColor(.36,.37,.37,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(uni.aspect,vw/vh);gl.uniform2f(uni.footprint,genomes[i].width*.48,genomes[i].depth*.48);gl.uniform1f(uni.floorMode,1);gl.uniform1f(uni.clayMode,0);bind(floor);gl.uniform1f(uni.floorMode,0);gl.uniform1f(uni.clayMode,clay?1:0);if(buffers[i]&&!floorOnly)bind(buffers[i])}
  gl.disable(gl.SCISSOR_TEST);$('metrics').textContent=(models[selected]?models[selected].inspection.triangles:0)+' visible tris · '+(performance.now()-start).toFixed(1)+' ms CPU draw';
 }
 function queueDraw(){if(!renderPending){renderPending=true;requestAnimationFrame(()=>{renderPending=false;draw()})}}
@@ -61,7 +61,9 @@ canvas.addEventListener('pointerup',e=>{if(drag&&!drag.moved&&!solo){const r=can
 new ResizeObserver(queueDraw).observe(canvas);rebuild();
 
 $('test').onclick=()=>{const old=solo;solo=false;draw();
- const vw=Math.floor(canvas.width/2)-2,vh=Math.floor(canvas.height/2)-2, hashes=[];
- for(let i=0;i<4;i++){const data=new Uint8Array(vw*vh*4);gl.readPixels((i%2)*Math.floor(canvas.width/2)+1, (1-Math.floor(i/2))*Math.floor(canvas.height/2)+1,vw,vh,gl.RGBA,gl.UNSIGNED_BYTE,data);let hash=2166136261;for(const v of data)hash=Math.imul(hash^v,16777619);hashes.push(hash)}
- const error=gl.getError();solo=old;update();draw();$('status').textContent=error===gl.NO_ERROR?'PASS · WebGL pixels read · '+new Set(hashes).size+'/4 distinct views':'FAIL · WebGL error '+error;
+ const vw=Math.floor(canvas.width/2)-2,vh=Math.floor(canvas.height/2)-2;
+ function sample(){return Array.from({length:4},(_,i)=>{const data=new Uint8Array(vw*vh*4);gl.readPixels((i%2)*Math.floor(canvas.width/2)+1,(1-Math.floor(i/2))*Math.floor(canvas.height/2)+1,vw,vh,gl.RGBA,gl.UNSIGNED_BYTE,data);return data})}
+ function hash(data){let h=2166136261;for(const v of data)h=Math.imul(h^v,16777619);return h}
+ const actual=sample();draw(true);const baseline=sample();const visible=actual.filter((a,i)=>hash(a)!==hash(baseline[i])).length;
+ const error=gl.getError();solo=old;update();draw();$('status').textContent=error===gl.NO_ERROR&&visible===4?'PASS · 4/4 visible meshes · '+new Set(actual.map(hash)).size+'/4 distinct views':'FAIL · '+visible+'/4 visible meshes · WebGL '+error;
 };
